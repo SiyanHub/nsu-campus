@@ -4,7 +4,7 @@
 
 ## 当前进展
 
-首批公开的是 Rust 空间计算核心和 WebAssembly 构建脚本。网页、场景生成器及可再分发的模型数据正在整理。校方实拍、全景原片和未授权转发的素材不随代码发布。
+已公开 Rust 空间计算核心、WebAssembly 绑定和浏览器端的三维渲染及键鼠控制。场景生成器和公开版资源还在整理。校方实拍、全景原片和未授权转发的素材不随代码发布。
 
 - 地形使用连续高度场，表现情人坡两侧隆起和坡脚浅沟。
 - 空间哈希配合扫掠碰撞处理树干、围栏、建筑与水边，移动时可沿障碍物滑动。
@@ -24,6 +24,10 @@ cargo test --manifest-path campus-core/Cargo.toml --offline
 rustup target add wasm32-unknown-unknown
 python scripts/kernel.py --test
 ```
+
+## 验证浏览器绑定
+
+仓库带有匹配源码的 WebAssembly 模块。安装 Node.js 后，运行 `npm test` 可直接验证门洞、沿墙滑动、坡高和视野缩放。
 
 ## 资料与精度
 

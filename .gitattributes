@@ -5,3 +5,4 @@
 *.jpg binary
 *.gz binary
 *.glb binary
+viewer/wasm-bytes.js linguist-generated=true

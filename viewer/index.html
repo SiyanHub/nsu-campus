@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"><title>成都东软学院 · 青城山校园漫游</title>
+<style>/*STYLE*/</style></head>
+<body><main id="view"></main><svg id="axis" aria-hidden="true"></svg><div id="labels"></div>
+<div id="home" class="panel">
+<div class="row identity"><div class="crest"><svg viewBox="0 0 40 48" width="32" height="40" stroke="currentColor" stroke-width="1.65" fill="none"><path d="M20 1v6L9 17h22L20 7m-7 10v23m14-23v23M9 24h22M16 28v12m4-12v12m4-12v12M3 41h34M8 45h24M4 38V28l5-3v13m22 0V25l5 3v10"/><circle cx="20" cy="20.5" r="2"/></svg></div>
+<div><h1>成都东软学院</h1><div class="sub">CHENGDU NEUSOFT UNIVERSITY</div></div>
+<button id="info" title="数据来源与精度" data-ico="info"></button></div>
+<div class="row campus"><button data-bank="M" class="on">主校区</button><button data-bank="F">新校区</button><button data-bank="B">两区总览</button></div></div>
+<div id="searchbox" class="panel"><div class="row inputbar"><i data-ico="search"></i><input id="search" type="search" placeholder="查找楼号或地点" aria-label="查找楼号或地点" autocomplete="off"><kbd>/</kbd></div><div id="results" hidden></div></div>
+<div class="row panel" id="modes"><button data-mode="fly" class="on" data-ico="cube">俯瞰</button><button data-mode="plan" data-ico="layers">正射</button><button data-mode="walk" data-ico="person">步行</button><button id="journeys" title="实拍重建视角 (G)" data-ico="scan">照片对照</button><button id="panoramas" title="官方历史全景与模型对照 (V)" data-ico="vr">VR</button></div>
+<aside id="tools"><button id="north" class="panel" title="回到正北"><svg id="compass" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" stroke="#c5c9bf" stroke-dasharray="1 5" fill="none"/><text x="26" y="12" fill="#334e45" text-anchor="middle" font-size="10" stroke="none" font-weight="700">N</text><path d="M26 15L19 32L26 29L33 32Z" fill="#bd573d" stroke="none"/><path d="M26 43L19 32L26 35L33 32Z" fill="#78918a" stroke="none"/></svg></button>
+<div class="panel col"><button data-ico="plus" id="plus" title="放大"></button><button data-ico="minus" id="minus" title="缩小"></button></div>
+<div class="panel col"><button id="walkSetup" title="操作设置 (I)" aria-label="操作设置" data-ico="control"></button><button id="twilight" title="切换日光与模拟暮色 (B)" aria-label="切换日光与模拟暮色" aria-pressed="false" data-ico="moon"></button><button id="photos" title="校方实拍原图 (P)" data-ico="photo"></button><button id="tags" data-ico="pin" title="楼号标注 (L)" class="active"></button><button id="tape" data-ico="measure" title="两点水平距离"></button><button id="help" data-ico="key" title="漫游操作 (?)"></button><button id="fullscreen" data-ico="full" title="全屏"></button></div>
+</aside>
+<div class="panel" id="card" hidden></div>
+<div id="readout" class="panel" hidden></div>
+<div id="notice" hidden></div>
+<section id="onFoot" aria-label="室外步行路线" hidden><span data-ico="person"></span><div><b id="whereTo"></b><span id="remaining"></span></div><button id="goFast" aria-pressed="false">加快脚步</button><button id="stopWalk" title="结束引导，继续自由行走 (Esc)">停下</button></section>
+<div class="panel" id="minimap"><canvas id="mini" width="310" height="410" title="点击小地图定位，步行时右键沿路走过去"></canvas><button id="pickWalk" title="地图选点步行 (M)" aria-label="地图选点步行">选点 <b>M</b></button><div id="miniinfo"></div></div>
+<div id="bottom"><div class="panel" id="places"></div>
+<div id="hint"><span></span><b></b><button id="grab" title="自由转头，按 Esc 释放 (Q)">鼠标转向 <kbd>Q</kbd></button><button id="tune" title="步行操作设置 (I)">设置 <kbd>I</kbd></button></div></div>
+<div id="status"><div id="scale"><div></div><span></span></div><button id="accuracy"><i></i>公开资料复原 · 非实测</button></div>
+<dialog id="walkOptions" aria-labelledby="controlsTitle">
+ <header><h2 id="controlsTitle">操作设置</h2><button id="pref-close" data-ico="close" aria-label="关闭"></button></header>
+ <label for="pref-sensitivity">转向灵敏度 <output id="value-sensitivity"></output></label>
+ <input id="pref-sensitivity" type="range" min="25" max="225" step="5">
+ <label for="pref-speed">步行速度 <output id="value-speed"></output></label>
+ <input id="pref-speed" type="range" min="50" max="190" step="5">
+ <label for="pref-fov">默认垂直视角 <output id="value-fov"></output></label>
+ <input id="pref-fov" type="range" min="38" max="78" step="1">
+ <label>单击画面进入鼠标转向<input id="pref-capture" type="checkbox"></label>
+ <label>起步和刹停时平滑过渡<input id="pref-smooth" type="checkbox"></label>
+ <label>模拟步行起伏<input id="pref-sway" type="checkbox"></label>
+ <div class="shortcuts"><div><kbd>W A S D</kbd> 移动　<kbd>Shift</kbd> 快走　<kbd>Esc</kbd> 释放鼠标</div>
+ <div><kbd>E</kbd> 俯瞰或原位返回　<kbd>H</kbd> 隐藏界面</div>
+ <div><kbd>Home</kbd> 平视　<kbd>C</kbd> 记位置　<kbd>M</kbd> 地图选点</div>
+ <div>拖动转头，右键点地面自动步行，按方向键或 WASD 接管。</div></div>
+ <footer><button id="pref-default">恢复默认</button><button id="pref-reset">恢复平视</button></footer>
+</dialog>
+<div id="cross" hidden></div>
+<section id="trail" hidden aria-label="校园漫游导航">
+ <div id="walkJump" hidden>
+  <button id="landscapeStops" aria-controls="localMenu" aria-expanded="false" title="跳到三维场景中的步行位置"><span data-ico="lake"></span>校园地点 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8 6 4 10 8"/></svg></button>
+  <button id="guidedWalks" title="选择一条连续步行路线">步行路线</button>
+  <div id="localMenu" hidden>
+   <span>步行起点</span>
+   <button data-land="KNOLL">情人坡 <small>金属树</small></button>
+   <button data-land="HILLCREST">西坡顶 <small>向东看</small></button>
+   <button data-land="BAMBOO">坡东竹丛 <small>近 E2</small></button>
+   <button data-land="GARDEN">竹林小径 <small>A2 楼南</small></button>
+   <button data-land="GROVE">教学区石廊 <small>C5 楼旁</small></button>
+    <button data-land="WATERWAY">坡脚小路 <small>南湖边</small></button>
+    <button data-land="EASTNET">绿网树荫 <small>东直道外</small></button>
+    <span>校门与球场</span>
+    <button data-land="N2">北正门 <small>红门广场</small></button>
+    <button data-land="WESTGATE">西正门 <small>门岗外</small></button>
+    <button data-land="SIDE">北侧门 <small>铁栏步道</small></button>
+    <button data-land="COURT">篮球场 <small>西侧小门</small></button>
+    <button data-land="PARKGATE">健康园南门 <small>F2 正面</small></button>
+    <button data-land="PARKN">健康园北门 <small>F12 楼前</small></button>
+    <button data-land="JUMP">跳远沙坑 <small>体育场旁</small></button>
+  </div>
+ </div>
+ <button id="lastSpot" class="jump" title="上一处 ([)">‹</button>
+ <button id="whichSpot" title="选择实拍视角 (G)"><span></span><b></b></button>
+ <button id="nextSpot" class="jump" title="下一处 (])">›</button>
+ <button id="steady" title="定焦自由步行 (F)" aria-pressed="false">定焦</button>
+ <button id="realSwitch" title="切换实拍重建与三维模型 (R)" aria-pressed="true"><i></i><span>实景</span></button>
+</section>
+<section id="pairPanel" hidden aria-label="两张航拍之间的拟合航线">
+ <div><b>南湖双机位</b><span id="pairLength">0 / 67 m</span><button id="pairPlay" aria-pressed="false">飞行</button></div>
+ <div><button id="pairFar">南湖</button><input id="pairSlide" aria-label="南湖至中央草坪" type="range" min="0" max="10000" step="1" value="0"><button id="pairNear">草坪</button></div>
+</section>
+<section id="spherical" hidden aria-label="按全景视线重建的模型环视">
+ <header><div class="sphereBox"><span id="sphereTag"></span><b id="sphereTitle"></b><span id="sensor"></span></div>
+ <div class="sphereBox actions"><button id="sphereMap">全景点位</button><a target="_blank" rel="noopener noreferrer" id="sphereCredit">看官方全景 ↗</a><button id="sphereExit" title="退出环视 (Esc)" data-ico="close"></button></div></header>
+ <div id="pins"></div>
+ <div class="sphereBox rail">
+  <button id="sphereReset" title="恢复开场方向 (Home)" data-ico="full">复位</button>
+  <button id="spherePins" title="历史全景热点 (L)" aria-pressed="true" data-ico="pin">热点</button>
+  <button id="loadSphere" title="仅限自有或获授权的 2∶1 等距柱状全景照片" data-ico="photo">导入原片</button>
+  <button id="useSphere" hidden>看模型</button>
+  <input type="file" accept="image/jpeg,image/png,image/webp" id="sphericalFile" hidden>
+ </div>
+ <span id="sphereNote" role="alert" hidden></span>
+ <footer><div class="sphereBox actions"><button id="sphereLeft" title="上一个点位 ([)">‹</button><span id="sphereCount"></span><button id="sphereRight" title="下一个点位 (])">›</button><button data-ico="person" id="landHere">到附近步行</button></div><p id="sphereKind"></p></footer>
+</section>
+<dialog id="journey" aria-label="实景漫游与官方全景">
+ <header><div><h2>实景漫游</h2><p>成都东软学院</p></div><button id="trailClose" title="关闭" data-ico="close"></button></header>
+ <nav></nav><article id="views"></article><article id="sightlines" hidden></article>
+</dialog>
+<dialog id="album" aria-label="成都东软学院实拍">
+ <section id="photoStage">
+  <img id="photoImage" draggable="false" alt="">
+  <header><span><i></i> 校方实拍</span><div>成都东软学院　/　主校区</div>
+   <button id="photoClose" data-ico="close" title="关闭实拍 (Esc)"></button></header>
+  <button class="step" id="photoPrev" title="上一张" aria-label="上一张">‹</button><button class="step" id="photoNext" title="下一张" aria-label="下一张">›</button>
+  <section class="caption"><div><div id="photoTitle"></div><span id="photoLine"></span>
+   <a id="credit" target="_blank" rel="noopener">© 成都东软学院 · 原图 ↗</a></div>
+   <div class="row"><a id="vr" target="_blank" rel="noopener" href="https://720yun.com/t/63e29wakj1v?scene_id=42923">学校 VR 全景 ↗</a><button id="goPhoto" data-ico="person">到附近步行</button></div>
+  </section>
+ </section>
+ <div id="previews"></div>
+</dialog>
+<dialog id="more"><button id="close" data-ico="close" title="关闭"></button><div id="bodytext"></div></dialog>
+<div id="loading" role="status" aria-live="polite">
+<img id="firstPhoto" src="/*LANDING*/" alt="情人坡三维场景预览" fetchpriority="high">
+<div class="opening"><small>青城山　/　校园漫游</small>
+<b>成都东软学院</b>
+<div class="progressTrack"><i></i></div>
+<p>正在载入两个校区</p>
+<div class="openKeys"><kbd>WASD</kbd> 行走　　拖动转头　　<kbd>M</kbd> 选位置　　<kbd>C</kbd> 记下视角</div>
+</div><span class="picnote">青城山　·　校园三维重建</span>
+</div>
+<script id="stations" type="application/json">/*STATIONS*/</script>
+<script id="photoset" type="application/json">/*PHOTOS*/</script>
+<script id="foothill" type="application/octet-stream">/*FOOTHILL*/</script>
+<script id="regional" type="application/octet-stream">/*REGION*/</script>
+<script id="dome" type="application/octet-stream">/*LIGHT*/</script>
+<script id="walkFee" type="application/octet-stream">/*WALKFEE*/</script>
+<script id="lawnStats" type="application/octet-stream">/*LAWNINDEX*/</script>
+<script id="glb" type="application/octet-stream">/*MODEL*/</script>
+<script>window.campusData=/*DATA*/;window.topo=/*DEM*/;window.pathMap=/*PATHSPEC*/;window.regionInfo=/*SENSOR*/;window.foothillInfo=/*FOOTINFO*/;</script><script>/*SCRIPT*/</script></body></html>

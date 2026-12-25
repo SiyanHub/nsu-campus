@@ -20,3 +20,11 @@
 **/.env*
 **/node_modules/
 **/target/
+!/package.json
+!/package-lock.json
+!/scripts/browser-driver.mjs
+!/scripts/control-test.mjs
+!/scripts/check-core.mjs
+!/viewer/*.js
+!/viewer/main.css
+!/viewer/index.html
