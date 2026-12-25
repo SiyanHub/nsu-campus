@@ -1,0 +1,22 @@
+# Public source is allowlisted. Local scans, caches, media and exports stay local.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/campus-core/
+/campus-core/*
+!/campus-core/Cargo.toml
+!/campus-core/Cargo.lock
+!/campus-core/src/
+/campus-core/src/*
+!/campus-core/src/*.rs
+!/scripts/
+/scripts/*
+!/scripts/kernel.py
+!/viewer/
+/viewer/*
+!/viewer/kernel.js
+**/__pycache__/
+**/.env*
+**/node_modules/
+**/target/
