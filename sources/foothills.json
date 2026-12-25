@@ -1,0 +1,14 @@
+{
+  "exteriorBuildings": 5750,
+  "trees": 18009,
+  "cells": 1152,
+  "ox": -2432,
+  "oz": -2096,
+  "cell": 4,
+  "unpacked": 1560582,
+  "compressed": 872865,
+  "footprintSource": "CBMF v2, https://zenodo.org/records/18595960",
+  "canopySource": "Meta and WRI 2026 CHM v2, imagery 2016 Vantor",
+  "insideBuildings": 0,
+  "insideCanopies": 0
+}
