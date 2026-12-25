@@ -1,3 +1,4 @@
+import {activityWalk} from './activity-path.mjs'
 // New campus, east of F12. Visible plan features in nsu02.jpg and the
 // rectified aerial (work/F.png). Heights, underside, planters and columns
 // are inferred. Do not count the covered shared spaces as a 53rd building.
@@ -149,27 +150,9 @@ function sharedRoof(){
  for(let x=952;x<=979;x+=3.82)box(x,420.95,x+.18,427.05,east+1.06,east+1.173,0xc4bdb0)
 }
 function blueWalk(exclude){
- // In the rectified aerial this is a two-tone fan tapering towards the
- // narrow side of the north-south drive. It lies south of the F12 steps.
- const edgeA=smooth([[756,287],[765,311],[768,339],[766,367],[759,386],[749,407],[746,444],[748,467],[756,484]],2,false)
- const outline=[...edgeA,[781,484],[781,287]]
- flat(outline,0xd2c7af,.064)
- line(edgeA,1.23,0xad6d51,.085)
- const blue=smooth([[768,316],[779,289],[779,481],[754,486],[753,458],[771,439],[765,410],[756,406],[764,386],[777,373],[777,350]],1)
- flat(blue,0x748aaf,.078)
- line(blue,.49,0xc0c2bb,.083,true)
- for(let x of [755,768]){
-  for(let z of [414,446]){
-   const a=[[x-1.4,z-3],[x+6,z+.42],[x+4,z+7.92],[x-4,z+3.7]]
-   flat(a,(x===755)===(z===414)?0xd4c5a6:0x8da1b5,.085)
-   line(a,.28,0xf0ece6,.092,true)
-  }
- }
- flat(ellipse(758,485,19,19,48),0xd7cebc,.092)
- line(ellipse(758,485,17,17,48),.74,granite,.108,true)
+ activityWalk(exclude)
  boxGarden(758,485,5.62,5.62,true)
  planters.push([758,485])
- exclude(outline)
 }
 export function northCourts(exclude,path){
  use('F')

@@ -1,10 +1,16 @@
 # 成都东软学院 · 青城山校园漫游
 
-成都东软学院主校区和成都健康医疗科技产业园校区的非官方三维模型。支持在电脑浏览器里连续步行、俯瞰和选点，附以米为单位的通用 GLB。
+成都东软学院主校区和成都健康医疗科技产业园校区的非官方三维模型。可在电脑浏览器里连续步行、俯瞰和选点，附以米为单位的通用 GLB。
 
 ![从草坡望向钟楼的模型画面](sources/posters/start.jpg)
 
-## 在电脑上打开
+## 直接下载
+
+[浏览器离线包](https://github.com/SiyanHub/nsu-campus/releases/download/v0.4.0-preview.1/NSU-browser.zip) · [通用 GLB 模型](https://github.com/SiyanHub/nsu-campus/releases/download/v0.4.0-preview.1/NSU-GLB.zip) · [版本记录和校验值](https://github.com/SiyanHub/nsu-campus/releases/tag/v0.4.0-preview.1)
+
+下载浏览器包后先解压，双击 `index.html` 即可进入校园。下载包来自对应的预览版提交。主分支仍在根据公开资料补充细节，如需最新模型可按下方步骤构建。
+
+## 从源码构建
 
 使用 Node.js 22.12 或更新版本。在仓库根目录运行
 
@@ -36,13 +42,13 @@ npm run verify
 - 52 个楼号、157 个分区轮廓。双校区分别设置基准方向，部分建筑按航拍边线单独调整。
 - 情人坡采用连续高度场，包含两侧隆起、浅沟与林缘。竹丛包含竹节、枝叶与碰撞范围。F12 双段转折楼梯的步行高度跟随台阶变化。
 - 模型保留校门、门卫室、栅栏和球场围网。移动时会检测建筑、水体、栏杆与树干，尽量沿障碍表面滑动。
-- Rust 与 WebAssembly 负责空间计算，Three.js 负责实时显示。模型图集与路线封面由浏览器实景渲染器生成。公开版不会下载校方原始照片、历史全景或视频。
+- Rust 与 WebAssembly 负责空间计算，Three.js 负责实时显示。模型图集与路线封面由浏览器渲染器生成。公开版不会下载校方原始照片、历史全景或视频。
 
 ## 数据、范围与复核
 
 本项目以米为单位复原校园。建筑高度、入口朝向、林下道路、树种密度、坡高以及门禁开合状态仍有推估。相机位置来自不同日期的照片和视频，缺少整校同日测绘与每条路双向覆盖。模型不能证明任意位置已达到实景精度。校内道路或设施的实际通行情况以现场为准。
 
-[资料来源和许可](DATA.md) · [场地观察记录](sources/campus-field.json) · [围栏与校门](sources/rim-evidence.json) · [健康园](sources/health-residences.json) · [题字说明](sources/inscriptions.md)
+[资料来源和许可](DATA.md) · [场地观察记录](sources/campus-field.json) · [情人坡北岸](sources/lawn-bank-evidence.json) · [围栏与校门](sources/rim-evidence.json) · [健康园](sources/health-residences.json) · [题字说明](sources/inscriptions.md)
 
 ## 开发和检查
 

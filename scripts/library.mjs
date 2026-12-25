@@ -1,16 +1,295 @@
-// The east approach follows the two NSU environment images, 03_b and 04_b.
-// Door, wings and folded front canopy share a single coordinate frame. The
-// west recesses, atrium and side screens use the visible roof perimeter.
-import {box,p,post,rect,loc,meta,quad,pad,ground,face,tone,ellipse,flat,line,smooth,g} from './mesh.mjs'
+// A11. The east entrance is named in the university's 30 June drill report.
+// https://lib.nsu.edu.cn/2026/51F52911-BD80-4E4B-8621-731234663993.html
+// Door, wings and the folded canopy use the frame fitted to environment
+// photos 03_b and 04_b. A conventional glass door is inferred at the west
+// recess from the separate reference to the west desk below. The side
+// elevations, atrium, heights and exact paving layout are estimates.
+// https://lib.nsu.edu.cn/2026/6F73D7AE-8C4A-4A71-A2B0-A4BE42CC8054.html
+import {box,p,post,rect,loc,meta,quad,ground,face,tone,flat,line} from './mesh.mjs'
+import {keys} from './surfaces.mjs'
+import {project} from './plan.mjs'
+import {plant} from './botany.mjs'
 import {study} from './facades.mjs'
+import {tube} from './landmarks.mjs'
 import {projectQuad} from './court.mjs'
+import {openBuild} from './release-mode.mjs'
+
 const stone=0xb6ada0,plinth=0xa49582,edge=0xd4d5cd,metal=0x383e42
 const folded=0x72827f,glazing=0x3c5b6a
-export function library(q,base){
+const ashlar=keys.indexOf('Limestone'),glass=keys.indexOf('Glass')
+const {min,max,sin}=Math
+
+// Elevations use one course datum, about ten courses per metre. The grid
+// splits 0.5 m horizontally, while all vertical coordinates are metres.
+function stoneBlock(x,z,r,b,h,k){
+ const wall=(u,v,a,c,L,M)=>{
+  const uv=[[L,-h/1.63],[L,-k/1.63],[M,-k/1.63],[M,-h/1.63]]
+  face(p(u,v,h),p(u,v,k),p(a,c,k),0xf6f9ff,p(a,c,h),{mat:ashlar,uv})
+ }
+ const repeat=4.82
+ wall(x,z,r,z,x/repeat,r/repeat)
+ wall(r,z,r,b,z/repeat,b/repeat)
+ wall(r,b,x,b,r/repeat,x/repeat)
+ wall(x,b,x,z,b/repeat,z/repeat)
+ quad(p(x,z,k),p(x,b,k),p(r,b,k),p(r,z,k),0xcdcbc3)
+ quad(p(x,z,h),p(r,z,h),p(r,b,h),p(x,b,h),0xa8a69e)
+}
+
+function westDoor(build,floor){
+ const lift=ground(190.3,156.95)+.104-floor
+ const block=(x,z,r,b,h,k,col)=>build(x,z,r,b,h+lift,k+lift,col)
+ const frame=0x2b3031
+ block(190.35,151.12,191.18,162.97,-.35,3.86,frame)
+ for(let j=0;j<4;j++){
+  const a=151.37+2.86*j,b=a+2.7
+  block(190.275,a,190.36,b,.045,2.87,0x335061)
+  block(190.276,a,190.36,b,2.96,3.68,0x4a6774)
+ }
+ for(const v of [156.71,157.26])block(190.04,v,190.36,v+.085,.94,1.66,0xb2b7b8)
+ block(187.64,149.7,191.32,164.42,3.85,4.07,frame)
+ block(187.5,149.62,191.36,164.51,4.07,4.16,edge)
+ for(const v of [151.23,162.81])block(187.91,v,190.73,v+.29,3.69,3.87,frame)
+ const apron=[[174.7,144.2],[191.28,144.2],[191.28,169.3],[174.7,169.3]]
+ flat(apron,0xd7cebc,.103)
+}
+
+// A shallow view into the vestibule. The public edition uses an abstract
+// metal lattice and red accent in place of the photographed lobby art.
+// The opening remains inside the building's exterior collision footprint.
+function lobby(unit,front){
+ front(-5.01,5.01,-6.17,-5.88,-.87,3.391,0x50555a)
+ front(-5.01,5.01,-5.89,-.063,-.68,.013,0x8b8a82)
+ front(-5.01,5.01,-5.89,-.062,2.784,3.32,0x272c32)
+ for(let s of [-1,1]){
+  front(s*4.924,s*5.094,-5.89,-.084,-.68,3.31,0x222729)
+  front(s*2.088,s*2.19,-1.784,.047,.016,2.765,0x282d35)
+ }
+ if(!openBuild){
+  study(keys.indexOf('NsuLibrary'),unit,-2.403,2.403,.057,2.95,-4.741,
+   [322,218],[499,217],[499,465],[322,466],3,3)
+  return
+ }
+ // Irregular metal rods overlap in depth behind an approximate
+ // suspended figure. The rear wall is deliberately opaque.
+ const node=(j,k)=>unit(
+  -3.83+.953*j+.325*sin(j*5.34+k*8.41),
+  .367+.447*k+.179*sin(j*4.247+k*3.55),
+  -4.384+.466*sin(j*8.245+k*2.1))
+ for(let k=0;k<=4;k++)for(let j=0;j<=8;j++){
+  const a=node(j,k)
+  if(j)tube(a,node(j-1,k),.021,.021,(j+k)%4?0xb2b7b0:0x434546,0,5)
+  if(k&&j!==8)tube(a,node(j+(j%2?1:0),k-1),.017,.019,0x777879,0,5)
+  if(k&&j&&j%2===0)tube(a,node(j-1,k-1),.013,.012,0xbcbeb6,0,5)
+ }
+ const figure=0x842127
+ const stroke=(...points)=>{
+  for(let i=1;i<points.length;i++){
+   const [x,h,d,r]=points[i-1],[X,H,D,R]=points[i]
+   tube(unit(x,h,d),unit(X,H,D),r,R,figure,0,9)
+  }
+ }
+ const head=[.305,2.221,-3.39,.092],neck=[.351,2.131,-3.4,.055],chest=[.423,1.97,-3.426,.143]
+ const waist=[.524,1.674,-3.453,.096],hips=[.478,1.524,-3.423,.117]
+ stroke([.322,2.306,-3.397,.017],head,neck,chest,waist,hips)
+ stroke([.33,2.04,-3.4,.071],[-.09,1.95,-3.34,.045],[-.61,1.828,-3.4,.023])
+ stroke([.534,2.039,-3.447,.063],[.724,1.859,-3.57,.043],[.874,1.732,-3.78,.024])
+ stroke(hips,[.031,1.225,-3.325,.069],[-.54,1.003,-3.295,.037],[-.707,.935,-3.27,.022])
+ stroke(hips,[.483,1.198,-3.548,.072],[.224,.849,-3.654,.033],[.083,.814,-3.661,.021])
+ front(-4.82,4.82,-5.55,-3.041,.03,.186,0x222628)
+}
+
+// The eastern portal is a pair of projecting masonry cheeks. The name
+// stands in front of the wall above a transom, four side lights and
+// the central opening. Operational door positions vary by photograph.
+function eastDoor(title,unit,front,door,c,floor){
+ const frame=0x202528,dark=0x151b1e
+ const pane=(l,r,h,k,d,col)=>face(unit(l,h,d),unit(r,h,d),unit(r,k,d),col,unit(l,k,d),{mat:glass})
+ front(-18.55,18.55,-21.35,-6.27,-1.43,12.42,stone)
+ front(-10.49,10.49,-21.35,-1.29,8,12.44,stone)
+ front(-6.58,6.58,-6.28,0,3.32,11.65,stone)
+ lobby(unit,front)
+ front(-5.09,5.09,-.21,-.023,2.759,3.348,frame)
+ for(let s of [-1,1])front(s*2.14,s*5.09,-.21,-.023,.02,2.767,frame)
+ const grid=[-4.95,-3.58,-2.14,0,2.14,3.58,4.95]
+ for(let j=1;j<grid.length;j++){
+  const l=grid[j-1],r=grid[j]
+  const col=[0x294554,0x365360,0x263843,0x20303c,0x314b57,0x355566][j-1]
+  if(j===3||j===4)continue
+  if(openBuild)pane(l+.058,r-.058,.105,2.703,.011,col)
+  else{
+   const [x,y]=({1:[169,221],2:[232,285],5:[536,588],6:[604,655]})[j]
+   study(keys.indexOf('NsuLibrary'),unit,l+.058,r-.058,.105,2.703,.011,
+    [x,224],[y,224],[y,478],[x,478],2,3)
+  }
+  front(l+.065,r-.065,-.031,.074,.058,.113,0x52575a)
+ }
+ if(openBuild){
+  for(let j=1;j<grid.length;j+=2)pane(grid[j-1]+.048,grid[j+1]-.048,2.801,3.282,.016,0x3d6471)
+ }else study(keys.indexOf('NsuLibrary'),unit,-4.925,4.925,2.801,3.282,.015,
+  [161,159],[660,159],[660,208],[161,208],5,2)
+ for(let a of grid)if(a!==0)front(a-.061,a+.061,-.15,.112,.018,2.771,frame)
+ for(let a of [-4.99,-2.14,2.14,4.99])front(a-.063,a+.063,-.161,.13,2.711,3.36,frame)
+ front(-5.06,5.06,-.146,.139,2.71,2.8,dark)
+ front(-5.06,5.06,-.146,.11,3.271,3.36,frame)
+ // The metal pulls return to the narrow jambs above and below the grip.
+ for(let m of [-3.58,3.58])for(let s of [-1,1]){
+  const a=m+s*.144
+  for(let h of [.947,1.533])front(a-.034,a+.034,.013,.255,h,h+.034,metal)
+  front(a-.039,a+.039,.194,.278,.931,1.591,0x878f8e)
+ }
+ // A fitted dark inscription, in traditional characters as on the lintel.
+ title('華天圖書館',door+.118,c,floor+3.724,1.622,90,0x292934,.121,1.244)
+ front(-5.18,5.18,-.286,.418,-.25,.032,0xb2b0a6)
+ front(-2.075,2.075,.27,1.444,-.024,.014,0x965036)
+ for(let s of [-1,1]){
+  const panel=(l,r,a,b,h,k,col)=>front(s*l,s*r,a,b,h,k,col)
+  panel(5.04,6.651,-6.28,0,-1.43,4.12,stone)
+  panel(6.58,12.28,-6.28,1.176,-1.43,6.92,stone)
+  const cheek=rect(door,c-s*6.58,door+1.176,c-s*12.28)
+  meta.obstacles.push({id:'A11',feature:'Portal return',pts:cheek.map(t=>loc(...t))})
+  panel(6.58,12.28,-6.28,.003,6.912,10.47,stone)
+  panel(12.28,18.531,-6.28,-.176,-1.43,9.46,stone)
+  panel(12.28,17.14,-.3,.054,-1.43,9.49,stone)
+  if(s<0){
+   const x=12.272,z=17.134
+   const point=(u,h)=>unit(s*u,h,1.177-1.121*(u-x)/(z-x))
+   const a=point(x,-1.43),b=point(x,6.913),d=point(z,-1.43),e=point(z,6.913)
+   const t=(floor+6.913)/-1.63,k=(floor-1.43)/-1.63
+   face(d,a,b,0xf6f9ff,e,{mat:ashlar,uv:[[1.033,k],[0,k],[0,t],[1.033,t]]})
+   const pts=[[door+1.176,c+x],[door+.055,c+z],[door,c+z],[door,c+x]]
+   meta.obstacles.push({id:'A11',feature:'Angled return',pts:pts.map(t=>loc(...t))})
+  }
+  // The high pair of vents appears above the north window. The
+  // matching south wall is unbroken above its top-hung light.
+  if(s>0)for(let m of [13.48,16.04]){
+   panel(m-.984,m+.984,.051,.105,4.162,6.618,dark)
+   for(let k=0;k<29;k++){
+    const y=4.188+k*.082
+    const v=(u,h,d)=>unit(s*(m+u),h,d)
+    quad(v(-.933,y,.201),v(.933,y,.201),v(.933,y+.064,.124),v(-.933,y+.064,.124),0x393c3a)
+   }
+   for(const a of [m-.988,m+.934])panel(a,a+.06,.072,.22,4.16,6.623,metal)
+  }
+  panel(17.13,18.49,-.177,-.052,.79,3.62,frame)
+  pane(s*17.21,s*18.374,2.214,3.531,-.026,0x324750)
+  const slope=(a,h,d=0)=>unit(s*a,h,-.016+.49*(2.157-h)+d)
+  const shutter=(l,r,h,k,d,col,mat)=>face(slope(l,h,d),slope(r,h,d),slope(r,k,d),col,slope(l,k,d),mat)
+  shutter(17.16,18.437,.893,2.164,0,frame)
+  shutter(17.26,18.337,.965,2.111,.022,0x416370,{mat:glass})
+  // Downpipe, four saddles and the gutter elbow sit inside the outer pier.
+  const z=c-s*18.29,x=door+1.52
+  post(x,z,.111,floor-.316,floor+6.7,0x443733,10)
+  for(let h of [.52,2.42,4.25,6.19]){
+   post(x,z,.131,floor+h,floor+h+.063,0x302e2b,10)
+   panel(18.29,18.54,1.461,1.577,h+.012,h+.046,0x3a3634)
+  }
+  panel(18.16,18.387,1.43,2.16,6.554,6.728,0x372d2a)
+  // A grille on the high side face remains visible above the eave.
+  panel(18.392,18.528,1.378,4.026,8.164,10.384,dark)
+  for(let j=0;j<23;j++)panel(18.321,18.459,1.418,3.986,8.218+j*.091,8.261+j*.091,metal)
+ }
+}
+
+
+// Frames, blinds and red hoods on the north wing are also used on the less
+// visible south side. The glass stays reflective in the photo-free model.
+function wingWindows(here,elem,l,r,side,j){
+ elem(l,r,.027,.137,1.058,11.43,0x222a2b)
+ const pane=(a,b,h,k,col)=>{
+  const [x,y]=side>0?[a,b]:[b,a]
+  face(here(x,h,.152),here(y,h,.152),here(y,k,.152),col,here(x,k,.152),{mat:glass})
+ }
+ if(!openBuild){
+  const x=[688,719.5,749,777.4][j],y=[713.9,743.6,772.5,798.85][j]
+  const t=u=>228.4-(u-688)*.054,b=u=>343.4-(u-688)*.135
+  const sample=[[x,t(x)],[y,t(y)],[y-1.55,b(y)],[x-1.55,b(x)]]
+  if(side<0)[sample[0],sample[1],sample[2],sample[3]]=[sample[1],sample[0],sample[3],sample[2]]
+  projectQuad(here,l,r,1.08,11.43,.152,sample,4,7,0xf6feff,keys.indexOf('NsuHall'),901,507)
+ }
+ const levels=[[1.16,3.41,4.02],[4.25,6.88,7.59],[7.91,10.25,11.34]]
+ const mid=(l+r)/2
+ for(const [i,[sill,bar,top]]of levels.entries()){
+  if(openBuild)for(let q of [-1,1]){
+   const a=q<0?l+.201:mid+.074,b=q<0?mid-.074:r-.201
+   pane(a,b,sill,bar-.053,((i+j+q+2)%4===0)?0x314758:0x3d6574)
+   pane(a,b,bar+.064,top,0x648698)
+  }
+  elem(l+.18,r-.18,.154,.286,bar-.05,bar+.052,metal)
+  elem(mid-.066,mid+.066,.154,.312,sill,top,metal)
+ }
+}
+
+// Spare umbrella racks visible against the two wall returns. The
+// current court is kept clear for the approach to the doors.
+function racks(front,door,c,floor){
+ for(const s of [-1,1]){
+  for(let i=0;i<2;i++){
+   const a=2.37+i*2.18,b=a+1.98
+   const z=c-s*17.82,y=ground(door+a,z)-floor+.104
+   const seat=(l,r,u,v,h,k,col)=>front(s*l,s*r,u,v,h+y,k+y,col)
+   for(let v of [17.29,18.2])for(let u of [a,b])seat(v,v+.084,u,u+.081,0,1.03,0x262830)
+   seat(17.31,18.26,a,b,.043,.152,0x37393b)
+   seat(18.14,18.22,a,b,.15,.981,0x22272a)
+   for(let j=0;j<4;j++){
+    const h=.258+j*.216
+    seat(17.326,18.227,a,b,h,h+.046,0x3b4144)
+    for(let n=0;n<6;n++){
+     const u=a+.13+n*.301
+     seat(17.287,17.358,u,u+.115,h+.054,h+.114,0xb5b5a8)
+    }
+   }
+  }
+  const pts=rect(door+2.37,c-s*17.29,door+6.61,c-s*18.28)
+  meta.obstacles.push({id:'A11',feature:'Side rack',pts:pts.map(t=>loc(...t))})
+ }
+}
+
+// Rectangular 1.2 m by 0.6 m pieces with thin mortar joints. Each edge
+// follows the same grade function as the paths into the forecourt.
+function forecourt(){
+ const spans=[
+  [358.06,139.05,175.91],[364.69,139.05,175.91],[365.05,138.4,176.61],
+  [374.78,138.4,176.61],[381.71,139.26,175.75],[391.6,142.24,173.47],
+  [399.31,144.98,172.3],[406.13,147.86,169.28],[411.8,151.42,164.72]
+ ]
+ const rim=[...spans.map(([u,v])=>[u,v]),...spans.map(([u,,v])=>[u,v]).reverse()]
+ flat(rim,0x8f908b,.093)
+ const clip=(pts,limit,sign)=>{
+  const out=[]
+  for(let i=0;i<pts.length;i++){
+   const [a,b]=pts[i],[d,e]=pts[(i+1)%pts.length]
+   const inside=(b-limit)*sign>=0
+   if(inside)out.push([a,b])
+   if(inside!==((e-limit)*sign>=0))out.push([a+(d-a)*(limit-b)/(e-b),limit])
+  }
+  return out
+ }
+ for(let i=1;i<spans.length;i++){
+  const [x,l,r]=spans[i-1],[end,L,R]=spans[i]
+  const edge=(u,a,b)=>a+(b-a)*(u-x)/(end-x)
+  for(let j=0;j<45;j++){
+   const a=max(x,358.06+j*1.2+.007),b=min(end,358.06+(j+1)*1.2-.007)
+   if(b-a<.001)continue
+   const strip=[[a,edge(a,l,L)],[b,edge(b,l,L)],[b,edge(b,r,R)],[a,edge(a,r,R)]]
+   for(let k=-9;k<=8;k++){
+    const v=157.48+k*2.4+(j%2)*1.2
+    const tile=clip(clip(strip,v+.007,1),v+2.393,-1)
+    if(tile.length>2)flat(tile,tone(0xc4c0b8,1+.025*sin(j*632+k*31)),.104)
+   }
+  }
+ }
+ for(let side of [1,2])line(spans.map(row=>[row[0],row[side]]),.225,0xb5b4ad,.109)
+}
+
+export function library(q,base,title){
  const c=157.48,door=358.11,e=373.46,H=13.57,R=17.09
  const floor=ground(door,c)+.125
  const unit=(a,n,d)=>p(door+d,c-a,floor+n)
- const block=(x,z,r,b,l,h,col)=>box(x,z,r,b,floor+l,floor+h,col)
+ const block=(x,z,r,b,l,h,col)=>{
+  const a=min(x,r),t=min(z,b),u=max(x,r),v=max(z,b)
+  if(col===stone)stoneBlock(a,t,u,v,floor+l,floor+h)
+  else box(a,t,u,v,floor+l,floor+h,col)
+ }
  const front=(l,r,d,f,h,k,col)=>block(door+d,c-r,door+f,c-l,h,k,col)
  const slab=(x,z,r,b,h,top=.46)=>{
   block(x,z,r,b,-1.89,h-top,stone)
@@ -58,6 +337,7 @@ export function library(q,base){
  block(191,141.5,191.57,172,.47,15.84,glazing)
  for(let i=0;i<=9;i++)block(190.65,141.48+3.383*i,191.13,141.69+3.383*i,.31,16.01,edge)
  for(let j=0;j<=8;j++)block(190.73,141.36,191.06,172.25,.39+j*1.924,.5+j*1.924,metal)
+ westDoor(block,floor)
  // Long glazed lantern with a slight twin fall and ventilators on the flat roof.
  block(220,133,290.36,180.5,R-.44,R+.59,0x707572)
  for(let side of [-1,1]){
@@ -85,15 +365,9 @@ export function library(q,base){
   const here=(a,h,d)=>p(e+d,c-side*a,floor+h)
   const elem=(a,b,D,d,h,k,m)=>block(e+D,c-side*a,e+d,c-side*b,h,k,m)
   elem(25.635,57.84,0,.154,-1.2,.42,plinth)
-  const starts=[688,719.5,749,777.4,804.5]
-  const stops=[713.9,743.6,772.5,798.85]
   for(let j=0;j<4;j++){
    const l=31.13+j*6.57,r=l+5.52
-   const x=starts[j],y=stops[j]
-   const t=(x)=>228.4-(x-688)*.054,b=(x)=>343.4-(x-688)*.135
-   const sample=[[x,t(x)],[y,t(y)],[y-1.55,b(y)],[x-1.55,b(x)]]
-   if(side<0)sample.reverse(),sample.push(sample.shift()),sample.push(sample.shift())
-   projectQuad(here,l,r,1.08,11.43,.088,sample,4,7,0xf6feff,38,901,507)
+   wingWindows(here,elem,l,r,side,j)
    for(let a of [l,r]){
     elem(a-.186,a+.189,.021,.36,1.02,11.544,stone)
     elem(a-.07,a+.07,.063,.181,1.12,11.46,metal)
@@ -116,38 +390,20 @@ export function library(q,base){
   front(s*10.49,s*18.52,-21.35,-.16,6.12,15.24,stone)
   front(s*10.47,s*18.73,-21.35,-.085,15.24,15.31,edge)
   front(s*18.54,s*25.61,-21.35,0,-1.05,13.38,stone)
-  front(s*18.46,s*21.57,.01,.17,8.46,10.82,glazing)
-  for(let h of [1.81,4.19,8.3,10.73])front(s*18.61,s*21.66,.069,.28,h,h+.08,metal)
-  front(s*17.1,s*18.89,-.1,.05,-.71,3.92,glazing)
  }
- // Sunken foyer: the camera can see the original lobby sculpture through
- // the opening, on a second surface behind the door jambs.
- front(-18.55,18.55,-21.35,-6.27,-1.43,12.42,stone)
- front(-10.49,10.49,-21.35,-1.29,8,12.44,stone)
- front(-18.56,-6.66,-6.28,0,-1.43,7.94,stone)
- front(6.66,18.56,-6.28,0,-1.43,7.94,stone)
- front(-6.66,6.66,-6.28,0,4.74,11.65,stone)
- front(-6.77,6.77,-6.41,.46,-1.43,.012,0xc3bdab)
- front(-2.19,2.12,-.06,1.78,.012,.034,0xb85125)
- const photo=(l,r,T,B,D=0,h=0,k=0)=>{
-  const span=13.38/688,step=4.77/491,scale=1-D/26
-  const a=v=>((v-413)*span)*scale
-  const y=v=>1.49+((491-v)*step-1.49)*scale
-  study(20,unit,a(l),a(r),y(B)+h,y(T)+k,.22+D,[l,T],[r,T],[r,B],[l,B],4,3)
+ eastDoor(title,unit,front,door,c,floor)
+ // Small A with paired numerals visible on the north entrance pier in 04_b.
+ const badge=0x383633,u=21.48
+ for(let s of [-1,1]){
+  const a=(x,h,d=6.739)=>unit(u+s*x,10.18+h,d)
+  for(let d of [6.739,6.581])quad(a(.487,0,d),a(.133,.887,d),a(-.004,.887,d),a(.308,0,d),badge)
+  for(let [x,t] of [[.487,.133],[.308,-.004]])quad(a(x,0),a(t,.887),a(t,.887,6.581),a(x,0,6.581),badge)
  }
- photo(69,757,0,213)
- photo(69,321,213,491)
- photo(507,757,213,491)
- photo(305,526,201,496,-6.08,-.025,.037)
- for(const s of [-1,1]){
-  front(s*6.6,s*6.91,-6.09,1.04,-.28,4.905,stone)
-  for(const v of [1.82,2.32,3.61,4.93])front(s*v-.055,s*v+.055,.14,.34,.025,2.76,0x20262a)
-  front(s*1.83,s*2.02,-.91,.29,.02,2.78,metal)
-  front(s*4.92,s*5.09,-.09,.61,0,3.31,0x252d30)
-  front(s*2.31,s*2.36,.28,.53,1.16,1.64,edge)
+ front(u-.306,u+.306,6.583,6.738,10.469,10.553,badge)
+ for(let t of [u+.54,u+.878]){
+  front(t,t+.135,6.584,6.739,10.182,10.698,badge)
+  front(t-.094,t+.132,6.584,6.739,10.572,10.699,badge)
  }
- front(-4.96,4.98,.17,.51,2.71,2.78,metal)
- front(-5.06,5.07,.22,.41,3.25,3.31,metal)
  // Folded standing-seam roof, including the return at both ends.
  const roof=(a,t,h=0)=>unit(a,12.47-5.4*t+h,-1.3+14.46*t)
  for(let i=-33;i<33;i++){
@@ -158,38 +414,60 @@ export function library(q,base){
   quad(roof(l,1),roof(r,1),roof(r,1,-.184),roof(l,1,-.184),0x445857)
   if(f>0)quad(roof(l,f),roof(r,f),roof(r,f,-.184),roof(l,f,-.184),0x88978c)
  }
- for(let s of [-1,1]){
-  let a=18.249*s
+ // The folded outer roof meets a low black coffered soffit. Deep braces
+ // are apparent looking in either direction from below the eave.
+ front(-18.35,18.35,-.12,13.145,6.841,6.926,0x252629)
+ for(let j=-3;j<=3;j++){
+  const a=j*5.964
+  front(a-.211,a+.211,-.171,13.137,6.589,6.85,0x353434)
+ }
+ for(const d of [2.18,7.15,12.69])front(-18.3,18.3,d,d+.364,6.618,6.867,0x393b3a)
+ front(-18.384,18.384,13.052,13.195,6.657,7.025,0x434746)
+ for(let side of [-1,1]){
+  const a=18.247*side
   quad(roof(a,.482),roof(a,1),roof(a,1,-.184),roof(a,.482,-.184),0x676f68)
-  for(let j=0;j<2;j++)front((10.31+6*j)*s,(10.51+6*j)*s,-.58,12.76,6.76,6.98,0x5e6964)
+  const b=9.954*side
+  quad(roof(b,0),roof(b,.482),roof(b,.482,-.184),roof(b,0,-.184),0x555d5d)
  }
- const plaza=smooth([[356,139.5],[371,138.13],[378,141],[390,142],[401,146],[411,151],[412,162],[407,172],[401,174],[392,173],[386,174],[378,178],[357,175.6]],2)
- flat(plaza,0xc3bdab,.103)
- line(plaza,.39,0xb2ac99,.12,true)
- for(const j of [-1,1]){
-  const z=c+j*18.7
-  for(let u of [390.1,401.7]){
-   const a=ground(u,z)
-   post(u,z,.158,a+.05,a+3.76,edge,10,.082)
-   post(u,z,.3,a,a+.31,metal)
-   for(let offset of [-.83,0,.83]){
-    let h=offset===0?3.82:3.55
-    post(u,z+offset,.17,a+h-.49,a+h,edge,8,.23)
-   }
-   block(u-.065,z-.98,u+.063,z+.98,a-floor+3.03,a-floor+3.15,edge)
+ forecourt()
+ racks(front,door,c,floor)
+ // Retain clear sightlines down the central approach. Lighting stands
+ // on the verges and does not occupy the intersecting north-south path.
+ for(const [u,z]of [[381.83,137.39],[402.34,141.16],[381.64,178.26],[401.7,175.91]]){
+  const a=ground(u,z)
+  post(u,z,.116,a-.083,a+3.32,0x7d807b,10,.071)
+  post(u,z,.254,a-.09,a+.326,edge)
+  for(let offset of [-.83,0,.83]){
+   const h=offset===0?3.82:3.55
+   post(u,z+offset,.147,a+3.053,a+h-.344,metal,8,.109)
+   post(u,z+offset,.154,a+h-.34,a+h,0xe1dfc5,8,.236)
+   post(u,z+offset,.284,a+h,a+h+.113,metal,8,.03)
   }
- }
- // The freestanding notice board next to the door is textured from the same
- // campus view. It sits on the margin, clear of the central walking line.
- const board=(s,h,d)=>p(368.2+s,140.62-d,floor+h)
- block(368.12,140.66,374.29,141.02,-.31,1.89,metal)
- projectQuad(board,0,6.06,0,1.86,-.442,[[593,340],[625,351],[625,374],[593,362]],5,3,0xffffff,38,901,507)
- meta.obstacles.push({id:'A11',feature:'Library board',pts:rect(368,140.45,374.5,141.16).map(m=>loc(...m))})
- // Paired waste bins visible to the left of the photographed entry.
- for(let v of [166.65,168.55]){
-  post(360.01,v,.617,floor,floor+.94,0x33393b,12,.78)
-  post(360.01,v,.825,floor+.94,floor+1.035,0x2d3234,12)
-  post(360.01,v,.61,floor+1.034,floor+1.042,0x111415,12)
+  block(u-.065,z-.98,u+.063,z+.98,a-floor+3.03,a-floor+3.118,metal)
+  meta.plants.push(loc(u,z))
+  ;(meta.streetLights??=[]).push(p(u,z,a+3.676))
  }
  return floor+R+1.98
+}
+
+// The camera in the 2026 exercise sees a row of tall slender crowns to
+// the north. The broadleaves farther south sit behind the pale apron.
+// Existing ginkgo and cedar trees on the south wing remain in garden().
+const approach=[
+ ['Grove',397,99,2.52,14.6],['Canopy',396.4,106.8,2.47,15.43],
+ ['Grove',397.2,115,2.79,14.81],['Canopy',397.7,124.1,2.56,13.43],
+ ['Grove',382.2,100.2,3.44,10.56],['Grove',382.1,128.4,2.81,6.74],
+ ['Canopy',411.5,130.2,3.64,8.31],['Grove',426.8,116.3,4.18,13.65],
+ ['Canopy',407.1,180.7,3.47,8.78],['Grove',402.1,190.6,4.31,11.23],
+ ['Canopy',414.5,197,4.87,13.41],['Grove',424.9,184.4,4.43,12.35],
+ ['Canopy',380.4,188.8,2.48,7.37],['Grove',405.2,210.5,4.84,12.71]
+]
+export function libraryPlanting(clear){
+ for(const [tree,u,v,r,h] of approach){
+  const [x,z]=project('M',u,v)
+  if(!clear(x,z,.59)||meta.plants.some(([a,b])=>Math.hypot(x-a,z-b)<Math.max(2.56,r*.93)))continue
+  plant(tree,x,z,r,h,.137*u+.45*v)
+  meta.plants.push([x,z])
+  meta.photoTrees.push({id:'A11',u,v,height:h})
+ }
 }

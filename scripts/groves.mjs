@@ -15,7 +15,9 @@ function model(i){
  const stride=terrain.bamboo_stride(),n=terrain.bamboo_quads()
  if(stride!==37||n<1000||ma.some(k=>k<0))throw Error('Incomplete Rust bamboo library')
  const data=new Float32Array(terrain.memory.buffer,ptr,n*stride).slice()
- return {data,n,stride,count:terrain.bamboo_culms(),radius:terrain.bamboo_clearance(),items:[]}
+ let top=0
+ for(let i=0;i<data.length;i+=stride)for(let j=i+2;j<i+stride;j+=9)top=max(top,data[j])
+ return {data,n,stride,top,count:terrain.bamboo_culms(),radius:terrain.bamboo_clearance(),items:[]}
 }
 function emit(q,id){
  if(!q.items.length)return
@@ -35,7 +37,7 @@ function emit(q,id){
 // Restrict edits to the camera footprint. The rest of the campus retains its field controls.
 export function groveLayout(clear){
  const boxes=refs.zones.flatMap(q=>q.clear)
- const library=Array.from({length:6},(_,i)=>model(i))
+ const library=Array.from({length:9},(_,i)=>model(i))
  const near=(x,z,R)=>meta.plants.some(([a,b])=>(x-a)**2+(z-b)**2<R**2)
  const template=(x,z)=>library[(Math.floor(x*13+z*7)>>>0)%6]
  let rng=23281
@@ -49,20 +51,28 @@ export function groveLayout(clear){
  meta.bambooDiscs=[];meta.groves=[]
  for(let {id,label,centres} of refs.zones){
   let stems=0,planted=[]
-  for(const [u,v,h] of centres){
-   const p=template(u,v)
-   const radial=.91+rand()*.18
+  for(const [u,v,hint] of centres){
+   const key=Math.floor(u*13+v*7)>>>0
+   const east=id==='LAWN_E'
+   const p=east?library[6+key%3]:template(u,v)
+   const radial=(.91+rand()*.18)*(east?1.22:1.)
+   // Both lawn obliques constrain the crown, not individual culm heights.
+   const mound=Math.min(1.,((u-745)/11.3)**2+((v-665)/11.8)**2)
+   const target=east?9.58+4.55*(1.-mound)+1.34*Math.sin(u*11.6-v*.87):null
+   const h=east?target/p.top:hint
    const yaw=rand()*6.283185
    const radius=p.radius*radial+.277
    // Keep paths, existing lights and hard corners clear, including the lowest canes.
    for(let j=0;j<61;j++){
     const a=j*2.399963,r=1.28*Math.sqrt(j)
     const U=u+r*cos(a),V=v+r*sin(a),[x,z]=project('M',U,V)
+    // Sandpit side of the southeast fence must stay free.
+    if(id==='PIT'&&V<1182.17+2*radius+(U<1377?(U-1377)*.315:U>1449?(1449-U)*.416:0))continue
     if(!clear(x,z,radius+.17)||near(x,z,radius+.35)||meta.bambooDiscs.some(([a,b,d])=>(a-x)**2+(b-z)**2<(d+radius-.27)**2))continue
     const y=plane(x,z)
     p.items.push({translation:[x,y,z],scale:[radial,h,radial],rotation:[0,sin(yaw*.5),0,cos(yaw*.5)]})
-    meta.bambooDiscs.push([x,z,radius]);foliage.push([x,z,2.6*radial,7*h])
-    planted.push([U,V,h,library.indexOf(p)]);stems+=p.count
+    meta.bambooDiscs.push([x,z,radius]);foliage.push([x,z,2.6*radial,p.top*h])
+    planted.push([U,V,h,library.indexOf(p),p.top*h]);stems+=p.count
     break
    }
   }
@@ -72,10 +82,9 @@ export function groveLayout(clear){
  // Conifers, autumn ginkgos, willows and roadside shade in the school album.
  const trees=[
   [709,620,1.48,6.26,'Ginkgo'],[714,726,1.48,6.7,'Ginkgo'],[670,698,1.35,6,'Ginkgo'],
-  [749,597,2.38,9.1,'Cedar'],[743,588,2.52,9.97,'Cedar'],[610,540,3.2,12.08,'Cedar'],
-  [600,539,2.78,11.4,'Cedar'],[591,545,3.4,13.8,'Cedar'],[466,593,2.59,10.6,'Cedar'],
+  [749,597,2.38,9.1,'Cedar'],[743,588,2.52,9.97,'Cedar'],[466,593,2.59,10.6,'Cedar'],
   [459,602,2.16,9.27,'Cedar'],[488,561,2.6,6.1,'Willow'],[545,538,3.89,7.8,'Willow'],
-  [568,544,2.4,5.2,'Grove'],[575,545,2.32,4.2,'Crown'],[457,666,2.06,4.95,'Crown'],
+  [457,666,2.06,4.95,'Crown'],
   [797,704,3.48,8.27,'Canopy'],[780,655,3.58,8.44,'Grove'],[728,660,2.74,5.81,'Crown'],
   [773,634,2.76,7.86,'Grove'],[455,716,.68,1,'Shrub'],
   [867,537,2.85,10.12,'Cedar'],[908,539,2.43,8.22,'Cedar'],[938,541,3.3,9.14,'Grove'],

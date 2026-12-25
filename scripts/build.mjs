@@ -3,14 +3,6 @@ import {photographs} from './photos.mjs'
 import {gzipSync} from 'node:zlib'
 import {build} from 'esbuild'
 import {readFileSync,writeFileSync,existsSync,mkdirSync,copyFileSync} from 'node:fs'
-import {vehicleLibrary} from './vehicles.mjs'
-import {verges} from './verges.mjs'
-import {perimeter} from './perimeter.mjs'
-import {site} from './site.mjs'
-import {buildings} from './architecture.mjs'
-import {garden} from './garden.mjs'
-import {meta,dem,finish} from './mesh.mjs'
-import {project} from './plan.mjs'
 const str=(v)=>JSON.stringify(v,(k,x)=>typeof x==='number'?(Math.abs(x)<.05||k==='cos'||k==='sin'?Math.round(x*1e9)/1e9:Math.round(x*1000)/1000):x)
 for(const dir of [outDir,'checks','work'])mkdirSync(dir,{recursive:true})
 const load=file=>JSON.parse(readFileSync(file,'utf8'))
@@ -20,6 +12,15 @@ const poster=(name,fallback='')=>{
  return 'data:image/jpeg;base64,'+readFileSync(file).toString('base64')
 }
 if(!process.argv.includes('--web')){
+ // Decouple web-only rebuilds from generation scripts and source assets.
+ const {vehicleLibrary}=await import('./vehicles.mjs')
+ const {verges}=await import('./verges.mjs')
+ const {perimeter}=await import('./perimeter.mjs')
+ const {site}=await import('./site.mjs')
+ const {buildings}=await import('./architecture.mjs')
+ const {garden}=await import('./garden.mjs')
+ const {meta,finish}=await import('./mesh.mjs')
+ const {project}=await import('./plan.mjs')
  site();buildings();perimeter();garden();verges();vehicleLibrary()
  const osm=JSON.parse(readFileSync(roadSource,'utf8'))
  const controls=[
@@ -43,6 +44,7 @@ if(!process.argv.includes('--web')){
  writeFileSync(sceneCache,gzipSync(out,{level:6}))
 }
 if(!process.argv.includes('--model')&&existsSync('viewer/main.js')){
+ const dem=load('sources/terrain.json')
  const st=JSON.parse(readFileSync(exportFile('campus.json')))
  st.canopyIndex??=JSON.parse(readFileSync('sources/lawn-index.json','utf8'))
  const result=await build({entryPoints:['viewer/main.js'],format:'iife',target:'es2021',bundle:true,minify:true,write:false,legalComments:'inline'})

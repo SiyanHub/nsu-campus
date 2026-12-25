@@ -141,7 +141,7 @@ export function forest(renderer,model,scene,materials){
   const tint=new T.Color().setRGB((1.039+hue*.154)*light,light,(.979-hue*.115)*light)
   const height=kind.height*obj.scale.y
   points.push([x,z,kind.size*obj.scale.x*.4,height])
-  const landmark=/GateTree|Willow/.test(name)
+  const landmark=/GateTree|Willow|BankPine|LeanPine|BankShade/.test(name)
   const range=landmark?Math.min(104,Math.max(80,9*height)):
    Math.max(kind.height<2?18:36,Math.min(82,7.2*height))
   const p=plant(kind,obj.matrix,tint,range)

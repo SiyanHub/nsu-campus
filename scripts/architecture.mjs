@@ -5,6 +5,7 @@ import {lawnCourt} from './lawncourt.mjs'
 import {plaza} from './plaza.mjs'
 import {gardenCourt,archedGallery} from './courtyard.mjs'
 import {dormFamily,dormFace,dormNote,vents} from './dorm-facades.mjs'
+import {e5Elevation} from './e5-elevation.mjs'
 import {e3Elevation} from './e3-elevation.mjs'
 import {isHealthResidence,healthResidence} from './health-residences.mjs'
 import {stoneCollege,stoneStudy,stoneNote} from './stone-blocks.mjs'
@@ -116,6 +117,7 @@ function wing(q,rect0,base,j){
  if(q.id==='F6')return f6(q,j,base,obstacle)
  obstacle(pts,q.id)
  if(q.id==='E3')return e3Elevation(q,j,base,H,n)
+ if(q.id==='E5')return e5Elevation(q,j,base,H,n)
  if(isHealthResidence(q.id))return healthResidence(q,j,base,H,n)
  if(stoneStudy(q.id))return stoneCollege(q,base)
  if(q.id==='A11')return base
@@ -430,7 +432,7 @@ export function buildings(){
  if(q.id==='A3'||q.id==='A4')roofLanterns(q.id,base)
  if(['F2','F3'].includes(q.id))parkScreens(q,base)
  if(q.id==='A6'||q.id==='A7')top=max(top,pairedClassrooms(q,base,title))
- if(q.id==='A11')top=library(q,base)
+ if(q.id==='A11')top=library(q,base,title)
  if(q.id==='A1')top=max(top,oldHall(base,title))
  const size=[(a-l)/2,(b-r)/2],axis=q.id==="F5"?null:(angle+(size[0]>size[1]?90:0))%180
  meta.items.push({id:q.id,title:q.title,desc:q.desc||stoneNote(q.id)||dormNote(q.id),area,x,z,y:top,base,size,axis,angle,method,alignment:obs[q.id],uncertain:q.uncertain||false,levels:q.levels,parts:q.rects.length,...(q.front!==undefined?{front:(angle+q.front)%360,frontSource:q.frontSource||'校方历史全景中的雨棚侧，现用主入口待核'}:{})})

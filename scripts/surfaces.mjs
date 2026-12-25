@@ -65,7 +65,7 @@ export const styles={
  NsuWings:['../field/park09.jpg',1],NsuHealth:['../field/park08.jpg',1],
  NsuGarden:['../field/park13.jpg',1],NsuNorth:['../field/fj16.jpg',1],
  CastStone:['concrete_floor_02_diff_1k.jpg',2.24],Setts:['pavement_05_diff_1k.jpg',3.21],RiverStone:['mossy_rock_diff_1k.jpg',1.64],NsuDorm:['../field/games24.jpg',1],NsuDorm26:['../field/games26.jpg',1],NsuHall:['../field/env4.jpg',1],Limestone:[()=>stone(false,true),2.2],WhiteLetters:[],
- BambooCulm:[()=>botanical(true),.47],LeafBamboo:[()=>botanical(false),1],BambooTwig:[],BananaSkin:[()=>paving(2),1],GrassPaver:[()=>paving(0),1.92],SportSurface:[()=>paving(1),1.8],RoadPaint:[],AutoWindow:[]
+ BambooCulm:[()=>botanical(true),.47],LeafBamboo:[()=>botanical(false),1],BambooTwig:[],BananaSkin:[()=>paving(2),1],GrassPaver:[()=>paving(0),1.92],SportSurface:[()=>paving(1),1.8],RoadPaint:[],AutoWindow:[],Limewash:[]
 }
 export const keys=Object.keys(styles)
 if(openBuild)for(const key of keys)if(key.startsWith('Nsu'))styles[key]=[]
@@ -80,6 +80,7 @@ export function assign(name,base,hex,nx,ny,nz){
  if([{v:0xa0666c},{v:0x754750},{v:0xcd9391}].some(o=>o.v===hex))return [0,hex]
  if([0x325c70,0x487182,0x355c75,0x3c5b6a,0x739ca9].includes(hex))return [11,hex]
  if(name==='Courts_west_parking'&&hex===0xd4d6c7)return [keys.indexOf('GrassPaver'),0xfafcfc]
+ if(name==='Stadium_jump'&&[0x96a997,0x8e5153].includes(hex))return [keys.indexOf('SportSurface'),hex]
  if(name==='Courts_main'&&[0x4479a8,0x4184b4,0xcc6557,0xce5449].includes(hex))return [keys.indexOf('SportSurface'),hex]
  if(name==='Neusoft_roundabout'){
   if(hex===0x82a5ba)return [9,0xd7d3c9]

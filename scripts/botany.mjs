@@ -1,6 +1,7 @@
 // Branching trees in metre units, with shared glTF meshes per growth habit.
 // Leaves use alpha-tested EZ Tree branch maps. No campus photos are draped on the geometry.
 import {Vector3 as Vec} from 'three'
+import {limewash} from './limewash.mjs'
 import {readFileSync} from 'node:fs'
 import {group,face,tone,meta,plane,rand,PI,cos,sin,min,max} from './mesh.mjs'
 const groves=new Map()
@@ -13,7 +14,8 @@ const at=(a,v,b)=>a.clone().addScaledVector(v,b)
 let pruning=false,seed=75017
 const draw=()=>pruning?((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296):rand()
 const r=(a=0,b=1)=>a+(b-a)*draw()
-const habits={Sapling:[1.37,3.97,13],GateTree:[8.8,14.3,14],Canopy:[3.72,9.1,13],Grove:[3.6,9.1,14],Crown:[3.82,8.6,13],WestPlum:[3.82,8.6,13],Ginkgo:[3.53,9.4,16],Cedar:[2.65,11.2,15],Willow:[3.96,9,14],Shrub:[1,.96,13],Hedge:[1,1.35,14]}
+let captured=[]
+const habits={LeanPine:[4.24,17,15],BankPine:[4.24,17,15],BankShade:[2.55,6.97,13],BankWillow:[3.78,8.21,14],Sapling:[1.37,3.97,13],GateTree:[8.8,14.3,14],Canopy:[3.72,9.1,13],Grove:[3.6,9.1,14],Crown:[3.82,8.6,13],WestPlum:[3.82,8.6,13],WestCypress:[2.65,11.2,14],Ginkgo:[3.53,9.4,16],Cedar:[2.65,11.2,15],Willow:[3.96,9,14],Shrub:[1,.96,13],Hedge:[1,1.35,14]}
 export function plant(name,x,z,radius,height,yaw=r(0,6.283),sx=1){
  const [R,H]=habits[name],s=radius/R
  if(!groves.has(name))groves.set(name,[])
@@ -24,6 +26,7 @@ function stem(a,b,r1,r2,n){
  const dir=b.clone().sub(a).normalize()
  const dx=new Vec().crossVectors(dir,absDot(dir,up)>.9?xAxis:up).normalize(),dz=new Vec().crossVectors(dir,dx)
  const ring=t=>dx.clone().multiplyScalar(cos(t)).addScaledVector(dz,sin(t))
+ if(a.y<2.7&&b.y>a.y+.1&&r1>.034)captured.push({a,b,r1,r2,n,ring})
  for(let i=0;i<n;i++){
  const u=ring(i*2*PI/n),v=ring((i+1)*2*PI/n),uv=[[i/n,-a.y*.5],[(i+1)/n,-a.y*.5],[(i+1)/n,-b.y*.5],[i/n,-b.y*.5]]
  face(at(a,u,r1).toArray(),at(a,v,r1).toArray(),at(b,v,r2).toArray(),0xe1dfe3,at(b,u,r2).toArray(),{mat:12,norm:[u,v,v,u].map(q=>q.toArray()),uv})
@@ -121,6 +124,101 @@ function overhang(){
   }
  }
 }
+// Closely spaced, ascending sprays form the pointed silhouette in the
+// southern planting bed of the west gate. The botanical species is unknown.
+function cypress(){
+ stem(new Vec(0,-.13,0),new Vec(0,H,0),.24,.011,9)
+ for(let i=0;i<21;i++){
+  const t=i/20,h=1.31+t*9.18,rad=R*(.91-.829*t**1.59)
+  const n=i<16?8:6
+  for(let j=0;j<n;j++){
+   const angle=2*PI*j/n+i*2.41+r(-.174,.174)
+   const tip=radial(angle,rad*r(.84,1.071),h+r(.29,.93)*(1-.52*t))
+   const start=new Vec(0,h,0)
+   stem(start,tip,.051-.034*t,.007,4)
+   for(let k=0;k<10;k++){
+    const side=k%2?1:-1
+    sprig(between(start,tip,.26+.076*k),angle+side*r(.3,.86),
+     r(.39,1.38),r(.723,1.26)*(1-.514*t**2.3),1.21,.94)
+   }
+  }
+ }
+}
+
+// Leaning conifers at the north bank. After the first few metres the
+// main trunk recovers towards the light, rather than tilting the crown.
+function bankPine(){
+ const lean=type==='LeanPine'?.208:.033
+ const pivot=y=>{
+  const t=Math.max(0,y-4.2)
+  return new Vec(lean*(Math.min(y,4.2)+1.59*(1-Math.exp(-t*.63)))+.052*Math.sin(y*1.28),y,.094*Math.sin(y*.51))
+ }
+ const heights=[-.18,.18,.83,1.62,2.78,4.04,5.7,7.35,8.8,10.6,12.3,13.88,15.,16.3,H]
+ const radius=i=>[.315,.263,.235,.223,.199,.18,.164,.146,.124,.106,.083,.063,.044,.021,.006][i]
+ for(let i=1;i<heights.length;i++)stem(pivot(heights[i-1]),pivot(heights[i]),radius(i-1),radius(i),i<5?13:8)
+ for(let i=0;i<24;i++){
+  const t=i/23,h=3.38+t*12.98,rad=R*(1.-.893*Math.pow(t,1.56))
+  const n=i<10?6:5
+  for(let j=0;j<n;j++){
+   if(i<3&&r()<.24)continue
+   const angle=i*2.23+j*2*PI/n+r(-.27,.27),width=rad*r(.73,1.12)
+   const start=pivot(h+r(-.132,.13)),drop=r(-.98,-.10)*(1.-t)+.53*t
+   const elbow=start.clone().add(radial(angle,width*.48,drop*.47))
+   const end=elbow.clone().add(radial(angle+r(-.16,.16),width*.52,drop*.45+.48*t))
+   const twig=.046-.027*t
+   stem(start,elbow,twig,twig*.58,5)
+   stem(elbow,end,twig*.61,.003,4)
+   for(let k=0;k<9;k++){
+    const s=.08+k*.103,v=s<.5?between(start,elbow,s*2):between(elbow,end,s*2-1)
+    const a=angle+(k%2?1:-1)*r(.47,1.27),size=r(.55,1.14)*(1-t*.48)
+    const down=Math.max(-.77,-1+(.9*t)+r(-.2,.36))
+    const tip=v.clone().add(radial(a,size,Math.max(2.09-v.y,size*down)))
+    stem(v,tip,.011,.002,3)
+    for(let l=0;l<4;l++){
+     const p=between(v,tip,.23+.22*l),slope=Math.max(-.96,down+r(-.47,.86))
+     const span=Math.min(r(.5,.88)*(1-t*.32),Math.max(.28,p.y-1.63))
+     sprig(p,a+(l%2?1:-1)*r(.27,.87),slope,span,1.13,.92)
+    }
+   }
+  }
+ }
+}
+function bankShade(willow){
+ const lean=willow?.106:.067
+ const core=(y,spread=0)=>new Vec(lean*y+spread,y,.057*sin(y*1.6))
+ const trunk=[-.15,.33,.99,1.85,2.33,3.02,4.75,6.03]
+ const radius=willow?[.31,.24,.225,.192,.144,.121,.085,.025]:[.142,.101,.093,.082,.073,.065,.032,.009]
+ for(let i=1;i<trunk.length;i++)stem(core(trunk[i-1]),core(trunk[i]),radius[i-1],radius[i],10)
+ for(let j=0;j<18;j++){
+  const t=j/18,w=j*2.398+r(-.31,.34),toward=willow?.29+.71*Math.max(0,cos(w)):1
+  const b=R*(.75+.25*toward)*(1.-.64*t*t)*r(.76,1.05)
+  const a=core(1.95+3.83*t)
+  const u=a.clone().add(radial(w,b*.41,r(.89,1.31)))
+  const v=u.clone().add(radial(w+.118,b*.46,r(.41,1.25)))
+  if(willow)v.x+=.65
+  stem(a,u,.068-.045*t,.031-.019*t,6)
+  stem(u,v,.033-.019*t,.009,5)
+  for(let k=0;k<7;k++){
+   const c=between(u,v,k/7),turn=w+(k%2?1:-1)*r(.37,1.39)
+   const bud=c.clone().add(radial(turn,r(.45,.93),r(-.31,.82)))
+   stem(c,bud,.014,.003,4)
+   if(willow){
+    const drop=min(bud.y-(toward>.55?.76:2.51),r(1.02,3.79)*(.46+.57*toward))
+    let prev=bud
+    for(let i=0;i<7;i++){
+     const p=bud.clone().add(radial(turn,.37*(1.-Math.exp(-.73*i)),-i*drop/7))
+     if(i>0&&i<5)stem(prev,p,.007,.002,3)
+     sprig(p,turn+r(-1.27,1.29),r(-1.7,-1.09),r(.62,.95),1.29,.63)
+     sprig(p,turn+r(-1.52,1.52),r(-1.57,-1.02),r(.53,.79),1.14,.59)
+     prev=p
+    }
+   }else{
+    for(let i=0;i<12;i++)sprig(between(c,bud,r(.04,1.14)),turn+i*2.42,r(-.5,1.24),r(.56,1.03),1.22,.94)
+   }
+  }
+ }
+}
+
 function cedar(raised=false){
  const a=new Vec(0,-.13,0)
  stem(a,new Vec(0,H,0),.24,.008,9)
@@ -199,22 +297,30 @@ export function treeLibrary(){
  }
  if(count!==flagged.length)console.log('Path canopy matches',count,'of',flagged.length)
  meta.trimming={selected:count,raised:Array.from(clear.values()).reduce((n,a)=>n+a.length,0),assumed:true}
+ const coats=[]
  for(const [name,instances] of [...main,...clear]){
+ captured=[]
  const raised=clear.get(name)===instances
- // Isolate the extra burgundy crowns from the seeded campus-wide stream.
- const plum=name==='WestPlum',savedSeed=seed
- pruning=raised||plum
+ // Isolate the west entrance forms from the seeded campus-wide stream.
+ const local=/^(West|Bank|Lean)/.test(name),savedSeed=seed
+ pruning=raised||local
  group('Plant_'+name+(raised?'_trimmed':''),0,{},instances)
  type=name;[R,H,tex]=habits[name]
- variant=({Sapling:0xf8ffdc,GateTree:0xe7f4cb,Canopy:0xedf4ff,Grove:0xf3faff,Crown:0xffefb7,WestPlum:0xd54cfe,Ginkgo:0xfbdf8a,Cedar:0xbedaff,Willow:0xeaffc2,Hedge:0xddeacc,Shrub:0xe3eab9})[name]
+ variant=({LeanPine:0xbecbd4,BankPine:0xb6c8d1,BankShade:0xdae9bb,BankWillow:0xf1f7cb,Sapling:0xf8ffdc,GateTree:0xe7f4cb,Canopy:0xedf4ff,Grove:0xf3faff,Crown:0xffefb7,WestPlum:0xb057cb,WestCypress:0xd9edb8,Ginkgo:0xfbdf8a,Cedar:0xbedaff,Willow:0xeaffc2,Hedge:0xddeacc,Shrub:0xe3eab9})[name]
  if(name==='GateTree')overhang()
  else if(name==='Cedar')cedar(raised)
+ else if(name==='LeanPine'||name==='BankPine')bankPine()
+ else if(name==='BankShade'||name==='BankWillow')bankShade(name==='BankWillow')
+ else if(name==='WestCypress')cypress()
  else if(name==='Sapling')youngTree()
  else if(H<2)shrub()
  else canopy(raised)
- if(plum)seed=savedSeed
+ if(!['Shrub','Hedge'].includes(name))coats.push({name,instances,trunks:captured})
+ if(local)seed=savedSeed
  }
  pruning=false
+ captured=[]
+ limewash(coats)
  meta.vegetation=Object.fromEntries(Array.from(groves,([n,f])=>[n,f.length]))
  console.log('Plant instances',meta.vegetation)
 }

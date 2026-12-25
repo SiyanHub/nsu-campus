@@ -6,6 +6,9 @@ import {infill} from './understory.mjs'
 import {plazaCanopy} from './east-lawn.mjs'
 import {waterside} from './lake-trees.mjs'
 import {jumpGreen} from './trackside.mjs'
+import {e5Planting} from './e5-elevation.mjs'
+import {bankClearing} from './north-bank.mjs'
+import {libraryPlanting} from './library.mjs'
 import {westForest} from './west-forest.mjs'
 import {activityGarden} from './activity-ground.mjs'
 import {broadLeaves} from './lawn-detail.mjs'
@@ -344,7 +347,11 @@ export function garden(){
  const bamboo=groveLayout((x,z,k)=>canPlant(x,z,k)&&!borderTest.some(f=>f(x,z,k)))
  broadLeaves((x,z,r)=>canPlant(x,z,r)&&!meta.bambooDiscs.some(([a,b,d])=>(a-x)**2+(b-z)**2<(d+.38)**2))
  activityGarden()
- westForest((x,z,k)=>canPlant(x,z,k)&&!borderTest.some(f=>f(x,z,k)))
+ e5Planting()
+ const treeSite=(x,z,k)=>canPlant(x,z,k)&&!borderTest.some(f=>f(x,z,k))
+ westForest(treeSite)
+ libraryPlanting(treeSite)
+ bankClearing(treeSite)
  treeLibrary()
  bamboo()
  console.log('Area trees',meta.plants.length,'context buildings',meta.context)

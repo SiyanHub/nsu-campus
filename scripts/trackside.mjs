@@ -9,11 +9,11 @@ import {car} from './vehicles.mjs'
 export function jumpStrip(exclude){
  use('M');group('Stadium_jump',3)
  const u=1434.1,v=1174.4,w=14.6,r=2.89
- pad(1358,1156.34,1460,1177,0x538879,.054)
- pad(1369,1176.9,1452,1181.89,0x538879,.054)
+ pad(1358,1156.34,1460,1177,0x96a997,.054)
+ pad(1369,1176.9,1452,1181.89,0x96a997,.054)
  exclude(rect(1358,1156.34,1460,1181.9))
  // 38 m of approach plus take-off board and roughly 7.3 m of sand, scaled in metres.
- pad(1358.5,v-1.3,u,v+1.3,0x974749,.076)
+ pad(1358.5,v-1.3,u,v+1.3,0x8e5153,.076)
  for(const z of [v-1.29,v+1.29])pad(1358.6,z-.05,u,z+.05,0xefe3d2,.086)
  pad(u-3.2,v-1.21,u-2.8,v+1.21,0xe8dfcf,.095)
  pad(u-2.8,v-1.21,u-2.68,v+1.21,0x622a20,.093)
@@ -30,7 +30,7 @@ export function jumpStrip(exclude){
   return g(x,z,.091+edge*(.013+ripple-.021*pit))
  }
  for(let i=0;i<dx;i++)for(let j=0;j<dz;j++){
-  const tint=tone(0xc6af91,.92+.065*cos(i*7+j*.64)+.042*sin(j*3+i*.105))
+  const tint=tone(0xaea7a0,.94+.11*cos(i*7+j*.64)+.092*sin(j*3+i*.105))
   face(pt(i,j),pt(i,j+1),pt(i+1,j+1),tint,pt(i+1,j),{mat:33})
  }
  meta.jumpPit={u:u+w/2,v,span:[w/2,r],area:'M',estimated:true,video:'4131 @ 78.87 s'}

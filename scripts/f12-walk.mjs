@@ -4,9 +4,10 @@
 import assert from 'node:assert/strict'
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {drive} from './browser-driver.mjs'
+import {exportFile} from './release-mode.mjs'
+import {collision} from '../viewer/walk.js'
 
 const {min,max,abs,hypot,atan2,cos,sin,PI}=Math
-import {exportFile} from './release-mode.mjs'
 const data=JSON.parse(readFileSync(exportFile('campus.json')))
 const g=data.grid.F,a=g.a*PI/180
 const seg=data.f12Stairs
@@ -15,6 +16,38 @@ const delta=(a,b)=>[b[0]-a[0],b[1]-a[1]]
 const offset=(a,d,t)=>[a[0]+t*d[0],a[1]+t*d[1]]
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]
 const dist=(a,b)=>hypot(...delta(a,b))
+// Exercise the red path below the stairs separately with the Rust walker.
+// The centreline alone can miss a bench crossing one side of the track.
+function checkPromenade(){
+ const path=data.promenade?.redPath
+ assert.ok(path?.length>2,'Build the F12 promenade first')
+ const blocked=collision(data)
+ let metres=0,checks=0,sweeps=0
+ for(const gap of [0,-.5,.5,-1,1]){
+  const track=path.map((p,i)=>{
+   const [dx,dz]=delta(path[max(0,i-1)],path[min(i+1,path.length-1)])
+   const k=gap/hypot(dx,dz)
+   return offset(p,[-dz,dx],k)
+  })
+  for(const reverse of [false,true]){
+   if(reverse)track.reverse()
+   let p=track[0]
+   for(let i=1;i<track.length;i++){
+    const q=track[i],span=dist(p,q),n=max(1,Math.ceil(span/.1))
+    const message='F12 promenade obstructed at '+i+' on '+gap+' m track, reverse='+reverse
+    assert.ok(blocked.clear(p,q),message)
+    const [dx,dz]=delta(p,q)
+    for(let j=0;j<n;j++)p=blocked.sweep(...p,dx/n,dz/n)
+    assert.ok(dist(p,q)<.001,message)
+    sweeps+=n
+    if(!gap&&!reverse)metres+=span
+   }
+   checks++
+  }
+ }
+ return {promenadeMetres:+metres.toFixed(3),promenadeChecks:checks,promenadeSweeps:sweeps}
+}
+const promenade=checkPromenade()
 const length=s=>dist(s.start,s.end)
 const line=seg.map(s=>{
  const [x,z]=delta(s.start,s.end),l=length(s)
@@ -118,7 +151,7 @@ try{
  await checkpoint('return')
  const summary={script:'f12-walk',keys:run?'Shift+W, Left, Shift+W, Shift+S, Right, Shift+S':'W, Left, W, S, Right, S',
   frames:samples.length,segments:line.length,ascended:visited[0].size,descended:visited[1].size,
-  horizontalMetres:fmt(metres),climbMetres:fmt(ascent),maxVerticalStep:fmt(dyMax),
+  ...promenade,horizontalMetres:fmt(metres),climbMetres:fmt(ascent),maxVerticalStep:fmt(dyMax),
   maxLateralError:fmt(lateralMax),maxElevationError:fmt(heightError),
   endDistance:fmt(dist(begin,state.pt)),endHeightDelta:fmt(state.elevation-y),
   errors:d.errors,requests:d.requests,steps}

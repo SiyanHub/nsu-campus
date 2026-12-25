@@ -2,7 +2,9 @@
 // verge follow measurements in drfj_2020_20. Other joints are illustrative.
 import {meta,loc,g,face,line,smooth,mix} from './mesh.mjs'
 export function stoneWalk(){
- const control=[[404,583],[406,578],[411.4,571.04],[414.64,566.08],
+ // A continuation on the outer (building) bank is visible in the
+ // 2025 lake oblique. Its west end meets the swale, not the main road.
+ const control=[[416,639],[420,623],[417,613],[412,604],[407,592],[404,583],[406,578],[411.4,571.04],[414.64,566.08],
  [419.51,558.2],[423.86,551.7],[428.52,545.83],[434.8,542.3],[442,537.01],
  [451.6,532.37],[457,527.5],[465.4,516.78],[475,504.1],[481.8,496.2],
  [495,493.8],[507,491],[525,486],[549,477],[568,466],[593,461],[617,465],

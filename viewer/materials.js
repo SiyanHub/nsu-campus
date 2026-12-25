@@ -240,6 +240,14 @@ export function style(mat,kind){
  if(kind==='Plaster')body+=`diffuseColor.rgb*=vec3(1.38,1.44,1.59); `
  if(kind==='Shingle')body+=`diffuseColor.rgb*=vec3(1.,1.04,1.43); `
  if(kind==='Bark')body+=`diffuseColor.rgb*=.64; `
+ if(kind==='Limewash')body+=`
+ vec2 bands=campusPos.xz+campusPos.y*vec2(.035,-.032);
+ float coarse=noiseAt(bands*vec2(86.,111.)+.46*campusPos.y);
+ float flecks=noiseAt(campusPos.xz*47.+campusPos.y*23.);
+ float grooved=noiseAt(bands*183.+campusPos.y*2.31);
+ float wash=1.-.66*smoothstep(.26,.52,abs(coarse+flecks*.28+grooved*.4));
+ diffuseColor.rgb*=vec3(.75,.757,.735)*wash*(.94+.32*flecks+.17*grooved);
+ `
  if(kind==='LeafBamboo')body+=`
  float bambooLevel=smoothstep(1.1,8.,campusPos.y-2.45);
  diffuseColor.rgb*=mix(vec3(.76,.79,.73),vec3(1.,.97,1.05),bambooLevel);

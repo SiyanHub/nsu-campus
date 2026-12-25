@@ -171,3 +171,9 @@
 !/scripts/check-open.mjs
 !/sources/campus-field.json
 !/scripts/package-open.py
+!/scripts/e5-site.mjs
+!/scripts/e5-elevation.mjs
+!/scripts/activity-path.mjs
+!/scripts/north-bank.mjs
+!/scripts/limewash.mjs
+!/sources/lawn-bank-evidence.json

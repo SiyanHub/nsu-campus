@@ -1,6 +1,7 @@
 // West entrance. Ground positions are half-metre plan cells. Heights and
-// planting distances are estimates from the 2503 campus overflight at 6113
-// and the west-facing approach in the 2025 campus album (twdr_2025_12_b).
+// planting distances are estimated from two eastward views of the gate.
+// https://www.nsu.edu.cn/HTML/image/2019/04/article_2503.html (frame 6113)
+// https://www.nsu.edu.cn/HTML/image/article_201.html (twdr_2025_12_b)
 // Foliage colour is a visual match, not an identification of the cultivars.
 import {plant,replaceTrees} from './botany.mjs'
 import {group,meta,tone} from './mesh.mjs'
@@ -49,13 +50,13 @@ const patches=[
  ['Crown',88.4,1058.6,3.22,8.04],['Grove',88.1,1066.4,3.53,8.73],
  ['WestPlum',87.9,1073,2.36,4.7],['Canopy',88.1,1079.6,3.5,9.03],
  ['Grove',98.3,1050.7,4.18,10.92],['WestPlum',98.3,1059.2,2.14,5.17],
- ['Canopy',98.9,1068.5,4.14,9.13],['Cedar',103.6,1080.6,2.34,13.5],
+ ['Canopy',98.9,1068.5,4.14,9.13],['WestCypress',103.6,1080.6,2.34,13.5],
  ['Canopy',108,1054.5,3.94,10.82],['Grove',117.8,1055.1,3.54,10.32],
  ['Crown',127.7,1053.7,3.92,9.65],['Canopy',137.9,1053.6,3.81,10.34],
  ['Grove',111,1066.8,4.92,12.53],['Canopy',111.5,1077.7,3.82,10.12],
- ['Cedar',120.6,1063.8,2.36,16.65],['Cedar',137.5,1064.5,2.38,18.15],
- ['Cedar',129.4,1072,2.21,18.75],['Cedar',138.1,1079.4,2.37,19.71],
- ['Cedar',118.2,1082.8,2.38,15.97],['Grove',126.9,1081,4.24,10.08],
+ ['WestCypress',120.6,1063.8,2.36,16.65],['WestCypress',137.5,1064.5,2.38,18.15],
+ ['WestCypress',129.4,1072,2.21,18.75],['WestCypress',138.1,1079.4,2.37,19.71],
+ ['WestCypress',118.2,1082.8,2.38,15.97],['Grove',126.9,1081,4.24,10.08],
  // The facade trees are elongated along the street. Their depth is limited
  // to keep the back of each crown in front of the B1 / C1 windows.
  ['Canopy',162.5,973.8,3.96,10.61,.78],['Grove',163,982.4,3.36,8.4,.76],
