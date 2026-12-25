@@ -20,6 +20,7 @@ try{
   const route=!!p.points,id=p.id
   const tab=route?4:p.aim?1:p.confidence==='同类建筑'?2:0
   await d.page.evaluate(({tab,id,route})=>{
+   if(route&&document.querySelector('#twilight').getAttribute('aria-pressed')==='true')document.querySelector('#twilight').click()
    document.querySelector('#journeys').click()
    document.querySelectorAll('#journey nav button')[tab].click()
    document.querySelector('['+(route?'data-stroll':'data-shot')+'="'+id+'"]').click()

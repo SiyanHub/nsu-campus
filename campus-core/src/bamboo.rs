@@ -152,15 +152,22 @@ impl Plant {
             [c; 4],
         );
     }
-    fn culm(&mut self, s: &mut Random, id: u32, count: u32, short: bool) {
+    fn culm(&mut self, s: &mut Random, id: u32, count: u32, short: bool, fringe: bool) {
         let t = (id as f32 + 0.13) / (count as f32);
         let a = id as f32 * 2.39996 + s.r(-0.33, 0.33);
         let radial = V::radial(a);
         let side = radial.cross(UP);
-        let h = (1. - 0.27 * t * t) * s.r(6.78, 8.35) * (if short { 0.88 } else { 1. });
-        let rad = s.r(0.021, 0.039) * (1. - 0.14 * t);
+        // The large clump beside the lawn has mature upright leaders and a
+        // curtain of younger, arching canes. Generate additional internodes
+        // instead of stretching the foliage texture with the tree height.
+        let h = if fringe {
+            s.r(10.55, 12.95) * (1. - 0.395 * t * t)
+        } else {
+            (1. - 0.27 * t * t) * s.r(6.78, 8.35) * (if short { 0.88 } else { 1. })
+        };
+        let rad = s.r(0.021, 0.039) * (1. - 0.14 * t) * if fringe { 1.23 } else { 1. };
         let origin = radial * (0.325 * t.sqrt()) - UP * 0.19;
-        let fan = s.r(0.65, 1.18) * (0.28 + 1.45 * t);
+        let fan = s.r(0.65, 1.18) * (0.28 + if fringe { 2.19 } else { 1.45 } * t);
         let wind = V(0.16, 0., -0.09);
         let pos = |f: f32| {
             origin
@@ -179,7 +186,9 @@ impl Plant {
             _ => 0x829949,
         };
         let nodes = (h / s.r(0.34, 0.45)).round() as usize;
-        let first = if short {
+        let first = if fringe {
+            s.r(0.37, 0.52) * (1. - 0.62 * t)
+        } else if short {
             s.r(0.28, 0.43)
         } else {
             s.r(0.37, 0.50)
@@ -219,7 +228,7 @@ impl Plant {
             let span = (0.48 + 0.66 * (k * 3.14159).sin()) * s.r(0.76, 1.27);
             let az = a + j as f32 * 2.67 + s.r(-0.46, 0.46);
             let direction = V::radial(az);
-            let height = s.r(0.29, 0.8) + 0.66 * k;
+            let height = s.r(0.29, 0.8) + 0.66 * k - if fringe { 0.48 * (1. - k) } else { 0. };
             let via = q + direction * (span * 0.48) + UP * (span * height * 0.59);
             let end = via + direction * (span * 0.52) + UP * (span * (height * 0.37 - 0.24));
             let twig = shade(0x7d9456, 0.81 + 0.28 * k);
@@ -239,7 +248,8 @@ impl Plant {
                     seedpoint = q + (via - q) * (0.40 + 0.28 * i as f32)
                 }
                 let angle = az + tilt * s.r(0.5, 1.33);
-                let slope = s.r(-0.79, 0.39) + height * 0.36 - 0.24;
+                let slope =
+                    s.r(-0.79, 0.39) + height * 0.36 - 0.24 - if fringe { 0.32 * t } else { 0. };
                 let len = s.r(0.58, 1.03);
                 self.leaves(seedpoint, angle, slope, len, ambient, s);
             }
@@ -253,7 +263,7 @@ impl Plant {
         let mut seed = Random(0x3c174afd_u32.wrapping_mul(variant.wrapping_add(1)));
         let n = 9 + variant % 4;
         for i in 0..n {
-            self.culm(&mut seed, i, n, variant % 3 == 1)
+            self.culm(&mut seed, i, n, variant % 3 == 1, variant >= 6)
         }
     }
 }
@@ -296,7 +306,7 @@ mod tests {
     }
     #[test]
     fn all_variants_have_metric_bounds_and_finite_vectors() {
-        for id in 0..6 {
+        for id in 0..9 {
             let mut p = Plant::default();
             p.generate(id);
             assert_eq!(p.data.len() % QUAD_WORDS, 0);
@@ -314,7 +324,18 @@ mod tests {
                     assert!(v[8] >= 0. && v[8] <= 16_777_215.);
                 }
             }
-            assert!((6.0..10.).contains(&h));
+            if id < 6 {
+                assert!((6.0..10.).contains(&h));
+            } else {
+                assert!((10.0..15.25).contains(&h));
+                let lowest = p
+                    .data
+                    .chunks_exact(QUAD_WORDS)
+                    .filter(|q| q[0] == SPRAY as f32)
+                    .flat_map(|q| q[1..].chunks_exact(VERTEX_WORDS).map(|v| v[1]))
+                    .fold(f32::INFINITY, f32::min);
+                assert!(lowest < 2.1, "wall of foliage starts at {lowest}");
+            }
         }
     }
 }
