@@ -6,9 +6,8 @@ export function lakeReflections(renderer,scene,model,sky,water){
  const mirror=new T.PerspectiveCamera(),forward=new T.Vector3(),tmp=new T.Vector3()
  const frustum=new T.Frustum(),view=new T.Matrix4(),cut=new T.Plane(new T.Vector3(0,1,0),0)
  const lakes=[]
- let stone=null
+ const oblique=new T.Vector4(),farCorner=new T.Vector4()
  model.traverse(o=>{
-  if(o.isMesh&&o.material.name==='CastStone'&&!stone)stone=o
   if(!o.isMesh||o.material.name!=='Water')return
   const g=o.geometry
   g.computeBoundingBox()
@@ -39,25 +38,27 @@ export function lakeReflections(renderer,scene,model,sky,water){
   mirror.lookAt(tmp.copy(mirror.position).add(forward))
   mirror.near=.09;mirror.far=camera.far;mirror.aspect=camera.aspect;mirror.fov=camera.fov
   mirror.updateProjectionMatrix();mirror.updateMatrixWorld(true)
+  // Fold the reflecting plane into this camera's near plane. It clips every
+  // material, including the crown atlas and the mountain shader. The rest
+  // of the world can reuse the exact programs compiled for the main view.
+  cut.setComponents(0,1,0,-level-.008).applyMatrix4(mirror.matrixWorldInverse)
+  oblique.set(cut.normal.x,cut.normal.y,cut.normal.z,cut.constant)
+  farCorner.set(oblique.x>=0?1:-1,oblique.y>=0?1:-1,1,1).applyMatrix4(mirror.projectionMatrixInverse)
+  const extent=oblique.dot(farCorner)
+  if(extent<1e-5)return
+  oblique.multiplyScalar(2/extent)
+  const projection=mirror.projectionMatrix.elements
+  for(let i=0;i<4;i++)projection[4*i+2]=oblique.getComponent(i)-projection[4*i+3]
+  mirror.projectionMatrixInverse.copy(mirror.projectionMatrix).invert()
   shared.mirrorMatrix.value.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse)
-  const prev=renderer.getRenderTarget(),old=renderer.clippingPlanes,show=water.visible
-  cut.constant=-level-.008
+  const prev=renderer.getRenderTarget(),show=water.visible
   try{
    water.visible=false;sky.position.copy(mirror.position)
-   renderer.clippingPlanes=[cut]
    renderer.setRenderTarget(rt)
    renderer.render(scene,mirror)
-   // The wall at the north lake can enter the reflection a few metres
-   // after the walk starts. Queue its clipped program while the first lake
-   // pass still has the correct light, clipping and render-target state.
-   // compile() issues no draw calls and does not modify the reflection.
-   if(stone){
-    renderer.compile(stone,mirror,scene)
-    stone=null
-   }
   }finally{
    renderer.setRenderTarget(prev)
-   renderer.clippingPlanes=old;water.visible=show;sky.position.copy(eye)
+   water.visible=show;sky.position.copy(eye)
   }
   shared.mirror.value=rt.texture
   shared.mirrorHeight.value=level

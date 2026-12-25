@@ -52,6 +52,7 @@ export function skyDome(){
 }
 const funcs=`
 varying vec3 campusPos;
+uniform vec3 baseTint;
 uniform sampler2D grain;
 uniform sampler2D groundMap;
 uniform samplerCube localSky;
@@ -185,6 +186,14 @@ function glslGrade(){
  for(const k of [mound?.lobes?null:mound,window.campusData.westRise])if(k)source+='{vec2 vHill=transformed.xz-vec2('+f(k.x)+','+f(k.z)+');vec2 hUV=mat2('+f(k.cos)+','+f(-k.sin)+','+f(k.sin)+','+f(k.cos)+')*vHill/vec2('+f(k.rx)+','+f(k.rz)+');float hillCap=max(0.,1.-dot(hUV,hUV));grade+='+f(k.rise)+'*hillCap*hillCap*(1.+(1.-hillCap)*'+f(k.shape||0)+');}\n'
  return source
 }
+// Base maps, lighting colours and PBR textures are uniforms. Reuse the
+// compiled program whenever the extra vertex and fragment code is identical.
+// Three keys built-in flags, shadow count and output transform separately.
+const families=new Map()
+function family(source){
+ if(!families.has(source))families.set(source,'campus-'+families.size)
+ return families.get(source)
+}
 export function style(mat,kind){
  const plant=kind.startsWith('Leaf'),blade=kind==='Blades'
  const soil=['Ground','Pavers','Lawn','Asphalt','Setts','GrassPaver','SportSurface','Blades'].includes(kind)
@@ -214,8 +223,16 @@ export function style(mat,kind){
  float scuff=.055*noiseAt(campusPos.xz*114.+campusPos.y*57.);
  totalEmissiveRadiance+=diffuseColor.rgb*(env*(.74+scuff+.14*edge)+vec3(.009));
  diffuseColor.rgb*=.12;`
+
+ const tints={
+  CastStone:[2.09,2.21,2.39],Setts:[2.01,2.28,2.53],Pavers:[1.92,2.25,2.64],
+  Granite:[1.08,1.07,1.04],Rubble:[1.08,1.07,1.04],
+  Plaster:[1.38,1.44,1.59],Shingle:[1.,1.04,1.43],Bark:[.64,.64,.64],
+  NsuDorm26:[1.26,1.30,1.33],NsuGym:[1.73,1.77,1.79],NsuLibrary:[1.24,1.24,1.24]
+ }
+ let tint=tints[kind]||[1,1,1]
  if(kind.startsWith('Nsu')){
- body=['NsuClass','NsuHealth','NsuGarden','NsuA7'].includes(kind)?`
+ if(['NsuClass','NsuHealth','NsuGarden','NsuA7'].includes(kind))body=`
  vec3 sight=normalize(campusPos-cameraPosition);
  vec3 outside=normalize(cross(dFdx(campusPos),dFdy(campusPos)));
  vec3 aim=reflect(sight,outside);
@@ -225,21 +242,17 @@ export function style(mat,kind){
  float metal=1.-smoothstep(.1,.38,diffuseColor.r-diffuseColor.b);
  diffuseColor.rgb*=vec3(1.33,1.31,1.25);
  totalEmissiveRadiance+=(.12+.19*edge)*glint*metal;
- ` :kind==='NsuDorm26'?'diffuseColor.rgb*=vec3(1.26,1.30,1.33);':kind==='NsuGym'?'diffuseColor.rgb*=vec3(1.73,1.77,1.79);':kind==='NsuLibrary'?'diffuseColor.rgb*=1.24;':'diffuseColor.rgb*=vec3(1.23,1.19,1.13);'
+ `
+ else{body='';tint=tints[kind]||[1.23,1.19,1.13]}
  }
  if(kind==='RiverStone')body+=`vec2 rock=campusPos.xz;
  float wet=1.-smoothstep(2.165,2.66,campusPos.y+.093*noiseAt(rock*5.4));
  float spots=noiseAt(rock*.93)+.49*noiseAt(rock*6.7)+.157*noiseAt(rock*59.);
  diffuseColor.rgb*=mix(vec3(2.09,1.97,1.72),vec3(.91,.86,.61),wet)*(.84+spots*.38);
  diffuseColor.rgb*=mix(vec3(1.),vec3(.53,.79,.31),smoothstep(.16,.47,spots+.21*wet));`
- if(kind==='CastStone')body+=`diffuseColor.rgb*=vec3(2.09,2.21,2.39);`
- if(kind==='Setts')body+=`diffuseColor.rgb*=vec3(2.01,2.28,2.53);`
+
+
  if(kind==='Asphalt')body+=`diffuseColor.rgb*=vec3(1.61,1.61,1.71)*(.94+noiseAt(f*.13)*.23+noiseAt(f*1.6)*.069); `
- if(kind==='Pavers')body+=`diffuseColor.rgb*=vec3(1.92,2.25,2.64); `
- if(kind==='Granite'||kind==='Rubble')body+=`diffuseColor.rgb*=vec3(1.08,1.07,1.04); `
- if(kind==='Plaster')body+=`diffuseColor.rgb*=vec3(1.38,1.44,1.59); `
- if(kind==='Shingle')body+=`diffuseColor.rgb*=vec3(1.,1.04,1.43); `
- if(kind==='Bark')body+=`diffuseColor.rgb*=.64; `
  if(kind==='Limewash')body+=`
  vec2 bands=campusPos.xz+campusPos.y*vec2(.035,-.032);
  float coarse=noiseAt(bands*vec2(86.,111.)+.46*campusPos.y);
@@ -272,10 +285,13 @@ export function style(mat,kind){
  totalEmissiveRadiance+=evening*glassy*step(.375,noiseAt(floor(coord)+.83))*vec3(.326,.179,.047);
  }`
  }
+ body+='\ndiffuseColor.rgb*=baseTint;\n'
  body+=soil?eveningGround:eveningWall(kind)
- mat.customProgramCacheKey=()=>kind
+ const key=family((kind==='Glass'||kind==='Lawn'||blade||plant?kind==='Blades'?'blades':plant?'leaf':kind:'base')+'\n'+body)
+ mat.customProgramCacheKey=()=>key
  mat.onBeforeCompile=s=>{
  Object.assign(s.uniforms,shared)
+ s.uniforms.baseTint={value:new T.Vector3(...tint)}
  s.vertexShader=(blade?'attribute vec2 rootXZ; uniform sampler2D groundMap;':'')+'varying vec3 campusPos;\n'+s.vertexShader.replace('#include <begin_vertex>',`
  #include <begin_vertex>
  ${blade?`

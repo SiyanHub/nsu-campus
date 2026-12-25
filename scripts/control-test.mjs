@@ -46,6 +46,11 @@ try{
  await d.key('i')
  assert(await p.locator('#walkOptions').isVisible())
  await p.screenshot({path:'checks/input/options.jpg'})
+ // Only the backing store scales. Pointer coordinates and speed remain in CSS pixels / metres.
+ await cfg('resolution',75)
+ await p.waitForFunction(()=>document.querySelector('#view').dataset.pixels==='1080x607',null,{polling:35,timeout:3000})
+ out.sized=(await d.tick(2)).pixels
+ assert.equal(await p.locator('#view canvas').evaluate(c=>c.clientWidth),1440)
  await cfg('sensitivity',50);await cfg('fov',55)
  await p.locator('#pref-smooth').uncheck()
  await p.locator('#pref-capture').uncheck()
@@ -65,6 +70,7 @@ try{
  const stop=await d.tick(12)
  assert.equal(dist(stop,walking),0)
  await d.key('i');await d.click('#pref-default');await d.click('#pref-close')
+ await p.waitForFunction(()=>document.querySelector('#view').dataset.pixels==='1440x810',null,{polling:35,timeout:3000})
  await d.down('w');const v=await d.tick(23)
  await d.up('w');const end=await d.tick(24)
  out.coast=dist(v,end);assert(out.coast<.085)

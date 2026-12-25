@@ -31,7 +31,9 @@ npm run verify
 | 沿路步行 | 右击地面，或按 / 搜索目的地后选择「走过去」。WASD 接管 |
 | 视角和路线 | G 选择地面视角、航拍视角或 11 条步行路线 |
 | 查看模型图集和历史全景链接 | P 或 V。查看校方原始资料需要网络 |
-| 调整操作、隐藏界面、记录当前视角 | I、H、C |
+| 调节灵敏度、速度、视角和渲染分辨率，隐藏界面，记录视角 | I、H、C |
+
+画面卡顿时按 `I`，把渲染分辨率调到 75% 左右。这个设置只改变三维画面的像素数，保留菜单字号、转头灵敏度与步行速度。浏览器会在本机记住这些设置。
 
 ### 三维场景
 
@@ -52,7 +54,7 @@ npm run verify
 
 ## 开发和检查
 
-`npm test` 验证随仓库提供的 WebAssembly 模块。`npm run verify` 检查 glTF、轮廓、离线文件、可分发素材和围栏碰撞。`npm run test:browser` 需要本机已安装 Chrome，用真实键鼠事件测试行走、鼠标锁定、俯瞰返回和 F12 楼梯。检查报告保存在 `checks/`。
+`npm test` 验证随仓库提供的 WebAssembly 模块。`npm run verify` 检查 glTF、轮廓、离线文件、可分发素材和围栏碰撞。`npm run test:browser` 需要本机已安装 Chrome，用真实键鼠事件测试行走、鼠标锁定、俯瞰返回和 F12 楼梯。`npm run perf` 启动离线 Chrome，分别记录十段转头、步行和快走的帧间隔、移动距离与显卡信息。检查报告保存在 `checks/`。
 
 模型几何在 `scripts/`，渲染与交互在 `viewer/`，Rust 源码在 `campus-core/`。预计算的行人通行边界和路线随仓库提供。编辑建筑网格后，可在安装 NumPy、Shapely 2 的 Python 环境中运行 `python scripts/clearance.py --open`，接着重新构建并检查。修改地标后可用 `npm run render:posters` 更新模型图集，然后重新构建。
 

@@ -11,6 +11,7 @@ import {realSurface,views,shotById,vr,isSample} from './reality.js'
 import {walkingTargets} from './walk.js'
 import {sphereTour} from './panorama.js'
 import {navigatorPanel} from './navigation.js'
+import {localProbe,prepareWalk} from './probe.js'
 import {lakeReflections} from './reflections.js'
 import {contactPass} from './lighting.js'
 import {photoAlbum} from './album.js'
@@ -50,7 +51,7 @@ function changeLight(on,manual=false){
  scene.fog.near=on?275:660
  scene.fog.far=on?1740:2150
  shadowPos={}
- probePoint.set(1e5,0,0)
+ capture.reset()
  if(manual){
   if(real.enabled)real.toggle()
   if(data.public)toast(on?'模拟暮色 · 灯光分布为估计':'日光模型',2000)
@@ -86,7 +87,7 @@ const ico=(key,w=18)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fil
 for(let b of all('[data-ico]')){b.innerHTML=ico(b.dataset.ico)+b.innerHTML;if(b.title)b.setAttribute('aria-label',b.title)}
 let flash
 function toast(t,ms=2400){$('#notice').hidden=false;$('#notice').textContent=t;clearTimeout(flash);flash=setTimeout(()=>$('#notice').hidden=true,ms)}
-let cars,rails,trees,blades,capture,probePoint=new T.Vector3(1e5,0,0),renderer,model,scene,cam,sky,sun,persp,ortho,land,selected='',mode='fly',bank='M',tags=true,measuring=false,dirty=true,flight=null
+let cars,rails,trees,blades,capture,renderer,model,scene,cam,sky,sun,persp,ortho,land,selected='',mode='fly',bank='M',tags=true,measuring=false,dirty=true,flight=null
 let state={x:0,z:0,d:840,a:28*deg,p:46*deg},mouseDown=null,keys=new Set(),pins=[],ruler=new T.Group(),shadowPos={},last=0
 const tmp=new T.Vector3(),ray=new T.Raycaster(),groundPlane=new T.Plane(new T.Vector3(-data.plane[1],1,-data.plane[2]).normalize(),0)
 const fov=40,K=2*tan(fov*.5*deg),target=new T.Vector3()
@@ -158,8 +159,7 @@ async function init(){
  cam=persp
  sky=skyDome()
  scene.add(sky,ruler)
- capture=new T.CubeCamera(.35,6000,new T.WebGLCubeRenderTarget(192,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}))
- shared.localSky.value=capture.renderTarget.texture
+ capture=localProbe(renderer,scene,sky)
  let sequence=0
  const stage=text=>{
   const el=$('#loading p')
@@ -264,6 +264,12 @@ async function init(){
  else if(shotById(activePlace))await real.warm(shotById(activePlace))
  if(openId==='SPHERE'||openId.startsWith('SPHERE-'))sphere.open(vr.stations.find(q=>q.sid===(Number(openId.slice(7))||42923)))
  if(openId==='PICK')$('#pickWalk').click()
+ if(mode==='walk'&&!sphere.active){
+  $('#loading').style.setProperty('--portion','.94')
+  $('#loading p').textContent='正在准备四周景物'
+  await prepareWalk(renderer,scene,persp,trees)
+  performance.mark('步行材质就绪')
+ }
  draw();$('#loading').hidden=true;$('#firstPhoto').remove();requestAnimationFrame(frame)
  performance.mark('首帧完成')
  window.nsuReady=true
@@ -323,15 +329,7 @@ function draw(){
  const n=[1,2,5,10,20,50,100,200,500].filter(n=>n/s<125).at(-1)||1
  $('#scale').hidden=mode==='walk'
  $('#scale div').style.width=n/s+'px';$('#scale span').textContent=n+' m'
- if(mode==='walk'&&probePoint.distanceTo(cam.position)>15){
- probePoint.copy(cam.position);capture.position.copy(probePoint)
- shared.probe.value=0;shared.localSky.value=null;shared.mirrorHeight.value=1e6
- blades(state.x,state.z,false)
- capture.update(renderer,scene)
- blades(state.x,state.z,true)
- shared.localSky.value=capture.renderTarget.texture
- }
- shared.probe.value=mode==='walk'?1:0
+ if(capture.frame(cam.position,mode==='walk',blades,state.x,state.z))dirty=true
  reflectWater(cam,mode)
  const layer=real.resolve(cam)
  composite(scene,cam,mode==='walk'||mode==='fly',layer)
@@ -868,11 +866,30 @@ function events(){
  body.dataset.pointer='drag'
  $('#grab').onclick=grab
  $('#tune').onclick=()=>$('#walkSetup').click()
+ let resizeTimer
+ function resizeScene(){
+  clearTimeout(resizeTimer)
+  // Controls, picking, and camera aspect are expressed in CSS pixels.
+  // Only the GPU render buffers change size. Keep the HDR/MSAA buffers
+  // within a reasonable budget even on a high-density external display.
+  const w=max(1,innerWidth),h=max(1,innerHeight)
+  const limit=min(renderer.capabilities.maxTextureSize,renderer.getContext().getParameter(renderer.getContext().MAX_RENDERBUFFER_SIZE))
+  const ratio=min(min(window.devicePixelRatio||1,1.45)*settings.resolution*.01,Math.sqrt(6220800/(w*h)),limit/max(w,h))
+  renderer.setDrawingBufferSize(w,h,ratio)
+  c.style.width=w+'px';c.style.height=h+'px'
+  body.dataset.pixels=c.width+'x'+c.height
+  dirty=true
+ }
  options({reset:resetHorizon,release:restoreHud,apply:k=>{
   if(k==='fov'||k==='all')walkingFov=settings.fov
+  if(k==='resolution'||k==='all'){
+   clearTimeout(resizeTimer)
+   resizeTimer=setTimeout(resizeScene,145)
+  }
   ui();dirty=true
  }})
- window.onresize=()=>{renderer.setSize(innerWidth,innerHeight);dirty=true}
+ resizeScene()
+ window.onresize=resizeScene
  all('[data-bank]').forEach(b=>b.onclick=()=>overview(b.dataset.bank))
  all('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode))
  $('#twilight').onclick=()=>changeLight(!evening.value,true)

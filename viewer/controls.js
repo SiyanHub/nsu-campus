@@ -1,6 +1,6 @@
 // The scene owns the camera and collisions. This module binds hardware input
 // to an explicit set of preferences and never moves the visitor itself.
-const defaults = { sensitivity:100, speed:100, fov:55, sway:false, capture:true, smooth:true }
+const defaults = { sensitivity:100, speed:100, fov:55, resolution:100, sway:false, capture:true, smooth:true }
 const preferences = 'nsu-walk-preferences-4'
 export const settings = {...defaults}
 const $=id=>document.getElementById(id)
