@@ -194,6 +194,16 @@ export function style(mat,kind){
   diffuseColor.rgb*=1.+noiseAt(campusPos.xy*88.+campusPos.z*41.)*.16;
   totalEmissiveRadiance+=diffuseColor.rgb*(.54*(1.-evening));
   `
+ if(kind==='RoadPaint'||kind==='AutoWindow')body+=`
+ vec3 V=normalize(campusPos-cameraPosition);
+ vec3 N=inverseTransformDirection(normalize(vNormal),viewMatrix);
+ vec3 R=reflect(V,N);
+ vec3 bounce=R.y>.0?skydome(R):vec3(.076,.096,.079);
+ if(probe>.5)bounce=textureCube(localSky,R,${kind==='AutoWindow'?'0.67':'1.66'}).rgb;
+ float grazing=pow(max(0.,1.-abs(dot(V,N))),4.);
+ float clearcoat=${kind==='AutoWindow'?'.38+.54*grazing':'.078+.37*grazing'};
+ diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.93,.95,.96),min(bounce,vec3(1.65)),clearcoat);
+ `
  if(kind==='Steel'||kind==='Brass')body+=`
  vec3 unitRay=normalize(campusPos-cameraPosition);
  vec3 metalN=inverseTransformDirection(normalize(vNormal),viewMatrix);

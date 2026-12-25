@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "build:wasm": "python scripts/kernel.py --test",
-    "test": "node scripts/check-core.mjs"
+    "test": "node scripts/check-core.mjs",
+    "build": "node scripts/build.mjs --open",
+    "verify": "node scripts/verify.mjs --open && node scripts/check-open.mjs && node scripts/fence-test.mjs --open",
+    "test:browser": "node scripts/control-test.mjs web/index.html && node scripts/f12-walk.mjs --open",
+    "render:posters": "node scripts/render-posters.mjs"
   },
   "dependencies": {
     "three": "0.180.0"
@@ -14,5 +18,8 @@
     "esbuild": "0.28.2",
     "gltf-validator": "^2.0.0-dev.3.10",
     "playwright-core": "1.66.1"
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }

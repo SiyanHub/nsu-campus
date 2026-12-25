@@ -15,6 +15,7 @@ import {lakeReflections} from './reflections.js'
 import {contactPass} from './lighting.js'
 import {photoAlbum} from './album.js'
 import {style,shared,skyDome,materialsFor} from './materials.js'
+import {carBatches} from './vehicles.js'
 import {railBatches} from './railing.js'
 import {forest} from './forest.js'
 import {landscape,lawnGrass} from './ground.js'
@@ -52,7 +53,8 @@ function changeLight(on,manual=false){
  probePoint.set(1e5,0,0)
  if(manual){
   if(real.enabled)real.toggle()
-  toast(on?'模拟暮色 · 灯光参照健康园航拍推估　R 恢复实拍':'日光模型 · R 恢复实拍',2450)
+  if(data.public)toast(on?'模拟暮色 · 灯光分布为估计':'日光模型',2000)
+ else toast(on?'模拟暮色 · 灯光参照健康园航拍推估　R 恢复实拍':'日光模型 · R 恢复实拍',2450)
  }
  dirty=true
 }
@@ -84,14 +86,42 @@ const ico=(key,w=18)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fil
 for(let b of all('[data-ico]')){b.innerHTML=ico(b.dataset.ico)+b.innerHTML;if(b.title)b.setAttribute('aria-label',b.title)}
 let flash
 function toast(t,ms=2400){$('#notice').hidden=false;$('#notice').textContent=t;clearTimeout(flash);flash=setTimeout(()=>$('#notice').hidden=true,ms)}
-let rails,trees,blades,capture,probePoint=new T.Vector3(1e5,0,0),renderer,model,scene,cam,sky,sun,persp,ortho,land,selected='',mode='fly',bank='M',tags=true,measuring=false,dirty=true,flight=null
+let cars,rails,trees,blades,capture,probePoint=new T.Vector3(1e5,0,0),renderer,model,scene,cam,sky,sun,persp,ortho,land,selected='',mode='fly',bank='M',tags=true,measuring=false,dirty=true,flight=null
 let state={x:0,z:0,d:840,a:28*deg,p:46*deg},mouseDown=null,keys=new Set(),pins=[],ruler=new T.Group(),shadowPos={},last=0
 const tmp=new T.Vector3(),ray=new T.Raycaster(),groundPlane=new T.Plane(new T.Vector3(-data.plane[1],1,-data.plane[2]).normalize(),0)
 const fov=40,K=2*tan(fov*.5*deg),target=new T.Vector3()
 const body=$('#view')
 let terrainBounds=[-628,-624,548,987]
 const point=(x,z,d=.1)=>new T.Vector3(x,ht(x,z)+d,z)
+// Use the nearest point on the joined centre line, including the fan at
+// the turning landing. All coordinates in the run table are world metres.
+function stairProfile(segments){
+ if(!segments?.length)return ()=>null
+ const rows=segments.map(({start:[x,z],end:[u,v],y0,y1,width})=>{
+  const a=u-x,b=v-z,len=Math.hypot(a,b)
+  return {x,z,a:a/len,b:b/len,len,y0,y1,r:width*.5+.085}
+ })
+ const xs=segments.flatMap(s=>[s.start[0],s.end[0]]),zs=segments.flatMap(s=>[s.start[1],s.end[1]])
+ const pad=max(...rows.map(s=>s.r))+.36
+ const west=min(...xs)-pad,east=max(...xs)+pad,north=min(...zs)-pad,south=max(...zs)+pad
+ return (x,z)=>{
+  if(x<west||x>east||z<north||z>south)return null
+  let best=Infinity,level=null
+  for(const s of rows){
+   const dx=x-s.x,dz=z-s.z,d=dx*s.a+dz*s.b
+   if(d<0&&s===rows[0]&&d<-.24)continue
+   if(d>s.len&&s===rows.at(-1)&&d>s.len+.71)continue
+   const k=clamp(d,0,s.len),d2=(dx-k*s.a)**2+(dz-k*s.b)**2
+   if(d2>s.r**2||d2>=best)continue
+   best=d2;level=s.y0+(s.y1-s.y0)*k/s.len
+  }
+  return level
+ }
+}
+const roofStair=stairProfile(data.f12Stairs)
 function walkingRise(x,z){
+ const level=roofStair(x,z)
+ if(level!==null)return level-ht(x,z)
  for(const s of data.stairs||[]){
   const dx=x-s.x,dz=z-s.z
   if(Math.abs(dx)>s.w+s.l+1||Math.abs(dz)>s.w+s.l+1)continue
@@ -144,6 +174,7 @@ async function init(){
  stage('正在生成树影和地表细节')
  model=parsed.scene
  const mats=materialsFor(model,renderer)
+ cars=carBatches(model,scene,mats)
  rails=railBatches(model,scene,mats)
  trees=forest(renderer,model,scene,mats)
  shared.groundMap.value=landscape(model,trees.points,data)
@@ -158,6 +189,15 @@ async function init(){
  scene.add(model);stage('正在载入地形和步行路线');await mountains(scene,data,geo,trees)
  reflectWater=lakeReflections(renderer,scene,model,sky,mats.get('Water'))
  splashes=projectors(scene,data);changeLight(false)
+ if(data.public){
+  const journeys=$('#journeys')
+  journeys.title='三维视角与步行路线 (G)'
+  journeys.lastChild.textContent='漫游视角'
+  $('#photos').title='三维图集与校方来源链接 (P)'
+  $('#photoStage header span').lastChild.textContent=' 模型图集'
+  $('#album').setAttribute('aria-label','成都东软学院三维图集')
+  $('#photoClose').title='关闭图集 (Esc)'
+ }
  real=realSurface(renderer,()=>{dirty=true})
  album=photoAlbum(id=>revisit(id))
  travel=await pathFollower({blocked,keys,toast,elevation:(x,z)=>ht(x,z)+walkingRise(x,z),rise:walkingRise,dirty:()=>dirty=true,
@@ -268,6 +308,7 @@ function camera(){
  sun.shadow.bias=sz<300?-.000025:-.000065
  renderer.shadowMap.needsUpdate=true
  }
+ cars(cam,mode==='plan')
  rails(cam,mode==='plan')
  trees.update(cam,mode==='plan')
  blades(x,z,mode==='walk')
@@ -468,7 +509,7 @@ function bookmark(){
  toast('当前步行位置和朝向已写入地址栏，可添加浏览器书签',2800)
 }
 function setSteady(value,show=true){
- steady=!!value
+ steady=data.public||!!value
  const btn=$('#steady')
  btn.setAttribute('aria-pressed',String(steady))
  btn.title=steady?'恢复实拍镜头 (F)':'固定步行视角，经过实拍点时不改变焦距 (F)'
@@ -477,9 +518,10 @@ function setSteady(value,show=true){
  const compare=$('#realSwitch')
  compare.setAttribute('aria-pressed',String(!steady&&real.enabled))
  compare.querySelector('span').textContent=steady?'照片对照':real.enabled?'实景':'模型'
- if(show)toast(steady?'定焦步行 · 视角保持稳定，滚轮可调整':'已恢复实拍点的原始镜头',1900)
+ if(show&&!data.public)toast(steady?'定焦步行 · 视角保持稳定，滚轮可调整':'已恢复实拍点的原始镜头',1900)
 }
 function toggleReal(){
+ if(data.public){guide.open();return}
  pairControl?.pause()
  if(steady&&mode==='walk'){
   setSteady(false,false)
@@ -765,14 +807,14 @@ function search(){
 function details(help=false){
  const more=$('#more')
  $('#bodytext').innerHTML=help?`<h2>漫游操作</h2>
- <h3>俯瞰与正射</h3><p>左键拖动环绕，右键拖动平移，滚轮缩放。正射模式默认上北下南，左键平移。点击指南针回正。右下地图可快速定位。按 M 打开大地图，单击路面选择起点，按住左键拖出面朝方向。点击楼体可选楼外机位。可在地图上查看地面照片、航拍、历史全景和路线。橙线表示镜头方向，线长与视野色块只为示意。</p>
+ <h3>俯瞰与正射</h3><p>左键拖动环绕，右键拖动平移，滚轮缩放。正射模式默认上北下南，左键平移。点击指南针回正。右下地图可快速定位。按 M 打开大地图，单击路面选择起点，按住左键拖出面朝方向。点击楼体可选楼外机位。${data.public?'可在地图上查看地面与空中的三维视角、历史全景入口和路线。':`可在地图上查看地面照片、航拍、历史全景和路线。`}橙线表示镜头方向，线长与视野色块只为示意。</p>
   <h3>步行与视角</h3><p>在地面上拖动转头，或单击进入鼠标自由转向。Q 切换鼠标模式，Esc 释放鼠标。WASD 行走，按住 Shift 加速。方向键转头，滚轮变焦，Home 恢复平视。按 I 调整转向灵敏度、速度、视角和步行起伏。H 可以随时隐藏或恢复界面。</p>
-  <h3>切换地点</h3><p>按 E 到头顶俯瞰，再按 E 返回原处，保留刚才的视野。C 把当前位置写入地址栏，可用浏览器书签保存。按 M 打开地图，或在俯瞰中双击路面，选择新的起点。走动时默认保持三维画面，按 F 可以在照片贴合与定焦步行之间切换。</p>
+  <h3>切换地点</h3><p>按 E 到头顶俯瞰，再按 E 返回原处，保留刚才的视野。C 把当前位置写入地址栏，可用浏览器书签保存。按 M 打开地图，或在俯瞰中双击路面，选择新的起点。${data.public?'走动时保持同一镜头，按 Home 还原视野。':`走动时默认保持三维画面，按 F 可以在照片贴合与定焦步行之间切换。`}</p>
   <h3>自动步行</h3><p>释放鼠标后在地面或小地图上右击，可以沿路走过去。按 / 搜楼号后点「走过去」，或按 Shift + Enter。按 WASD 接管，Esc 停下。引导会绕过模型中的楼、树干、水面和围栏，部分路线会经过草地。出入口和通行状态仅在模型里成立。</p>
- <h3>实拍重建</h3><p>G 选择机位，[ 和 ] 前后切换，R 在相同视角下切换实拍与模型，V 看官方全景位置。单张照片估计景深，仅支持原图附近短距离移动，走远、转身或大幅缩放时自动过渡为模型。逆光边缘、树叶、倒影和遮挡物后方可能变形。拍摄年代和模型现状有差异。</p><h3>历史全景</h3><p>V 打开历史全景地图。可从校方链接去原站，或选择模型环视。环视中拖动转头，滚轮缩放，Home 恢复构图，L 显示标记，H 隐藏操作栏。按 WASD 落到附近步行。原站的照片没有打包，若有自己的 2∶1 全景图，可在环视中本地加载。</p><h3>光照</h3><p>按 B 切换日光与模拟暮色，按 R 恢复实拍。健康园南入口航拍采用暮色，其余照片按日光对照。亮窗、路灯和车辆用于模拟，开灯分布与现场可能不同。</p><h3>快捷键与测量</h3><p>按 / 搜索，P 查看校方公开照片，L 切换标注，H 隐藏或恢复界面。尺子测量两个地面投影点的水平距离。正射视图下选取楼角更准确。</p>`:
+ ${data.public?'<h3>三维视角</h3><p>按 G 浏览模型视角，用方括号前后切换。按 P 打开模型图集，通过校方链接对照来源。公开离线版只含模型与定位数据，不含校方原片。</p>':`<h3>实拍重建</h3><p>G 选择机位，[ 和 ] 前后切换，R 在相同视角下切换实拍与模型，V 看官方全景位置。单张照片估计景深，仅支持原图附近短距离移动，走远、转身或大幅缩放时自动过渡为模型。逆光边缘、树叶、倒影和遮挡物后方可能变形。拍摄年代和模型现状有差异。</p>`}<h3>历史全景</h3><p>V 打开历史全景地图。可从校方链接去原站，或选择模型环视。环视中拖动转头，滚轮缩放，Home 恢复构图，L 显示标记，H 隐藏操作栏。按 WASD 落到附近步行。原站的照片没有打包，若有自己的 2∶1 全景图，可在环视中本地加载。</p><h3>光照</h3><p>${data.public?'按 B 切换日光与模拟暮色。':`按 B 切换日光与模拟暮色，按 R 恢复实拍。健康园南入口航拍采用暮色，其余照片按日光对照。`}亮窗、路灯和车辆用于模拟，开灯分布与现场可能不同。</p><h3>快捷键与测量</h3><p>按 / 搜索，P ${data.public?'打开模型图集':'查看校方公开照片'}，L 切换标注，H 隐藏或恢复界面。尺子测量两个地面投影点的水平距离。正射视图下选取楼角更准确。</p>`:
  `<h2>复原依据与精度</h2><p>两个校区共 52 个楼号。模型每单位对应 1 米，+X 向东，−Z 向北。按公开图件推绘，尚未通过实地测量。</p>
  <h3>布局与方向</h3><p>参考<a href="https://www.nsu.edu.cn/HTML/service/article_129.html" target="_blank" rel="noopener">学校两区平面图</a>和俯瞰影像整理楼翼与中庭。主校区和新校区的基准纵轴约为真北顺时针 10.8° 和 7.1°，有足够长直边的楼体按影像逐栋或成组修正。楼栋角度取外包矩形长边，主入口方向仍待逐栋核实。</p>
- <p><a href="https://www.nsu.edu.cn/img/article/129/01.jpg" target="_blank" rel="noopener">主校区原图</a>　<a href="https://www.nsu.edu.cn/img/article/129/02.jpg" target="_blank" rel="noopener">新校区原图</a>　<a href="https://720yun.com/t/63e29wakj1v?scene_id=42923" target="_blank" rel="noopener">学校全景入口</a></p><h3>实拍与三维步行</h3><p>按 G 进入 ${views.length} 张实拍的局部重建。按 P 可放大校方原图。选择南湖或中央草坪航拍后，可按「飞行」或「返航」沿两张照片配准出的约 67 米航线移动。也可以拖动进度条查看中间视角，按 R 核对模型，双击地面进入步行。两张照片亮度不同，中途在树梢和建筑边缘可能有重影。其他机位以单张影像估计深度，移动较远后切换到三维模型。按 V 对照学校链接的 11 处历史全景。${views.filter(s=>!s.aim).length} 处地面视角中含 ${views.filter(isSample).length} 处建筑类型参考，另外 ${views.filter(s=>s.aim).length} 处为俯瞰视角。照片对应地点按画面估计，连廊、内院及建筑类型图仅定位到相似区域。部分窗格、砖墙、门厅取自校方照片，其余立面按同类建筑推测并有重复。校方照片拍摄时间各异，无法确认此刻的现场状态。</p><h3>还有哪些不确定</h3><p>球场 17 个对照点与开放地图平均相差 1.38 米，最大相差 3.53 米，仅供检查整体配准。塔高、立面、层数、绿化和地面起伏均为近似。F12 一楼轮廓参考学校公布的图纸，现状与楼高、部分连体公寓及新校区南侧景观带待核。仅供室外漫游。</p>
+ <p><a href="https://www.nsu.edu.cn/img/article/129/01.jpg" target="_blank" rel="noopener">主校区原图</a>　<a href="https://www.nsu.edu.cn/img/article/129/02.jpg" target="_blank" rel="noopener">新校区原图</a>　<a href="https://720yun.com/t/63e29wakj1v?scene_id=42923" target="_blank" rel="noopener">学校全景入口</a></p>${data.public?'<h3>三维步行与对照</h3><p>按 G 查看地面和高空的模型视角。地点和朝向由校方影像估计，少量内院照片仅定位到相似区域。按 P 可打开模型图集，查看原图链接。按 V 可从历史全景的估计位置环视模型。校方原片保留在来源网站。楼宇外围、窗格、砖墙、材质、门厅和绿化使用三维几何和程序化近似。</p>':`<h3>实拍与三维步行</h3><p>按 G 进入 ${views.length} 张实拍的局部重建。按 P 可放大校方原图。选择南湖或中央草坪航拍后，可按「飞行」或「返航」沿两张照片配准出的约 67 米航线移动。也可以拖动进度条查看中间视角，按 R 核对模型，双击地面进入步行。两张照片亮度不同，中途在树梢和建筑边缘可能有重影。其他机位以单张影像估计深度，移动较远后切换到三维模型。按 V 对照学校链接的 11 处历史全景。${views.filter(s=>!s.aim).length} 处地面视角中含 ${views.filter(isSample).length} 处建筑类型参考，另外 ${views.filter(s=>s.aim).length} 处为俯瞰视角。照片对应地点按画面估计，连廊、内院及建筑类型图仅定位到相似区域。部分窗格、砖墙、门厅取自校方照片，其余立面按同类建筑推测并有重复。校方照片拍摄时间各异，无法确认此刻的现场状态。</p>`}<h3>还有哪些不确定</h3><p>球场 17 个对照点与开放地图平均相差 1.38 米，最大相差 3.53 米，仅供检查整体配准。塔高、立面、层数、绿化和地面起伏均为近似。F12 一楼轮廓参考学校公布的图纸，现状与楼高、部分连体公寓及新校区南侧景观带待核。仅供室外漫游。</p>
  <small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL<br>Esri World Imagery · CBMF / Zheng et al. · Copernicus DEM GLO-30<br>Meta 与 WRI 树冠高度图 v2 · 影像 © 2016 Vantor · ESA WorldCover 2021 · MoGe-2<br>校方照片 © 成都东软学院。材质来源包括 Poly Haven 和 EZ Tree，见随附说明。</small>`
  more.showModal()
 }
@@ -975,7 +1017,7 @@ function events(){
  }
  if(e.code==='KeyB'&&!e.repeat&&!sphere.active&&!e.ctrlKey&&!e.metaKey){e.preventDefault();$('#twilight').click();return}
  if(e.code==='KeyC'&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&mode==='walk'&&!sphere.active){e.preventDefault();bookmark();return}
- if(e.code==='KeyF'&&!e.repeat&&mode==='walk'){e.preventDefault();setSteady(!steady);return}
+ if(!data.public&&e.code==='KeyF'&&!e.repeat&&mode==='walk'){e.preventDefault();setSteady(!steady);return}
  if(e.code==='KeyP'&&!e.repeat){restoreHud();$('#photos').click();return}
  if(e.code==='Slash'){
  reveal();document.body.classList.remove('clear');keys.clear()

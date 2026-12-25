@@ -232,7 +232,7 @@ export function launchMap({data,blocked,status,go,sphere,stroll,revisit,route,fl
   if(thumb){
    el('#mpImage img').src=track?.modelThumb||shotPhoto(thumb).src
    el('#mpImage img').alt=s.name
-   el('#mpImage span').textContent=track?.modelThumb?'模型视图':track?'路线参考照片':'校方实拍'
+   el('#mpImage span').textContent=window.campusData.public||track?.modelThumb?'模型视图':track?'路线参考照片':'校方实拍'
   }
   el('#mpTitle').textContent=s.name
   el('#mpAim').hidden=!!layer
@@ -240,7 +240,7 @@ export function launchMap({data,blocked,status,go,sphere,stroll,revisit,route,fl
   alt.hidden=true
   let type='',desc=''
   if(q){
-   type=(q.aim?'实拍俯瞰':'实拍地面')+'　·　'+q.confidence
+   type=(window.campusData.public?(q.aim?'模型俯瞰':'模型步行'):(q.aim?'实拍俯瞰':'实拍地面'))+'　·　'+q.confidence
    desc=q.note
    if(isSample(q))desc='仅作为同类建筑示例。'+desc
    setAction(goBtn,q.aim?'进入航拍机位':'从这里步行',()=>revisit(q.id))

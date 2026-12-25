@@ -1,0 +1,418 @@
+{
+ "A1": {
+  "angle": 10.85,
+  "delta": 0.05,
+  "support": 0.891,
+  "n": 14,
+  "length": 281.6,
+  "dev": 0.71
+ },
+ "A2": {
+  "angle": 11.09,
+  "delta": 0.29,
+  "support": 0.818,
+  "n": 18,
+  "length": 277.0,
+  "dev": 0.93
+ },
+ "A3": {
+  "angle": 10.96,
+  "delta": 0.16,
+  "support": 0.723,
+  "n": 21,
+  "length": 287.6,
+  "dev": 0.64
+ },
+ "A4": {
+  "angle": 11.22,
+  "delta": 0.42,
+  "support": 0.848,
+  "n": 16,
+  "length": 259.5,
+  "dev": 0.56
+ },
+ "A5": {
+  "angle": 10.51,
+  "delta": -0.29,
+  "support": 0.561,
+  "n": 6,
+  "length": 73.9,
+  "dev": 1.0
+ },
+ "A6": {
+  "angle": 11.23,
+  "delta": 0.43,
+  "support": 0.875,
+  "n": 15,
+  "length": 290.8,
+  "dev": 0.75
+ },
+ "A7": {
+  "angle": 11.19,
+  "delta": 0.39,
+  "support": 0.712,
+  "n": 15,
+  "length": 255.3,
+  "dev": 0.82
+ },
+ "A8": {
+  "angle": 10.83,
+  "delta": 0.03,
+  "support": 0.703,
+  "n": 16,
+  "length": 233.7,
+  "dev": 1.03
+ },
+ "A9": {
+  "angle": 10.63,
+  "delta": -0.17,
+  "support": 0.858,
+  "n": 13,
+  "length": 149.1,
+  "dev": 0.8
+ },
+ "A10": {
+  "angle": 10.67,
+  "delta": -0.13,
+  "support": 0.814,
+  "n": 18,
+  "length": 236.6,
+  "dev": 0.96
+ },
+ "A11": {
+  "angle": 10.52,
+  "delta": -0.28,
+  "support": 0.797,
+  "n": 25,
+  "length": 347.8,
+  "dev": 0.98
+ },
+ "B1": {
+  "angle": 10.8,
+  "delta": 0.0,
+  "support": 0.681,
+  "n": 7,
+  "length": 103.1,
+  "dev": 0.86
+ },
+ "B2": {
+  "angle": 11.31,
+  "delta": 0.51,
+  "support": 0.874,
+  "n": 5,
+  "length": 130.2,
+  "dev": 0.44
+ },
+ "B3": {
+  "angle": 11.39,
+  "delta": 0.59,
+  "support": 0.91,
+  "n": 6,
+  "length": 164.2,
+  "dev": 0.4
+ },
+ "B5": {
+  "angle": 10.68,
+  "delta": -0.12,
+  "support": 1.0,
+  "n": 5,
+  "length": 135.3,
+  "dev": 0.74
+ },
+ "B6": {
+  "angle": 11.3,
+  "delta": 0.5,
+  "support": 0.877,
+  "n": 6,
+  "length": 138.6,
+  "dev": 0.4
+ },
+ "C1": {
+  "angle": 10.62,
+  "delta": -0.18,
+  "support": 0.626,
+  "n": 7,
+  "length": 92.0,
+  "dev": 0.94
+ },
+ "C2": {
+  "angle": 10.73,
+  "delta": -0.07,
+  "support": 0.86,
+  "n": 7,
+  "length": 115.2,
+  "dev": 0.77
+ },
+ "C3": {
+  "angle": 10.79,
+  "delta": -0.01,
+  "support": 0.806,
+  "n": 3,
+  "length": 93.8,
+  "dev": 0.28
+ },
+ "C5": {
+  "angle": 10.9,
+  "delta": 0.1,
+  "support": 1.0,
+  "n": 5,
+  "length": 111.3,
+  "dev": 0.45
+ },
+ "C6": {
+  "angle": 10.89,
+  "delta": 0.09,
+  "support": 0.828,
+  "n": 7,
+  "length": 141.4,
+  "dev": 0.57
+ },
+ "C7": {
+  "angle": 10.7,
+  "delta": -0.1,
+  "support": 0.628,
+  "n": 6,
+  "length": 94.6,
+  "dev": 0.55
+ },
+ "C8": {
+  "angle": 10.59,
+  "delta": -0.21,
+  "support": 1.0,
+  "n": 5,
+  "length": 125.9,
+  "dev": 0.71
+ },
+ "D1": {
+  "angle": 11.03,
+  "delta": 0.23,
+  "support": 0.937,
+  "n": 13,
+  "length": 346.9,
+  "dev": 0.35
+ },
+ "D2": {
+  "angle": 11.24,
+  "delta": 0.44,
+  "support": 0.928,
+  "n": 32,
+  "length": 759.8,
+  "dev": 0.64
+ },
+ "D3": {
+  "angle": 11.15,
+  "delta": 0.35,
+  "support": 0.958,
+  "n": 11,
+  "length": 233.8,
+  "dev": 0.66
+ },
+ "D5": {
+  "angle": 10.72,
+  "delta": -0.08,
+  "support": 1.0,
+  "n": 16,
+  "length": 279.3,
+  "dev": 0.61
+ },
+ "D6": {
+  "angle": 10.93,
+  "delta": 0.13,
+  "support": 0.891,
+  "n": 10,
+  "length": 250.2,
+  "dev": 0.36
+ },
+ "D7": {
+  "angle": 11.77,
+  "delta": 0.97,
+  "support": 0.851,
+  "n": 12,
+  "length": 248.5,
+  "dev": 0.99
+ },
+ "D8": {
+  "angle": 11.47,
+  "delta": 0.67,
+  "support": 0.894,
+  "n": 11,
+  "length": 217.9,
+  "dev": 0.55
+ },
+ "D9": {
+  "angle": 11.3,
+  "delta": 0.5,
+  "support": 0.89,
+  "n": 17,
+  "length": 309.8,
+  "dev": 0.84
+ },
+ "D10": {
+  "angle": 11.66,
+  "delta": 0.86,
+  "support": 0.83,
+  "n": 5,
+  "length": 110.0,
+  "dev": 0.14
+ },
+ "D11": {
+  "angle": 11.04,
+  "delta": 0.24,
+  "support": 0.96,
+  "n": 39,
+  "length": 794.2,
+  "dev": 0.74
+ },
+ "D12": {
+  "angle": 10.95,
+  "delta": 0.15,
+  "support": 0.921,
+  "n": 28,
+  "length": 635.8,
+  "dev": 0.64
+ },
+ "E1": {
+  "angle": 10.84,
+  "delta": 0.04,
+  "support": 1.0,
+  "n": 16,
+  "length": 329.6,
+  "dev": 0.52
+ },
+ "E2": {
+  "angle": 10.64,
+  "delta": -0.16,
+  "support": 0.942,
+  "n": 37,
+  "length": 880.3,
+  "dev": 0.62
+ },
+ "E3": {
+  "angle": 10.88,
+  "delta": 0.08,
+  "support": 0.957,
+  "n": 14,
+  "length": 489.8,
+  "dev": 0.38
+ },
+ "E5": {
+  "angle": 11.01,
+  "delta": 0.21,
+  "support": 0.922,
+  "n": 32,
+  "length": 459.3,
+  "dev": 0.98
+ },
+ "F1": {
+  "angle": 7.16,
+  "delta": 0.06,
+  "support": 0.887,
+  "n": 40,
+  "length": 666.1,
+  "dev": 0.92
+ },
+ "F2": {
+  "angle": 7.04,
+  "delta": -0.06,
+  "support": 0.826,
+  "n": 35,
+  "length": 489.1,
+  "dev": 0.85
+ },
+ "F3": {
+  "angle": 7.02,
+  "delta": -0.08,
+  "support": 0.912,
+  "n": 41,
+  "length": 754.3,
+  "dev": 0.76
+ },
+ "F5": {
+  "angle": 8.72,
+  "delta": 1.62,
+  "support": 0.642,
+  "n": 2,
+  "length": 37.1,
+  "dev": 0.34
+ },
+ "F6": {
+  "angle": 6.68,
+  "delta": -0.42,
+  "support": 0.797,
+  "n": 32,
+  "length": 607.8,
+  "dev": 0.76
+ },
+ "F7": {
+  "angle": 7.56,
+  "delta": 0.46,
+  "support": 0.621,
+  "n": 5,
+  "length": 46.7,
+  "dev": 1.37
+ },
+ "F8": {
+  "angle": 6.67,
+  "delta": -0.43,
+  "support": 0.807,
+  "n": 4,
+  "length": 65.1,
+  "dev": 0.62
+ },
+ "F9": {
+  "angle": 6.83,
+  "delta": -0.27,
+  "support": 1.0,
+  "n": 8,
+  "length": 153.2,
+  "dev": 0.46
+ },
+ "F10": {
+  "angle": 7.19,
+  "delta": 0.09,
+  "support": 1.0,
+  "n": 8,
+  "length": 105.2,
+  "dev": 0.8
+ },
+ "F12": {
+  "angle": 8.57,
+  "delta": 1.47,
+  "support": 0.811,
+  "n": 6,
+  "length": 86.1,
+  "dev": 0.87
+ },
+ "F15": {
+  "angle": 7.02,
+  "delta": -0.08,
+  "support": 0.982,
+  "n": 26,
+  "length": 503.5,
+  "dev": 0.67
+ },
+ "F16": {
+  "angle": 6.91,
+  "delta": -0.19,
+  "support": 0.894,
+  "n": 28,
+  "length": 540.1,
+  "dev": 0.58
+ },
+ "F17": {
+  "angle": 6.82,
+  "delta": -0.28,
+  "support": 0.9,
+  "n": 37,
+  "length": 647.1,
+  "dev": 0.78
+ },
+ "F18": {
+  "angle": 6.92,
+  "delta": -0.18,
+  "support": 0.91,
+  "n": 19,
+  "length": 377.6,
+  "dev": 0.57
+ }
+}

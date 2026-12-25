@@ -1,0 +1,21 @@
+{
+ "portal": {
+  "step": 15.2111,
+  "depth": 6.9567,
+  "span": 2.1197,
+  "height": 10.7969
+ },
+ "letters": [
+  515.089,
+  65.049,
+  7.185
+ ],
+ "inscription": [
+  526.751,
+  74.688,
+  2.507
+ ],
+ "plaqueEnd": 538.003,
+ "plaqueHeight": 6.183,
+ "baseline": 3.426
+}

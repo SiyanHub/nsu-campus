@@ -7,6 +7,7 @@ export function navigatorPanel({data,launch,nearby,over,sphere,photograph,toggle
  let current='T',page=0,station=42923,token=''
  const groups=[views.filter(s=>!s.aim&&!isSample(s)),views.filter(s=>s.aim),views.filter(isSample)]
  const route=groups.flat()
+ const openModel=data.public
  const titles=['地面实拍','空中俯瞰','待定位样本','官方全景','连续漫步']
  const notes=[
  '点击照片直达机位。步行时也可以选「走过去」，按 WASD 随时接管。转身或离开实拍范围后可继续在模型里走。',
@@ -15,6 +16,12 @@ export function navigatorPanel({data,launch,nearby,over,sphere,photograph,toggle
  '校方链接指向 720 云的历史全景。可按历史视线环视本地模型，或前往原站看全景照片。离线包未包含全景原片。',
  '选一条路线从起点开始。拖动可看四周，按住 Shift 加速，按 WASD 立即接管。距离按模型计算。'
  ]
+ if(openModel){
+  titles[0]='地面视角';titles[1]='俯瞰视角';titles[2]='同类建筑'
+  notes[0]='点击模型预览进入步行。步行中可选「走过去」，随时用 WASD 接管。'
+  notes[1]='拖动环绕，滚轮缩放，双击空地进入步行。'
+  notes[2]='以下机位按同类建筑推测。位置、开间和外墙细节有待确认。'
+ }
  const go=id=>{if(dialog.open)dialog.close();current=id;launch(id)}
  function choose(id){
   current=id
@@ -38,7 +45,7 @@ export function navigatorPanel({data,launch,nearby,over,sphere,photograph,toggle
  }
  function display(){
   tabs()
-  $('#journey h2').textContent=page===3?'全景与校园位置':page===4?'连续步行路线':'照片对照'
+  $('#journey h2').textContent=page===3?'全景与校园位置':page===4?'连续步行路线':openModel?'三维漫游视角':'照片对照'
   $('#journey header p').textContent=notes[page]
   grid.hidden=page===3;network.hidden=page!==3
   if(page===3){drawNetwork();return}
@@ -58,6 +65,10 @@ export function navigatorPanel({data,launch,nearby,over,sphere,photograph,toggle
    const photo=shotPhoto(p.id)
    const index=route.indexOf(p)+1
    card.innerHTML='<button data-shot="'+p.id+'" title="'+p.note+'"><img draggable="false" alt=""><div class="overprint"><span>'+fmt(index)+'</span><small>'+(p.area==='F'?'新校区':'主校区')+'</small></div><strong>'+p.title+'</strong><p>'+p.note+'</p></button><footer><span>'+p.confidence+'</span><button title="打开校方照片并放大查看">原图</button></footer>'
+   if(openModel){
+    const show=card.querySelector('footer button')
+    show.title='打开模型图集与对照链接';show.textContent='图集'
+   }
    card.classList.toggle('active',p.id===current)
    card.querySelector('img').src=photo.src
    card.querySelector('[data-shot]').onclick=()=>go(p.id)
@@ -155,13 +166,13 @@ export function navigatorPanel({data,launch,nearby,over,sphere,photograph,toggle
   trail.classList.toggle('explore',steady)
   $('#walkJump').hidden=!steady
   $('#steady').hidden=mode!=='walk'||steady
-  $('#realSwitch').hidden=steady
+  $('#realSwitch').hidden=openModel||steady
   document.body.classList.toggle('inPhoto',!!shot)
   const s=shotById(current)
   const where=shot?(shot.multiView?'双机位实拍':shot.arcDeg?'宽幅实拍':isSample(shot)?'待定位样本':shot.id==='A1OLD'?'历史门面':'实拍重建'):(steady?'定焦步行':mode==='walk'?'三维步行':'三维俯瞰')
   $('#whichSpot span').textContent=where+(shot?'　'+fmt(route.indexOf(s)+1)+' / '+route.length:'')
-  $('#whichSpot b').textContent=shot?s.title:'选择实拍视角'
-  $('#whichSpot').title=shot?shot.note:'打开实景漫游 (G)'
+  $('#whichSpot b').textContent=shot?s.title:openModel?'选择三维视角':'选择实拍视角'
+  $('#whichSpot').title=shot?shot.note:openModel?'打开三维视角 (G)':'打开实景漫游 (G)'
  }
  dialog.onkeydown=e=>e.stopPropagation()
  return {status,open,step,choose}

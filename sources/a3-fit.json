@@ -1,0 +1,34 @@
+{
+ "pose": [
+  504.3751,
+  554.3295,
+  60.2102,
+  -5.1282,
+  31.3373,
+  34.4398
+ ],
+ "size": [
+  1002,
+  783
+ ],
+ "samples": 22,
+ "pixelScaleY": 1.17868,
+ "fx": 1071.6884,
+ "principal": [
+  508.6425,
+  398.7079
+ ],
+ "medianPx": 7.0,
+ "maxPx": 30.47,
+ "url": "https://img.nsu.edu.cn/WSG/Files/5/55494B49D53404599537F9807DF70B1D.pdf#page=1",
+ "source": "成都东软学院 2025 届毕业生就业质量年度报告 · 封面",
+ "originPixels": [
+  0,
+  491
+ ],
+ "sourceSize": [
+  1002,
+  1417
+ ],
+ "approximate": true
+}

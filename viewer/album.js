@@ -20,10 +20,10 @@ export function photoAlbum(leave){
  photo.src=src;photo.alt=title
  sel('#photoTitle').textContent=String(cur+1).padStart(2,'0')+'  /  '+list.length+'　'+title
  const p=shotById(id),v=panoFor(id)
- sel('#photoLine').textContent=(p.confidence==='同类建筑'?'同类样本':'历史照片')+' · '+p.confidence+'　'
+ sel('#photoLine').textContent=(window.campusData.public?'三维模型':p.confidence==='同类建筑'?'同类样本':'历史照片')+' · '+p.confidence+'　'
  sel('#vr').href=v.url
  sel('#vr').textContent=(id.startsWith('F')?'主校区历史全景':'VR · '+v.title)+' ↗'
- sel('#goPhoto').lastChild.textContent=p.aim?'进入俯瞰视角':'进入实景步行'
+ sel('#goPhoto').lastChild.textContent=p.aim?'进入俯瞰视角':window.campusData.public?'进入步行':'进入实景步行'
  sel('#credit').href=url
  for(const [i,b] of [...rail.children].entries())b.setAttribute('aria-pressed',String(i===cur))
  rail.children[cur].scrollIntoView({behavior:'instant',block:'nearest',inline:'nearest'})

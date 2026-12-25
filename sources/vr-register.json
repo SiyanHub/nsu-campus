@@ -1,0 +1,1786 @@
+{
+ "created": "2015-08-20",
+ "updated": "2019-03-26",
+ "creator": "聚齐文化-阿伦",
+ "records": 87,
+ "nUsed": 80,
+ "projection": {
+  "type": "approx. stereographic fit, relative heights",
+  "f_over_h": 0.2179974,
+  "display": [
+   1320,
+   800
+  ],
+  "previews": [
+   {
+    "u": 1414,
+    "v": 979,
+    "x": 604.75,
+    "y": 345.5,
+    "h": 0.0
+   },
+   {
+    "u": 1414,
+    "v": 840,
+    "x": 602.0,
+    "y": 355.75,
+    "h": 0.0
+   },
+   {
+    "u": 1414,
+    "v": 1116,
+    "x": 609.0,
+    "y": 333.5,
+    "h": 0.0
+   },
+   {
+    "u": 930,
+    "v": 1020,
+    "x": 648.0,
+    "y": 335.0,
+    "h": 18.0
+   },
+   {
+    "u": 898,
+    "v": 840,
+    "x": 654.25,
+    "y": 348.5,
+    "h": 17.0
+   },
+   {
+    "u": 1165,
+    "v": 815,
+    "x": 624.0,
+    "y": 352.5,
+    "h": 19.0
+   },
+   {
+    "u": 1190,
+    "v": 648,
+    "x": 621.5,
+    "y": 372.5,
+    "h": 12.0
+   },
+   {
+    "u": 1390,
+    "v": 500,
+    "x": 599.75,
+    "y": 385.25,
+    "h": 15.0
+   },
+   {
+    "u": 1380,
+    "v": 241,
+    "x": 599.25,
+    "y": 417.5,
+    "h": 14.0
+   },
+   {
+    "u": 596,
+    "v": 100,
+    "x": 688.0,
+    "y": 438.75,
+    "h": 0.0
+   },
+   {
+    "u": 468,
+    "v": 395,
+    "x": 704.0,
+    "y": 402.0,
+    "h": 8.0
+   },
+   {
+    "u": 340,
+    "v": 319,
+    "x": 718.25,
+    "y": 408.5,
+    "h": 10.0
+   },
+   {
+    "u": 245,
+    "v": 556,
+    "x": 722.25,
+    "y": 385.5,
+    "h": 14.0
+   },
+   {
+    "u": 921,
+    "v": 459,
+    "x": 653.0,
+    "y": 393.75,
+    "h": 10.0
+   },
+   {
+    "u": 923,
+    "v": 314,
+    "x": 651.0,
+    "y": 412.0,
+    "h": 13.0
+   },
+   {
+    "u": 720,
+    "v": 395,
+    "x": 675.75,
+    "y": 402.5,
+    "h": 10.0
+   },
+   {
+    "u": 130,
+    "v": 1020,
+    "x": 727.25,
+    "y": 343.5,
+    "h": 0.0
+   }
+  ],
+  "picks": 17,
+  "medianPx": 1.43,
+  "ground": [
+   -0.39,
+   -214.19
+  ],
+  "height": 357.1,
+  "screenBearing": 190.3
+ },
+ "stations": [
+  {
+   "sid": 12113536,
+   "title": "东软雪景",
+   "spot": "A3",
+   "desc": "根据钟楼、A3 西侧两翼和 A2 檐口定位雪景拍摄方向。模型沿用绿色植被，仅复核几何位置。",
+   "url": "https://www.720yun.com/t/63e29wakj1v?scene_id=12113536",
+   "count": 1,
+   "usable": 1,
+   "hotspotEstimate": {},
+   "origin": [
+    -147.871,
+    -195.754
+   ],
+   "renderHeight": 64.173,
+   "heightMethod": "公开画面地物拟合",
+   "frame": {
+    "sid": 12113536,
+    "title": "东软雪景",
+    "reference": [
+     1320,
+     800
+    ],
+    "source": "https://www.720yun.com/t/63e29wakj1v?scene_id=12113536",
+    "projection": "D + k (r - D)",
+    "origin": [
+     -147.871,
+     -195.754
+    ],
+    "height": 64.173,
+    "heading": 71.8139,
+    "pitch": 23.472,
+    "roll": 1.0302,
+    "k": 0.125871,
+    "scale": 1.0843197,
+    "panoramaYaw": null,
+    "medianPx": 18.126,
+    "controlCount": 24,
+    "desc": "根据钟楼、A3 西侧两翼和 A2 檐口定位雪景拍摄方向。模型沿用绿色植被，仅复核几何位置。"
+   },
+   "heading": 71.8139,
+   "headingReference": "calibrated preview only",
+   "bearings": []
+  },
+  {
+   "sid": 42923,
+   "title": "东软空域",
+   "spot": "T",
+   "desc": "从入口画面的球场、校门和楼群估计俯拍中心。现有楼群与拍摄年代有差异。",
+   "url": "https://www.720yun.com/t/63e29wakj1v?scene_id=42923",
+   "count": 10,
+   "usable": 8,
+   "origin": [
+    -5.19,
+    -213.54
+   ],
+   "heading": 288.5,
+   "medianDeg": 5.66,
+   "bearings": [
+    {
+     "to": 36652,
+     "label": "A8综合大楼",
+     "ath": 204.6213,
+     "atv": 54.3606,
+     "angle": 133.12,
+     "residualDeg": 3.51,
+     "target": [
+      136.885,
+      -63.177
+     ]
+    },
+    {
+     "to": 37369,
+     "label": "红大门",
+     "ath": 44.9009,
+     "atv": 53.7213,
+     "angle": 333.4,
+     "residualDeg": -0.44,
+     "target": [
+      -94.694,
+      -388.839
+     ]
+    },
+    {
+     "to": 36865,
+     "label": "A4教学楼",
+     "ath": -0.4958,
+     "atv": 58.5308,
+     "angle": 288.0,
+     "residualDeg": -4.52,
+     "target": [
+      -185.304,
+      -256.728
+     ]
+    },
+    {
+     "to": 36866,
+     "label": "A6教学楼",
+     "ath": -28.2226,
+     "atv": 42.5106,
+     "angle": 260.27,
+     "residualDeg": 6.81,
+     "target": [
+      -310.791,
+      -197.951
+     ]
+    },
+    {
+     "to": 36424,
+     "label": "情人坡",
+     "ath": 268.3772,
+     "atv": 63.1977,
+     "angle": 196.87,
+     "residualDeg": 40.81,
+     "target": [
+      -145.006,
+      -125.095
+     ]
+    },
+    {
+     "to": 41130,
+     "label": "A7教学楼",
+     "ath": -80.5702,
+     "atv": 43.4711,
+     "angle": 207.93,
+     "residualDeg": -7.82,
+     "target": [
+      -108.853,
+      69.628
+     ]
+    },
+    {
+     "to": 43136,
+     "label": "侧校门",
+     "ath": 148.1726,
+     "atv": 37.3391,
+     "angle": 76.67,
+     "residualDeg": -10.74,
+     "target": [
+      243.798,
+      -324.778
+     ]
+    },
+    {
+     "to": 171637,
+     "label": "A6教学楼外",
+     "ath": -21.2927,
+     "atv": 50.6591,
+     "angle": 267.2,
+     "residualDeg": 2.1,
+     "target": [
+      -256.478,
+      -210.496
+     ]
+    }
+   ],
+   "renderHeight": 357.1,
+   "heightMethod": "开场投影拟合",
+   "heightSamples": 8
+  },
+  {
+   "sid": 36424,
+   "title": "情人坡",
+   "spot": "L",
+   "desc": "按北门、楼角、钟楼和岸线等 28 个参照点估计相机与视角。环视初始角度对应历史全景中的情人坡。",
+   "url": "https://www.720yun.com/t/63e29wakj1v?scene_id=36424",
+   "count": 9,
+   "usable": 8,
+   "origin": [
+    -55.111,
+    -54.611
+   ],
+   "heading": 296.6504,
+   "medianDeg": 4.75,
+   "bearings": [
+    {
+     "to": 42923,
+     "label": "东软空域",
+     "ath": 76.2811,
+     "atv": -4.3915,
+     "angle": 12.931,
+     "residualDeg": 6.0,
+     "target": [
+      -0.39,
+      -214.193
+     ]
+    },
+    {
+     "to": 36652,
+     "label": "A8综合大楼",
+     "ath": 152.8826,
+     "atv": 6.6048,
+     "angle": 89.533,
+     "residualDeg": -2.09,
+     "target": [
+      136.885,
+      -63.177
+     ]
+    },
+    {
+     "to": 36865,
+     "label": "A4教学楼",
+     "ath": 33.1015,
+     "atv": 8.0296,
+     "angle": 329.752,
+     "residualDeg": -2.54,
+     "target": [
+      -185.304,
+      -256.728
+     ]
+    },
+    {
+     "to": 36866,
+     "label": "A6教学楼",
+     "ath": -5.7425,
+     "atv": 5.9721,
+     "angle": 290.908,
+     "residualDeg": 8.37,
+     "target": [
+      -310.791,
+      -197.951
+     ]
+    },
+    {
+     "to": 37369,
+     "label": "红大门",
+     "ath": 57.3001,
+     "atv": 3.8528,
+     "angle": 353.95,
+     "residualDeg": -0.7,
+     "target": [
+      -94.694,
+      -388.839
+     ]
+    },
+    {
+     "to": 41130,
+     "label": "A7教学楼",
+     "ath": 205.3843,
+     "atv": 16.7041,
+     "angle": 142.035,
+     "residualDeg": 61.36,
+     "target": [
+      -108.853,
+      69.628
+     ]
+    },
+    {
+     "to": 43136,
+     "label": "侧校门",
+     "ath": 129.0448,
+     "atv": -2.4657,
+     "angle": 65.695,
+     "residualDeg": -17.8,
+     "target": [
+      243.798,
+      -324.778
+     ]
+    },
+    {
+     "to": 171637,
+     "label": "A6教学楼外",
+     "ath": 7.5988,
+     "atv": 9.7577,
+     "angle": 304.249,
+     "residualDeg": 3.5,
+     "target": [
+      -256.478,
+      -210.496
+     ]
+    }
+   ],
+   "renderHeight": 62.93,
+   "heightMethod": "情人坡公开视图地物拟合",
+   "heightSamples": 6,
+   "hotspotEstimate": {
+    "origin": [
+     -157.59,
+     -91.93
+    ],
+    "heading": 313.52,
+    "renderHeight": 33.2,
+    "medianDeg": 4.07
+   },
+   "frame": {
+    "sid": 36424,
+    "title": "情人坡",
+    "reference": [
+     1320,
+     800
+    ],
+    "source": "https://www.720yun.com/t/63e29wakj1v?scene_id=36424",
+    "projection": "D + k (r - D)",
+    "origin": [
+     -55.111,
+     -54.611
+    ],
+    "height": 62.93,
+    "heading": 12.1124,
+    "pitch": 17.881,
+    "roll": -0.4014,
+    "k": 0.106202,
+    "scale": 0.6396339,
+    "panoramaYaw": 75.462,
+    "controlCount": 28,
+    "medianPx": 9.319,
+    "check": {
+     "controlNoTower": 24,
+     "oldPx": [
+      37.54,
+      40.41,
+      38.65,
+      34.96
+     ],
+     "relocatedPx": [
+      6.28,
+      12.22,
+      7.6,
+      8.13
+     ],
+     "oldMedianPx": 38.095,
+     "relocatedMedianPx": 7.866,
+     "dimensions": [
+      1320,
+      800
+     ],
+     "description": "先从本画面的楼角、北门等参照估计机位。此时不使用钟楼，随后比较两种塔位的投影差。角度与相机参数来自估计，不能换算为实地定位精度。"
+    }
+   }
+  },
+  {
+   "sid": 1002659,
+   "title": "花环上方",
+   "spot": "RING",
+   "desc": "历史花环上方能看到 A1、A2、A3、钟楼与两片湖面。按老楼和湖岸估计位置，前景使用现有楼栋。",
+   "url": "https://www.720yun.com/t/63e29wakj1v?scene_id=1002659",
+   "count": 9,
+   "usable": 9,
+   "origin": [
+    50.348,
+    -61.754
+   ],
+   "heading": 283.7009,
+   "medianDeg": 3.12,
+   "bearings": [
+    {
+     "to": 42923,
+     "label": "东软空域",
+     "ath": 54.7703,
+     "atv": 10.7425,
+     "angle": 338.471,
+     "residualDeg": 3.12,
+     "target": [
+      -0.39,
+      -214.193
+     ]
+    },
+    {
+     "to": 171637,
+     "label": "A6教学楼外",
+     "ath": 10.7019,
+     "atv": 11.5207,
+     "angle": 294.403,
+     "residualDeg": 1.46,
+     "target": [
+      -256.478,
+      -210.496
+     ]
+    },
+    {
+     "to": 36866,
+     "label": "A6教学楼",
+     "ath": 5.294,
+     "atv": 4.8936,
+     "angle": 288.995,
+     "residualDeg": 1.67,
+     "target": [
+      -310.791,
+      -197.951
+     ]
+    },
+    {
+     "to": 36865,
+     "label": "A4教学楼",
+     "ath": 26.4675,
+     "atv": 10.4935,
+     "angle": 310.168,
+     "residualDeg": -0.56,
+     "target": [
+      -185.304,
+      -256.728
+     ]
+    },
+    {
+     "to": 41130,
+     "label": "A7教学楼",
+     "ath": -49.5254,
+     "atv": 16.8899,
+     "angle": 234.175,
+     "residualDeg": -3.71,
+     "target": [
+      -108.853,
+      69.628
+     ]
+    },
+    {
+     "to": 36652,
+     "label": "A8综合大楼",
+     "ath": 159.1084,
+     "atv": 41.8037,
+     "angle": 82.809,
+     "residualDeg": 6.25,
+     "target": [
+      136.885,
+      -63.177
+     ]
+    },
+    {
+     "to": 42923,
+     "label": "东软空域",
+     "ath": 115.0832,
+     "atv": 20.3703,
+     "angle": 38.784,
+     "residualDeg": -57.19,
+     "target": [
+      -0.39,
+      -214.193
+     ]
+    },
+    {
+     "to": 43136,
+     "label": "侧校门",
+     "ath": 124.6208,
+     "atv": 8.5748,
+     "angle": 48.322,
+     "residualDeg": -11.99,
+     "target": [
+      243.798,
+      -324.778
+     ]
+    },
+    {
+     "to": 37369,
+     "label": "红大门",
+     "ath": 49.5291,
+     "atv": 9.9578,
+     "angle": 333.23,
+     "residualDeg": 2.86,
+     "target": [
+      -94.694,
+      -388.839
+     ]
+    }
+   ],
+   "renderHeight": 90.958,
+   "heightMethod": "公开画面地物拟合",
+   "heightSamples": 7,
+   "hotspotEstimate": {
+    "origin": [
+     55.34,
+     -53.71
+    ],
+    "heading": 284.06,
+    "renderHeight": 71.14,
+    "medianDeg": 2.02
+   },
+   "frame": {
+    "sid": 1002659,
+    "title": "花环上方",
+    "reference": [
+     1320,
+     800
+    ],
+    "source": "https://www.720yun.com/t/63e29wakj1v?scene_id=1002659",
+    "projection": "D + k (r - D)",
+    "origin": [
+     50.348,
+     -61.754
+    ],
+    "height": 90.958,
+    "heading": 317.0249,
+    "pitch": 14.375,
+    "roll": -0.4394,
+    "k": 0.19439,
+    "scale": 0.4541645,
+    "panoramaYaw": 33.324,
+    "medianPx": 15.244,
+    "controlCount": 22,
+    "desc": "历史花环上方能看到 A1、A2、A3、钟楼与两片湖面。按老楼和湖岸估计位置，前景使用现有楼栋。",
+    "visibleMarkers": {
+     "36866": {
+      "angle": 287.62,
+      "elevationDown": 6.403,
+      "referencePixel": [
+       461,
+       358
+      ]
+     },
+     "171637": {
+      "angle": 294.05,
+      "elevationDown": 11.769,
+      "referencePixel": [
+       512,
+       391
+      ]
+     },
+     "36865": {
+      "angle": 310.923,
+      "elevationDown": 12.367,
+      "referencePixel": [
+       622,
+       388
+      ]
+     },
+     "37369": {
+      "angle": 334.25,
+      "elevationDown": 11.899,
+      "referencePixel": [
+       769,
+       387
+      ]
+     }
+    }
+   }
+  },
+  {
+   "sid": 171637,
+   "title": "A6教学楼外",
+   "spot": "A6E",
+   "desc": "此站在草地上，能看到 A4 转角、北湖和钟楼。按公开地物估计地面视角，可落在同一位置继续步行。",
+   "url": "https://www.720yun.com/t/63e29wakj1v?scene_id=171637",
+   "count": 6,
+   "usable": 6,
+   "origin": [
+    -237.532,
+    -190.719
+   ],
+   "heading": 79.7818,
+   "medianDeg": 8.54,
+   "bearings": [
+    {
+     "to": 42923,
+     "label": "东软空域",
+     "ath": -0.2739,
+     "atv": -23.4172,
+     "angle": 79.508,
+     "residualDeg": 4.84,
+     "target": [
+      -0.39,
+      -214.193
+     ]
+    },
+    {
+     "to": 36865,
+     "label": "A4教学楼",
+     "ath": -21.5542,
+     "atv": -21.1383,
+     "angle": 58.228,
+     "residualDeg": -19.88,
+     "target": [
+      -185.304,
+      -256.728
+     ]
+    },
+    {
+     "to": 36866,
+     "label": "A6教学楼",
+     "ath": 168.6681,
+     "atv": -43.6799,
+     "angle": 248.45,
+     "residualDeg": 27.19,
+     "target": [
+      -310.791,
+      -197.951
+     ]
+    },
+    {
+     "to": 36424,
+     "label": "情人坡",
+     "ath": 52.632,
+     "atv": -14.057,
+     "angle": 132.414,
+     "residualDeg": -7.07,
+     "target": [
+      -145.006,
+      -125.095
+     ]
+    },
+    {
+     "to": 41130,
+     "label": "A7教学楼",
+     "ath": 65.305,
+     "atv": -10.4573,
+     "angle": 145.087,
+     "residualDeg": 8.61,
+     "target": [
+      -108.853,
+      69.628
+     ]
+    },
+    {
+     "to": 36652,
+     "label": "A8综合大楼",
+     "ath": 37.4891,
+     "atv": -13.8189,
+     "angle": 117.271,
+     "residualDeg": -8.46,
+     "target": [
+      136.885,
+      -63.177
+     ]
+    }
+   ],
+   "renderHeight": 1.67,
+   "heightMethod": "公开画面地物拟合",
+   "heightSamples": 0,
+   "hotspotEstimate": {
+    "origin": [
+     -254.73,
+     -217.73
+    ],
+    "heading": 81.91,
+    "renderHeight": 27.0,
+    "medianDeg": 5.12
+   },
+   "frame": {
+    "sid": 171637,
+    "title": "A6教学楼外",
+    "reference": [
+     1320,
+     800
+    ],
+    "source": "https://www.720yun.com/t/63e29wakj1v?scene_id=171637",
+    "projection": "D + k (r - D)",
+    "origin": [
+     -237.532,
+     -190.719
+    ],
+    "height": 1.67,
+    "heading": 75.0408,
+    "pitch": -6.457,
+    "roll": -0.2045,
+    "k": 0.07632,
+    "scale": 0.4689238,
+    "panoramaYaw": -4.741,
+    "medianPx": 10.309,
+    "controlCount": 15,
+    "desc": "此站在草地上，能看到 A4 转角、北湖和钟楼。按公开地物估计地面视角，可落在同一位置继续步行。",
+    "visibleMarkers": {
+     "36865": {
+      "angle": 56.307,
+      "elevationDown": -13.717,
+      "referencePixel": [
+       536,
+       348
+      ]
+     },
+     "42923": {
+      "angle": 78.055,
+      "elevationDown": -16.119,
+      "referencePixel": [
+       679,
+       336
+      ]
+     },
+     "36652": {
+      "angle": 116.756,
+      "elevationDown": -5.988,
+      "referencePixel": [
+       983,
+       389
+      ]
+     },
+     "36424": {
+      "angle": 132.811,
+      "elevationDown": -6.899,
+      "referencePixel": [
+       1208,
+       359
+      ]
+     }
+    }
+   }
+  },
+  {
+   "sid": 37369,
+   "title": "红大门",
+   "spot": "GATE",
+   "desc": "俯视红大门的四根门柱，按柱顶、柱脚、门房与校名墙估计视点。历史绿化与如今有差别。",
+   "url": "https://www.720yun.com/t/63e29wakj1v?scene_id=37369",
+   "count": 8,
+   "usable": 8,
+   "origin": [
+    -100.905,
+    -348.641
+   ],
+   "heading": 9.87,
+   "medianDeg": 5.8,
+   "bearings": [
+    {
+     "to": 36424,
+     "label": "情人坡",
+     "ath": 161.8178,
+     "atv": 2.9464,
+     "angle": 171.688,
+     "residualDeg": 19.47,
+     "target": [
+      -145.006,
+      -125.095
+     ]
+    },
+    {
+     "to": 42923,
+     "label": "东软空域",
+     "ath": 137.5518,
+     "atv": -10.7338,
+     "angle": 147.422,
+     "residualDeg": -4.2,
+     "target": [
+      -0.39,
+      -214.193
+     ]
+    },
+    {
+     "to": 36652,
+     "label": "A8综合大楼",
+     "ath": 131.1988,
+     "atv": -2.3346,
+     "angle": 141.069,
+     "residualDeg": -0.86,
+     "target": [
+      136.885,
+      -63.177
+     ]
+    },
+    {
+     "to": 36865,
+     "label": "A4教学楼",
+     "ath": 200.7351,
+     "atv": 15.9818,
+     "angle": 210.605,
+     "residualDeg": 11.95,
+     "target": [
+      -185.304,
+      -256.728
+     ]
+    },
+    {
+     "to": 36866,
+     "label": "A6教学楼",
+     "ath": 217.0707,
+     "atv": 1.2661,
+     "angle": 226.941,
+     "residualDeg": 7.38,
+     "target": [
+      -310.791,
+      -197.951
+     ]
+    },
+    {
+     "to": 41130,
+     "label": "A7教学楼",
+     "ath": 176.2654,
+     "atv": 0.8363,
+     "angle": 186.135,
+     "residualDeg": -5.05,
+     "target": [
+      -108.853,
+      69.628
+     ]
+    },
+    {
+     "to": 43136,
+     "label": "侧校门",
+     "ath": 88.0608,
+     "atv": -0.6042,
+     "angle": 97.931,
+     "residualDeg": -3.97,
+     "target": [
+      243.798,
+      -324.778
+     ]
+    },
+    {
+     "to": 171637,
+     "label": "A6教学楼外",
+     "ath": 211.9643,
+     "atv": 5.3791,
+     "angle": 221.834,
+     "residualDeg": 6.56,
+     "target": [
+      -256.478,
+      -210.496
+     ]
+    }
+   ],
+   "renderHeight": 61.815,
+   "heightMethod": "公开画面地物拟合",
+   "heightSamples": 5,
+   "hotspotEstimate": {
+    "origin": [
+     -110.34,
+     -382.88
+    ],
+    "heading": 9.87,
+    "renderHeight": 24.0,
+    "medianDeg": 1.3
+   },
+   "frame": {
+    "sid": 37369,
+    "title": "红大门",
+    "reference": [
+     1320,
+     800
+    ],
+    "source": "https://www.720yun.com/t/63e29wakj1v?scene_id=37369",
+    "projection": "D + k (r - D)",
+    "origin": [
+     -100.905,
+     -348.641
+    ],
+    "height": 61.815,
+    "heading": 11.7303,
+    "pitch": 55.619,
+    "roll": -0.4348,
+    "k": 0.093892,
+    "scale": 0.6358467,
+    "panoramaYaw": null,
+    "medianPx": 4.187,
+    "controlCount": 26,
+    "desc": "俯视红大门的四根门柱，按柱顶、柱脚、门房与校名墙估计视点。历史绿化与如今有差别。"
+   }
+  },
+  {
+   "sid": 36652,
+   "title": "A8综合大楼",
+   "spot": "A8V",
+   "desc": "从 A8 方向回望钟楼和红大门。历史前景草坪与今天 D 区的楼栋有明显差别，模型保留较新的校图布局。",
+   "url": "https://www.720yun.com/t/63e29wakj1v?scene_id=36652",
+   "count": 10,
+   "usable": 9,
+   "origin": [
+    171.788,
+    -63.75
+   ],
+   "heading": 294.8319,
+   "medianDeg": 3.43,
+   "bearings": [
+    {
+     "to": 36424,
+     "label": "情人坡",
+     "ath": -29.5838,
+     "atv": 7.9689,
+     "angle": 265.248,
+     "residualDeg": 15.71,
+     "target": [
+      -145.006,
+      -125.095
+     ]
+    },
+    {
+     "to": 42923,
+     "label": "东软空域",
+     "ath": 82.3057,
+     "atv": 16.4558,
+     "angle": 17.138,
+     "residualDeg": -65.99,
+     "target": [
+      -0.39,
+      -214.193
+     ]
+    },
+    {
+     "to": 36865,
+     "label": "A4教学楼",
+     "ath": 4.145,
+     "atv": -0.6599,
+     "angle": 298.977,
+     "residualDeg": -0.59,
+     "target": [
+      -185.304,
+      -256.728
+     ]
+    },
+    {
+     "to": 36866,
+     "label": "A6教学楼",
+     "ath": -12.8765,
+     "atv": -5.381,
+     "angle": 281.955,
+     "residualDeg": 3.59,
+     "target": [
+      -310.791,
+      -197.951
+     ]
+    },
+    {
+     "to": 37369,
+     "label": "红大门",
+     "ath": 26.5922,
+     "atv": -2.482,
+     "angle": 321.424,
+     "residualDeg": -0.77,
+     "target": [
+      -94.694,
+      -388.839
+     ]
+    },
+    {
+     "to": 41130,
+     "label": "A7教学楼",
+     "ath": -47.9516,
+     "atv": 0.4097,
+     "angle": 246.88,
+     "residualDeg": -2.3,
+     "target": [
+      -108.853,
+      69.628
+     ]
+    },
+    {
+     "to": 42923,
+     "label": "东软空域",
+     "ath": 12.8863,
+     "atv": -21.3337,
+     "angle": 307.718,
+     "residualDeg": 3.43,
+     "target": [
+      -0.39,
+      -214.193
+     ]
+    },
+    {
+     "to": 43136,
+     "label": "侧校门",
+     "ath": 109.0161,
+     "atv": 3.4537,
+     "angle": 43.848,
+     "residualDeg": -28.43,
+     "target": [
+      243.798,
+      -324.778
+     ]
+    },
+    {
+     "to": 171637,
+     "label": "A6教学楼外",
+     "ath": -9.2949,
+     "atv": 1.1355,
+     "angle": 285.537,
+     "residualDeg": 3.38,
+     "target": [
+      -256.478,
+      -210.496
+     ]
+    }
+   ],
+   "renderHeight": 42.955,
+   "heightMethod": "公开画面地物拟合",
+   "heightSamples": 5,
+   "hotspotEstimate": {
+    "origin": [
+     151.78,
+     -124.85
+    ],
+    "heading": 287.93,
+    "renderHeight": 24.0,
+    "medianDeg": 3.93
+   },
+   "frame": {
+    "sid": 36652,
+    "title": "A8综合大楼",
+    "reference": [
+     1320,
+     800
+    ],
+    "source": "https://www.720yun.com/t/63e29wakj1v?scene_id=36652",
+    "projection": "D + k (r - D)",
+    "origin": [
+     171.788,
+     -63.75
+    ],
+    "height": 42.955,
+    "heading": 297.1379,
+    "pitch": -0.022,
+    "roll": -0.5733,
+    "k": 0.062324,
+    "scale": 0.4819667,
+    "panoramaYaw": 2.306,
+    "medianPx": 19.714,
+    "controlCount": 23,
+    "desc": "从 A8 方向回望钟楼和红大门。历史前景草坪与今天 D 区的楼栋有明显差别，模型保留较新的校图布局。",
+    "visibleMarkers": {
+     "41130": {
+      "angle": 246.401,
+      "elevationDown": 1.978,
+      "referencePixel": [
+       205,
+       425
+      ]
+     },
+     "36424": {
+      "angle": 265.508,
+      "elevationDown": 9.077,
+      "referencePixel": [
+       426,
+       474
+      ]
+     },
+     "36866": {
+      "angle": 281.502,
+      "elevationDown": -5.468,
+      "referencePixel": [
+       552,
+       363
+      ]
+     },
+     "171637": {
+      "angle": 285.54,
+      "elevationDown": 0.3,
+      "referencePixel": [
+       581,
+       403
+      ]
+     },
+     "36865": {
+      "angle": 299.075,
+      "elevationDown": -0.597,
+      "referencePixel": [
+       673,
+       396
+      ]
+     },
+     "37369": {
+      "angle": 321.325,
+      "elevationDown": -1.83,
+      "referencePixel": [
+       832,
+       385
+      ]
+     },
+     "1002659": {
+      "angle": 256.747,
+      "elevationDown": 17.466,
+      "referencePixel": [
+       341,
+       559
+      ]
+     }
+    }
+   }
+  },
+  {
+   "sid": 36865,
+   "title": "A4教学楼",
+   "spot": "A4",
+   "desc": "从 A4 东侧上方看向西南，按开敞院落、廊桥、A5 和北湖估计视点。地面的变化还需新照片核实。",
+   "url": "https://www.720yun.com/t/63e29wakj1v?scene_id=36865",
+   "count": 9,
+   "usable": 8,
+   "origin": [
+    -158.191,
+    -272.303
+   ],
+   "heading": 284.62,
+   "medianDeg": 7.2,
+   "bearings": [
+    {
+     "to": 42923,
+     "label": "东软空域",
+     "ath": 177.6634,
+     "atv": 0.5379,
+     "angle": 102.283,
+     "residualDeg": 7.93,
+     "target": [
+      -0.39,
+      -214.193
+     ]
+    },
+    {
+     "to": 36424,
+     "label": "情人坡",
+     "ath": 226.9919,
+     "atv": 12.7273,
+     "angle": 151.612,
+     "residualDeg": 23.27,
+     "target": [
+      -145.006,
+      -125.095
+     ]
+    },
+    {
+     "to": 36652,
+     "label": "A8综合大楼",
+     "ath": 200.5636,
+     "atv": 1.5172,
+     "angle": 125.184,
+     "residualDeg": 0.14,
+     "target": [
+      136.885,
+      -63.177
+     ]
+    },
+    {
+     "to": 36866,
+     "label": "A6教学楼",
+     "ath": -46.8255,
+     "atv": 15.9614,
+     "angle": 237.794,
+     "residualDeg": 6.23,
+     "target": [
+      -310.791,
+      -197.951
+     ]
+    },
+    {
+     "to": 37369,
+     "label": "红大门",
+     "ath": 110.4231,
+     "atv": 16.8398,
+     "angle": 35.043,
+     "residualDeg": -6.46,
+     "target": [
+      -94.694,
+      -388.839
+     ]
+    },
+    {
+     "to": 41130,
+     "label": "A7教学楼",
+     "ath": 250.7735,
+     "atv": 5.5382,
+     "angle": 175.394,
+     "residualDeg": -3.6,
+     "target": [
+      -108.853,
+      69.628
+     ]
+    },
+    {
+     "to": 43136,
+     "label": "侧校门",
+     "ath": 166.0881,
+     "atv": -0.7949,
+     "angle": 90.708,
+     "residualDeg": -8.15,
+     "target": [
+      243.798,
+      -324.778
+     ]
+    },
+    {
+     "to": 171637,
+     "label": "A6教学楼外",
+     "ath": -55.4849,
+     "atv": 33.9987,
+     "angle": 229.135,
+     "residualDeg": 8.7,
+     "target": [
+      -256.478,
+      -210.496
+     ]
+    }
+   ],
+   "renderHeight": 88.517,
+   "heightMethod": "公开画面地物拟合",
+   "heightSamples": 6,
+   "hotspotEstimate": {
+    "origin": [
+     -177.81,
+     -277.01
+    ],
+    "heading": 284.62,
+    "renderHeight": 48.15,
+    "medianDeg": 4.11
+   },
+   "frame": {
+    "sid": 36865,
+    "title": "A4教学楼",
+    "reference": [
+     1320,
+     800
+    ],
+    "source": "https://www.720yun.com/t/63e29wakj1v?scene_id=36865",
+    "projection": "D + k (r - D)",
+    "origin": [
+     -158.191,
+     -272.303
+    ],
+    "height": 88.517,
+    "heading": 236.8032,
+    "pitch": 46.555,
+    "roll": -0.9408,
+    "k": 0.140175,
+    "scale": 0.4580665,
+    "panoramaYaw": null,
+    "medianPx": 23.045,
+    "controlCount": 26,
+    "desc": "从 A4 东侧上方看向西南，按开敞院落、廊桥、A5 和北湖估计视点。地面的变化还需新照片核实。"
+   }
+  },
+  {
+   "sid": 36866,
+   "title": "A6教学楼",
+   "spot": "A6",
+   "desc": "按西侧球场、中庭和南侧楼角估计视点。A6 朝向广场，后方可看到 A4。此处的场地边界和树位可能已变动。",
+   "url": "https://www.720yun.com/t/63e29wakj1v?scene_id=36866",
+   "count": 8,
+   "usable": 8,
+   "origin": [
+    -331.541,
+    -137.027
+   ],
+   "heading": 276.3203,
+   "medianDeg": 4.33,
+   "bearings": [
+    {
+     "to": 36424,
+     "label": "情人坡",
+     "ath": 191.2783,
+     "atv": 9.5789,
+     "angle": 107.599,
+     "residualDeg": -13.94,
+     "target": [
+      -145.006,
+      -125.095
+     ]
+    },
+    {
+     "to": 36652,
+     "label": "A8综合大楼",
+     "ath": 184.286,
+     "atv": 0.0463,
+     "angle": 100.606,
+     "residualDeg": -1.65,
+     "target": [
+      136.885,
+      -63.177
+     ]
+    },
+    {
+     "to": 36865,
+     "label": "A4教学楼",
+     "ath": 138.6178,
+     "atv": 14.0134,
+     "angle": 54.938,
+     "residualDeg": -4.24,
+     "target": [
+      -185.304,
+      -256.728
+     ]
+    },
+    {
+     "to": 37369,
+     "label": "红大门",
+     "ath": 131.0767,
+     "atv": 5.1902,
+     "angle": 47.397,
+     "residualDeg": -4.15,
+     "target": [
+      -94.694,
+      -388.839
+     ]
+    },
+    {
+     "to": 41130,
+     "label": "A7教学楼",
+     "ath": 220.9593,
+     "atv": 9.1032,
+     "angle": 137.28,
+     "residualDeg": -4.42,
+     "target": [
+      -108.853,
+      69.628
+     ]
+    },
+    {
+     "to": 42923,
+     "label": "东软空域",
+     "ath": 158.8545,
+     "atv": -10.969,
+     "angle": 75.175,
+     "residualDeg": 1.71,
+     "target": [
+      -0.39,
+      -214.193
+     ]
+    },
+    {
+     "to": 43136,
+     "label": "侧校门",
+     "ath": 163.4199,
+     "atv": -2.6446,
+     "angle": 79.74,
+     "residualDeg": -7.81,
+     "target": [
+      243.798,
+      -324.778
+     ]
+    },
+    {
+     "to": 171637,
+     "label": "A6教学楼外",
+     "ath": 135.5381,
+     "atv": 33.9926,
+     "angle": 51.858,
+     "residualDeg": -6.24,
+     "target": [
+      -256.478,
+      -210.496
+     ]
+    }
+   ],
+   "renderHeight": 72.737,
+   "heightMethod": "公开画面地物拟合",
+   "heightSamples": 6,
+   "hotspotEstimate": {
+    "origin": [
+     -317.66,
+     -167.71
+    ],
+    "heading": 276.86,
+    "renderHeight": 43.37,
+    "medianDeg": 2.67
+   },
+   "frame": {
+    "sid": 36866,
+    "title": "A6教学楼",
+    "reference": [
+     1320,
+     800
+    ],
+    "source": "https://www.720yun.com/t/63e29wakj1v?scene_id=36866",
+    "projection": "D + k (r - D)",
+    "origin": [
+     -331.541,
+     -137.027
+    ],
+    "height": 72.737,
+    "heading": 12.1283,
+    "pitch": 51.141,
+    "roll": 0.7349,
+    "k": 0.222201,
+    "scale": 0.4999875,
+    "panoramaYaw": 95.808,
+    "medianPx": 12.829,
+    "controlCount": 27,
+    "desc": "按西侧球场、中庭和南侧楼角估计视点。A6 朝向广场，后方可看到 A4。此处的场地边界和树位可能已变动。",
+    "visibleMarkers": {
+     "37369": {
+      "angle": 47.999,
+      "elevationDown": 4.563,
+      "referencePixel": [
+       1016,
+       56
+      ]
+     },
+     "36865": {
+      "angle": 54.92,
+      "elevationDown": 15.135,
+      "referencePixel": [
+       1024,
+       191
+      ]
+     },
+     "171637": {
+      "angle": 49.266,
+      "elevationDown": 36.136,
+      "referencePixel": [
+       879,
+       344
+      ]
+     }
+    }
+   }
+  },
+  {
+   "sid": 41130,
+   "title": "A7教学楼",
+   "spot": "A7V",
+   "desc": "以湖岸为左侧，向东看 A7 和宿舍楼。棚顶、石墙和天井的轮廓参考历史全景。",
+   "url": "https://www.720yun.com/t/63e29wakj1v?scene_id=41130",
+   "count": 8,
+   "usable": 8,
+   "origin": [
+    -156.048,
+    59.204
+   ],
+   "heading": 118.49,
+   "medianDeg": 14.26,
+   "bearings": [
+    {
+     "to": 36424,
+     "label": "情人坡",
+     "ath": -67.2893,
+     "atv": 2.8767,
+     "angle": 51.201,
+     "residualDeg": -47.77,
+     "target": [
+      -145.006,
+      -125.095
+     ]
+    },
+    {
+     "to": 36652,
+     "label": "A8综合大楼",
+     "ath": -36.6416,
+     "atv": -5.7306,
+     "angle": 81.848,
+     "residualDeg": -14.52,
+     "target": [
+      136.885,
+      -63.177
+     ]
+    },
+    {
+     "to": 37369,
+     "label": "红大门",
+     "ath": 263.3028,
+     "atv": -6.3815,
+     "angle": 21.793,
+     "residualDeg": -14.0,
+     "target": [
+      -94.694,
+      -388.839
+     ]
+    },
+    {
+     "to": 36865,
+     "label": "A4教学楼",
+     "ath": 252.5173,
+     "atv": -4.8532,
+     "angle": 11.007,
+     "residualDeg": -16.3,
+     "target": [
+      -185.304,
+      -256.728
+     ]
+    },
+    {
+     "to": 36866,
+     "label": "A6教学楼",
+     "ath": 219.4194,
+     "atv": -6.4672,
+     "angle": 337.909,
+     "residualDeg": -8.95,
+     "target": [
+      -310.791,
+      -197.951
+     ]
+    },
+    {
+     "to": 43136,
+     "label": "侧校门",
+     "ath": -50.5491,
+     "atv": -7.2341,
+     "angle": 67.941,
+     "residualDeg": -21.78,
+     "target": [
+      243.798,
+      -324.778
+     ]
+    },
+    {
+     "to": 171637,
+     "label": "A6教学楼外",
+     "ath": 230.5842,
+     "atv": -1.9016,
+     "angle": 349.074,
+     "residualDeg": -9.5,
+     "target": [
+      -256.478,
+      -210.496
+     ]
+    },
+    {
+     "to": 42923,
+     "label": "东软空域",
+     "ath": -79.0946,
+     "atv": -14.0265,
+     "angle": 39.395,
+     "residualDeg": -9.74,
+     "target": [
+      -0.39,
+      -214.193
+     ]
+    }
+   ],
+   "renderHeight": 36.769,
+   "heightMethod": "公开画面地物拟合",
+   "heightSamples": 1,
+   "hotspotEstimate": {
+    "origin": [
+     -236.45,
+     -19.22
+    ],
+    "heading": 118.49,
+    "renderHeight": 24.0,
+    "medianDeg": 3.19
+   },
+   "frame": {
+    "sid": 41130,
+    "title": "A7教学楼",
+    "reference": [
+     1320,
+     800
+    ],
+    "source": "https://www.720yun.com/t/63e29wakj1v?scene_id=41130",
+    "projection": "D + k (r - D)",
+    "origin": [
+     -156.048,
+     59.204
+    ],
+    "height": 36.769,
+    "heading": 101.9709,
+    "pitch": 41.765,
+    "roll": 0.0176,
+    "k": 0.043016,
+    "scale": 0.6065617,
+    "panoramaYaw": null,
+    "medianPx": 14.383,
+    "controlCount": 20,
+    "desc": "以湖岸为左侧，向东看 A7 和宿舍楼。棚顶、石墙和天井的轮廓参考历史全景。"
+   }
+  },
+  {
+   "sid": 43136,
+   "title": "侧校门",
+   "spot": "SIDE",
+   "desc": "原站要求登录或解锁，未能用此站画面校对。仅能从方向推测为北侧偏东的侧门，现状待核。",
+   "url": "https://www.720yun.com/t/63e29wakj1v?scene_id=43136",
+   "count": 9,
+   "usable": 8,
+   "origin": [
+    348.85,
+    -322.18
+   ],
+   "heading": 279.78,
+   "medianDeg": 2.44,
+   "bearings": [
+    {
+     "to": 37369,
+     "label": "红大门",
+     "ath": 0.9602,
+     "atv": 6.5413,
+     "angle": 280.74,
+     "residualDeg": -2.19,
+     "target": [
+      -94.694,
+      -388.839
+     ]
+    },
+    {
+     "to": 36424,
+     "label": "情人坡",
+     "ath": -41.3724,
+     "atv": 8.4497,
+     "angle": 238.4,
+     "residualDeg": 9.84,
+     "target": [
+      -145.006,
+      -125.095
+     ]
+    },
+    {
+     "to": 36652,
+     "label": "A8综合大楼",
+     "ath": -58.8059,
+     "atv": 14.5259,
+     "angle": 220.97,
+     "residualDeg": -1.67,
+     "target": [
+      136.885,
+      -63.177
+     ]
+    },
+    {
+     "to": 36865,
+     "label": "A4教学楼",
+     "ath": -17.4205,
+     "atv": 6.605,
+     "angle": 262.35,
+     "residualDeg": 0.66,
+     "target": [
+      -185.304,
+      -256.728
+     ]
+    },
+    {
+     "to": 36866,
+     "label": "A6教学楼",
+     "ath": -23.545,
+     "atv": 1.3026,
+     "angle": 256.23,
+     "residualDeg": 3.1,
+     "target": [
+      -310.791,
+      -197.951
+     ]
+    },
+    {
+     "to": 41130,
+     "label": "A7教学楼",
+     "ath": -47.6574,
+     "atv": 4.5663,
+     "angle": 232.12,
+     "residualDeg": -2.68,
+     "target": [
+      -108.853,
+      69.628
+     ]
+    },
+    {
+     "to": 42923,
+     "label": "东软空域",
+     "ath": -32.9324,
+     "atv": -13.0042,
+     "angle": 246.84,
+     "residualDeg": 5.98,
+     "target": [
+      -0.39,
+      -214.193
+     ]
+    },
+    {
+     "to": 171637,
+     "label": "A6教学楼外",
+     "ath": -22.1901,
+     "atv": 4.7654,
+     "angle": 257.59,
+     "residualDeg": 1.96,
+     "target": [
+      -256.478,
+      -210.496
+     ]
+    }
+   ],
+   "renderHeight": 60.1,
+   "heightMethod": "供模型观察用的估计高度",
+   "heightSamples": 7
+  }
+ ]
+}

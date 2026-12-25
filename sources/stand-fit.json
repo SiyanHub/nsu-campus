@@ -1,0 +1,66 @@
+{
+ "dimensions": {
+  "u": 1286.931,
+  "v": 979.894,
+  "spacing": 14.689,
+  "top": 16.043,
+  "eave": 11.658,
+  "truss": 10.932,
+  "half": 8.8,
+  "seat": 6.678,
+  "net": 6.048
+ },
+ "poses": {
+  "STAND": {
+   "pose": [
+    1213.0,
+    946.504,
+    112.007,
+    15.817,
+    1.67,
+    28.055
+   ],
+   "size": [
+    810,
+    540
+   ],
+   "samples": 9,
+   "medianPx": 6.921,
+   "fit": "stadium three-image joint estimate"
+  },
+  "GAMES": {
+   "pose": [
+    1438.08,
+    980.942,
+    -90.385,
+    -13.121,
+    19.031,
+    43.21
+   ],
+   "size": [
+    900,
+    506
+   ],
+   "samples": 21,
+   "medianPx": 7.75,
+   "fit": "stadium three-image joint estimate"
+  },
+  "MEET": {
+   "pose": [
+    1447.579,
+    977.218,
+    -90.54,
+    5.739,
+    1.67,
+    16.653
+   ],
+   "size": [
+    800,
+    459
+   ],
+   "samples": 14,
+   "medianPx": 18.521,
+   "fit": "stadium three-image joint estimate"
+  }
+ }
+}

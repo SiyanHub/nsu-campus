@@ -109,6 +109,14 @@ export function groundPhoto(renderer){
  }
 }
 export function realSurface(renderer,redraw){
+ if(window.campusData.public){
+  const view=Q('#view')
+  view.dataset.layer='0.000';view.dataset.real=''
+  return {
+   enabled:false,shot:null,estimate:(_s,_m,_c,_a,fov)=>fov,
+   toggle:()=>false,draw(){},resolve:()=>null,warm:async()=>{}
+  }
+ }
  const ground=groundPhoto(renderer)
  let du=0,dv=0
  let cache=new Map(),scene=null,second=null,power=0,vis=null,enabled=true

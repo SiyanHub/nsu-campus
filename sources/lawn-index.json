@@ -1,0 +1,18 @@
+{
+ "reference": "https://www.nsu.edu.cn/HTML/image/article_201.html",
+ "source": "twdr_2025_10_b.jpg",
+ "sourceDigest": "94188f9d3de57fe20a33cdf4dd5b6c590da9d079353aa5f821945bee4a825887",
+ "origin": [
+  416,
+  510
+ ],
+ "area": "M",
+ "pitch": 0.5,
+ "shape": [
+  345,
+  383
+ ],
+ "cells": 63675,
+ "levels": "0 = no valid data. 1–255 = botanical variation. ND green/red normalised about 128.",
+ "warning": "仅反映校方斜拍某一时刻的草色分布，做过光照过滤与三维重投影。季节、种类和校准尺度均存在不确定性。"
+}

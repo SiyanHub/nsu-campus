@@ -1,14 +1,54 @@
 # 成都东软学院 · 青城山校园漫游
 
-成都东软学院两个校区的非官方三维复原项目。以米为单位组织校园建筑、步道、水面和植被，目标是在电脑浏览器里从俯瞰切到第一人称连续步行。
+成都东软学院主校区和成都健康医疗科技产业园校区的非官方三维模型。支持在电脑浏览器里连续步行、俯瞰和选点，附以米为单位的通用 GLB。
 
-## 当前进展
+![从草坡望向钟楼的模型画面](sources/posters/start.jpg)
 
-已公开 Rust 空间计算核心、WebAssembly 绑定和浏览器端的三维渲染及键鼠控制。场景生成器和公开版资源还在整理。校方实拍、全景原片和未授权转发的素材不随代码发布。
+## 在电脑上打开
 
-- 地形使用连续高度场，表现情人坡两侧隆起和坡脚浅沟。
-- 空间哈希配合扫掠碰撞处理树干、围栏、建筑与水边，移动时可沿障碍物滑动。
-- 步行和路线共用速度、坡度与转头控制。竹节、细枝、叶片及地表纹理由程序生成。
+使用 Node.js 22.12 或更新版本。在仓库根目录运行
+
+```sh
+npm ci
+npm run build
+npm run verify
+```
+
+双击 `web/index.html` 即可用桌面版 Chrome 或 Edge 打开，不需要启动本地服务。模型和渲染器已嵌入网页。单独的 `web/NSU.glb` 适合在 Blender 等软件中导入。首次加载要解压几何与材质，请保留硬件加速。构建前请预留约 2 GB 磁盘空间。
+
+| 操作 | 按键 |
+| --- | --- |
+| 行走和加速 | WASD，按住 Shift 快走 |
+| 转头 | 拖动鼠标，或单击锁定指针，Esc 释放。Q 切换鼠标模式 |
+| 俯瞰和返回原地 | E |
+| 选落脚点和朝向 | M 打开地图，在可通行位置按住左键拖出朝向 |
+| 沿路步行 | 右击地面，或按 / 搜索目的地后选择「走过去」。WASD 接管 |
+| 视角和路线 | G 选择地面视角、航拍视角或 11 条步行路线 |
+| 查看模型图集和历史全景链接 | P 或 V。查看校方原始资料需要网络 |
+| 调整操作、隐藏界面、记录当前视角 | I、H、C |
+
+### 三维场景
+
+| 体育场 | 健康园 | 西门 |
+|---|---|---|
+| ![体育场](sources/posters/MEET.jpg) | ![健康园](sources/posters/FN.jpg) | ![西门](sources/posters/W.jpg) |
+
+- 52 个楼号、157 个分区轮廓。双校区分别设置基准方向，部分建筑按航拍边线单独调整。
+- 情人坡采用连续高度场，包含两侧隆起、浅沟与林缘。竹丛包含竹节、枝叶与碰撞范围。F12 双段转折楼梯的步行高度跟随台阶变化。
+- 模型保留校门、门卫室、栅栏和球场围网。移动时会检测建筑、水体、栏杆与树干，尽量沿障碍表面滑动。
+- Rust 与 WebAssembly 负责空间计算，Three.js 负责实时显示。模型图集与路线封面由浏览器实景渲染器生成。公开版不会下载校方原始照片、历史全景或视频。
+
+## 数据、范围与复核
+
+本项目以米为单位复原校园。建筑高度、入口朝向、林下道路、树种密度、坡高以及门禁开合状态仍有推估。相机位置来自不同日期的照片和视频，缺少整校同日测绘与每条路双向覆盖。模型不能证明任意位置已达到实景精度。校内道路或设施的实际通行情况以现场为准。
+
+[资料来源和许可](DATA.md) · [场地观察记录](sources/campus-field.json) · [围栏与校门](sources/rim-evidence.json) · [健康园](sources/health-residences.json) · [题字说明](sources/inscriptions.md)
+
+## 开发和检查
+
+`npm test` 验证随仓库提供的 WebAssembly 模块。`npm run verify` 检查 glTF、轮廓、离线文件、可分发素材和围栏碰撞。`npm run test:browser` 需要本机已安装 Chrome，用真实键鼠事件测试行走、鼠标锁定、俯瞰返回和 F12 楼梯。检查报告保存在 `checks/`。
+
+模型几何在 `scripts/`，渲染与交互在 `viewer/`，Rust 源码在 `campus-core/`。预计算的行人通行边界和路线随仓库提供。编辑建筑网格后，可在安装 NumPy、Shapely 2 的 Python 环境中运行 `python scripts/clearance.py --open`，接着重新构建并检查。修改地标后可用 `npm run render:posters` 更新模型图集，然后重新构建。
 
 ## 运行 Rust 测试
 
@@ -24,11 +64,3 @@ cargo test --manifest-path campus-core/Cargo.toml --offline
 rustup target add wasm32-unknown-unknown
 python scripts/kernel.py --test
 ```
-
-## 验证浏览器绑定
-
-仓库带有匹配源码的 WebAssembly 模块。安装 Node.js 后，运行 `npm test` 可直接验证门洞、沿墙滑动、坡高和视野缩放。
-
-## 资料与精度
-
-参考[校方分区图](https://www.nsu.edu.cn/HTML/service/article_129.html)、[影像东软](https://www.nsu.edu.cn/HTML/image/list_49.html)、[校方相册](https://www.nsu.edu.cn/HTML/image/article_201.html)与[全景入口](https://www.nsu.edu.cn/HTML/image/article_207.html)。各资料拍摄时间不同。建筑轮廓、坡高、树种、围栏和校门开合状态包含推估，未经过全校园现状测绘。模型用途为学习、展示与虚拟漫游。
