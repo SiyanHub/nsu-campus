@@ -1,6 +1,7 @@
 // Poly Haven CC0. Packed ARM channels are in glTF channel order (AO, roughness, metal).
 // Keep maps paired by source scan so seams, cracks and sand texture light coherently.
 export const surfaces={
+ Rubble:['rubble',1.13,.94],Granite:['granite',.87,.86],
  Asphalt:['asphalt_01',1.08,.76],
  Pavers:['concrete_pavement',.92,.81],
  Plaster:['grey_plaster',.85,.54],

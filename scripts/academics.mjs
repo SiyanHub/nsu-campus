@@ -2,6 +2,7 @@
 // +u is camera-right. One court opens toward the southern plaza and the
 // second toward the western pedestrian walk. Canopy stairs are mirrored.
 import {box,p,post,rect,loc,meta,quad,pad,ground,face,tone,ellipse,flat,line} from './mesh.mjs'
+import {casement} from './lake-classrooms.mjs'
 import {bicycleRow} from './cycles.mjs'
 import {classroom} from './plan.mjs'
 import {projectQuad} from './court.mjs'
@@ -95,38 +96,42 @@ export function pairedClassrooms(q,y,title){
   // way around to meet the open square in the high screen.
   const panel=(v,h,d)=>at(outside+side*d,v,h)
   const stripe=(a,b,h,k,d,c)=>quad(panel(a,h,d),panel(a,k,d),panel(b,k,d),panel(b,h,d),c)
-  fill(outside,-36.8,outside+side*.43,36.8,-1.52,H+.31,0x46404a)
-  for(let edge of [-1,1]){
-   for(let i=0;i<4;i++){
-    const z0=36.18+2.54*i,z1=z0+2.48,fn=(v,h,d)=>panel(edge*v,h,d)
-    for(let j=0;j<5;j++){
-     const h=.13+2.62*j
-     projectQuad(fn,z0,z1,h,h+2.57,.474,[[649,374],[694,414],[685,535],[645,511]],2,2,
-       edge>0?0xd9e1ef:0xabbdd1,24,1920,1080)
-     stripe(edge*z0,edge*z1,h,h+.074,.53,shadow)
+  const north=last&&side===-1
+  if(north)northClassrooms({at,fill,panel,stripe})
+  else {
+   fill(outside,-36.8,outside+side*.43,36.8,-1.52,H+.31,0x46404a)
+   for(let edge of [-1,1]){
+    for(let i=0;i<4;i++){
+     const z0=36.18+2.54*i,z1=z0+2.48,fn=(v,h,d)=>panel(edge*v,h,d)
+     for(let j=0;j<5;j++){
+      const h=.13+2.62*j
+      projectQuad(fn,z0,z1,h,h+2.57,.474,[[649,374],[694,414],[685,535],[645,511]],2,2,
+        edge>0?0xd9e1ef:0xabbdd1,24,1920,1080)
+      stripe(edge*z0,edge*z1,h,h+.074,.53,shadow)
+     }
+     stripe(edge*z0,edge*(z0+.132),.01,13.27,.535,frame)
     }
-    stripe(edge*z0,edge*(z0+.132),.01,13.27,.535,frame)
+    const v=edge*35.79
+    fill(outside,v-.84,outside+side*1.16,v+.84,-.7,13.59,0x5a4e4d)
    }
-   const v=edge*35.79
-   fill(outside,v-.84,outside+side*1.16,v+.84,-.7,13.59,0x5a4e4d)
-  }
-  for(let i=0;i<15;i++){
-   const a=-32.4+4.625*i
-   const large=i===2||i===11
-   const l=a-(large?2.79:.97),r=a+(large?2.79:.97)
-   for(let floor=0;floor<3;floor++){
-    const h=.75+floor*3.98,k=h+3.06
-    stripe(l-.14,r+.14,h-.16,k+.14,.462,0x211e28)
-    projectQuad(panel,l,r,h,k,.49,[[664,356],[721,385],[700,528],[651,510]],2,3,
-      large?0xabbfd8:0xcee2ef,24,1920,1080)
-    if(large)stripe(a-.073,a+.073,h,k,.57,frame)
-    for(const v of [l,r])stripe(v-.059,v+.059,h,k,.55,trim)
-    stripe(l,r,k-.74,k-.67,.56,slate)
-    fill(outside+side*.45,l-.16,outside+side*.86,r+.16,h-.09,h+.03,0x756e6d)
-   }
-   if(large)for(let j=0;j<3;j++){
-    const h=.75+j*3.98
-    stripe(l,r,h-.89,h-.14,.5,0x323540)
+   for(let i=0;i<15;i++){
+    const a=-32.4+4.625*i
+    const large=i===2||i===11
+    const l=a-(large?2.79:.97),r=a+(large?2.79:.97)
+    for(let floor=0;floor<3;floor++){
+     const h=.75+floor*3.98,k=h+3.06
+     stripe(l-.14,r+.14,h-.16,k+.14,.462,0x211e28)
+     projectQuad(panel,l,r,h,k,.49,[[664,356],[721,385],[700,528],[651,510]],2,3,
+       large?0xabbfd8:0xcee2ef,24,1920,1080)
+     if(large)stripe(a-.073,a+.073,h,k,.57,frame)
+     for(const v of [l,r])stripe(v-.059,v+.059,h,k,.55,trim)
+     stripe(l,r,k-.74,k-.67,.56,slate)
+     fill(outside+side*.45,l-.16,outside+side*.86,r+.16,h-.09,h+.03,0x756e6d)
+    }
+    if(large)for(let j=0;j<3;j++){
+     const h=.75+j*3.98
+     stripe(l,r,h-.89,h-.14,.5,0x323540)
+    }
    }
   }
   // Broad, grey standing seams with boxed fascia and a shadowed soffit.
@@ -135,6 +140,7 @@ export function pairedClassrooms(q,y,title){
    const v=s*35.09
    for(let e of [-.32,.32])quad(at(side*50.07,v+e,12.39),roofPoint(50.07,v+e,-.13),roofPoint(70.09,v+e,-.13),at(side*70.09,v+e,12.39),0x544445)
    fill(side*50.13,v-.39,side*70.09,v+.39,11.83,12.41,0x544445)
+   if(north)fill(-59.21,v-.61,-49.82,v+.61,13.02,16.365,0x5e666f)
    quad(roofPoint(50,v,-.38),roofPoint(50,v,0),roofPoint(73,v,0),roofPoint(73,v,-.38),0x39333b)
   }
   for(let h of [0,-.33])quad(roofPoint(50.14,-35.28,h),roofPoint(50.14,35.28,h),roofPoint(73,35.28,h),roofPoint(73,-35.28,h),h?0x494142:0x6a6a6b)
@@ -159,6 +165,7 @@ export function pairedClassrooms(q,y,title){
      fill(r,v*dir,(r+side*.051),(v+.84)*dir,h,h+2.68,0x202b37)
     }
    }
+   if(north)continue
    // Projecting glazed bays, including the corner photographed at A7.
    const u=side*68.22
    for(let i=0;i<4;i++){
@@ -280,4 +287,69 @@ export function pairedClassrooms(q,y,title){
   }
  }
  return y+16.41
+}
+
+// Northern face of A7 in 1531/5922 and 2502/3245. The long glazing
+// descends through the floor bands. Three groups of much smaller lights
+// sit between the glass shafts. Only A7 faces the lake in this orientation.
+function northClassrooms({at,fill,panel,stripe}){
+ const sheet=0x555b64,seal=0x282c31,metal=0xc9cecb,silver=0xaeb5b7
+ const glass=[0x3c5b6a,0x487182,0x355c75,0x325c70]
+ const extrusion=(a,b,h,k,d,e,color)=>fill(-68-d,a,-68-e,b,h,k,color)
+ extrusion(-35.7,35.7,-1.04,13.31,0,.432,sheet)
+ extrusion(-35.7,35.7,-1.17,.34,.393,.61,0x938f83)
+ extrusion(-35.7,35.7,12.63,13.33,.41,.77,seal)
+ for(const z of [4.16,8.17])stripe(-35.6,35.6,z,z+.023,.457,frame)
+ for(const [i,v] of [-32.02,-16.76,-12.94,-9.12,-5.3,-1.48,2.34,6.16,9.98,21.65,25.47].entries()){
+  const a=v-.854,b=v+.854
+  for(let j=0;j<3;j++){
+   const h=.94+4.074*j,k=h+2.795,m=k-1.26
+   stripe(a-.073,b+.073,h-.06,k+.092,.478,seal)
+   stripe(a,b,m,k,.501,glass[(i+j)%4])
+   for(const x of [a,v])stripe(x,x+.854,h,m,.506,glass[(i+2*j+1)%4])
+   for(const x of [a,v,b])extrusion(x-.061,x+.061,h,x===v?m:k,.486,.624,metal)
+   extrusion(a,b,m-.034,m+.034,.511,.66,metal)
+   extrusion(a-.14,b+.14,h-.075,h+.017,.457,.78,silver)
+   extrusion(a-.09,b+.09,k-.052,k+.044,.45,.716,frame)
+  }
+ }
+ const rows=[.24,2.19,3.67,5.08,6.44,7.87,9.62,11.04,12.61]
+ for(const [v,w] of [[-22.87,2.81],[15.96,2.81],[30.68,1.771]]){
+  const a=v-w,b=v+w
+  stripe(a-.17,b+.17,.19,12.68,.48,seal)
+  for(let j=0;j<rows.length-1;j++){
+   const h=rows[j],k=rows[j+1]
+   for(const x of [a,v]){
+    if(v===15.96&&x===a&&j===6)casement(panel,x+.07,x+w-.07,h+.036,k-.036,.536,.554)
+    else stripe(x,x+w,h,k,.536,glass[(j+(x===a?2:0))%4])
+   }
+  }
+  for(const x of [a,v,b])extrusion(x-.074,x+.074,.19,12.71,.527,.774,metal)
+  for(const y of rows)extrusion(a,b,y-.039,y+.039,.53,.727,metal)
+  extrusion(a-.33,a-.14,.12,12.75,.429,.758,frame)
+  extrusion(b+.14,b+.33,.12,12.75,.429,.758,frame)
+ }
+
+ // Wrap the tall glass corners in the same continuous grid. The top row
+ // rises above the central eave. It stops short of the stone apertures.
+ const bands=[.175,2.33,4.48,6.64,8.79,10.94,13.09,15.08]
+ for(const side of [-1,1]){
+  const front=(v,h,d)=>panel(v*side,h,d)
+  const end=(u,h,d)=>at(-u,side*(46.362+d),h)
+  fill(-68.34,side*35.26,-50.18,side*46.294,-.51,15.033,seal)
+  fill(-68.62,side*35.24,-50.15,side*46.62,15.048,15.18,silver)
+  fill(-69.11,side*34.74,-68.13,side*35.92,-.41,13.54,sheet)
+  for(const [fn,a,b,n] of [[front,35.74,46.49,5],[end,50.09,68.513,7]]){
+   const e=fn===front?.516:.128
+   const block=(l,r,h,k,d,col)=>quad(fn(l,h,e+d),fn(l,k,e+d),fn(r,k,e+d),fn(r,h,e+d),col)
+   for(let i=0;i<n;i++){
+    const l=a+(b-a)*i/n,r=a+(b-a)*(i+1)/n
+    for(let j=0;j<bands.length-1;j++)block(l,r,bands[j],bands[j+1],0,glass[(i+j*3)%4])
+    if(fn===front)extrusion(side*(l-.068),side*(l+.068),.15,15.088,e-.011,e+.137,silver)
+    else fill(-l-.068,side*46.417,-l+.068,side*46.597,.15,15.09,silver)
+   }
+   for(const y of bands)block(a,b,y-.039,y+.039,.099,silver)
+  }
+  fill(-68.668,side*46.41,-68.43,side*46.611,.087,15.092,metal)
+ }
 }

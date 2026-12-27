@@ -206,6 +206,17 @@ export function style(mat,kind){
   diffuseColor.rgb*=1.+noiseAt(campusPos.xy*88.+campusPos.z*41.)*.16;
   totalEmissiveRadiance+=diffuseColor.rgb*(.54*(1.-evening));
   `
+ if(kind==='Skylight')body+=`
+ vec3 ray=normalize(campusPos-cameraPosition);
+ vec3 sheet=normalize(cross(dFdx(campusPos),dFdy(campusPos)));
+ vec3 reflected=reflect(ray,sheet);
+ vec3 skyTerm=reflected.y>0.?skydome(reflected):vec3(.065,.098,.104);
+ if(probe>.5)skyTerm=textureCube(localSky,reflected,1.).rgb;
+ float fresnel=.05+.79*pow(1.-abs(dot(sheet,ray)),5.);
+ diffuseColor.a=clamp(diffuseColor.a+fresnel,.12,.92);
+ diffuseColor.rgb*=.3;
+ totalEmissiveRadiance+=skyTerm*mix(.27,.82,fresnel);
+ `
  if(kind==='RoadPaint'||kind==='AutoWindow')body+=`
  vec3 V=normalize(campusPos-cameraPosition);
  vec3 N=inverseTransformDirection(normalize(vNormal),viewMatrix);
@@ -340,6 +351,12 @@ export function materialsFor(model,renderer){
  }
  const m=opt.normalMap?new T.MeshStandardMaterial(opt):name==='Water'?new T.MeshPhongMaterial({...opt,specular:0x669493,shininess:40}):new T.MeshLambertMaterial(opt)
  if(leaf){m.alphaTest=.29}
+ // The library skylight is two-sided single-sheet glazing with trusses
+ // and a real void beneath it. Keep the original glTF alpha in the viewer.
+ if(name==='Skylight'){
+  m.transparent=true;m.depthWrite=false;m.opacity=o.material.opacity
+  m.forceSinglePass=true
+ }
  m.name=name;style(m,name);mats.set(name,m)
  })
  return mats

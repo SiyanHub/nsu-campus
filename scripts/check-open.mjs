@@ -10,7 +10,7 @@ const meta=JSON.parse(read('web/campus.json'))
 assert.equal(meta.public,true)
 assert(header.materials.every(m=>!m.name.startsWith('Nsu')))
 const licensed=new Set(readdirSync('sources/surface').filter(n=>/\.(png|jpg)$/.test(n)).map(n=>hash(read('sources/surface/'+n))))
-const generated=new Set(['Rubble','Granite','Limestone','BambooCulm','LeafBamboo','BananaSkin','GrassPaver','SportSurface'])
+const generated=new Set(['Rubble','Rubble_ARM','Rubble_Normal','Granite','Granite_ARM','Granite_Normal','Limestone','BambooCulm','LeafBamboo','BananaSkin','GrassPaver','SportSurface'])
 for(const image of header.images){
  const b=header.bufferViews[image.bufferView]
  const offset=end+8+(b.byteOffset||0)

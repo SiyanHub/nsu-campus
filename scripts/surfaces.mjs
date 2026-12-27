@@ -24,8 +24,8 @@ export function png(w,h,n,bytes) {
 const {max,min,abs,sin,floor}=Math
 let seed=6754101
 const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
-function stone(warm,shell=false){
- const h=1024,sz=h*h*3,buffer=new Uint8ClampedArray(sz),s=warm?64:128,t=warm?32:64
+function limestone(){
+ const h=1024,sz=h*h*3,buffer=new Uint8ClampedArray(sz),s=128,t=64
  const W=h/s,H=h/t
  let stones=Array.from({length:W*H},()=>[rnd(),rnd(),rnd(),rnd()])
  const texture=Array.from({length:97*97},rnd)
@@ -37,25 +37,28 @@ function stone(warm,shell=false){
  const f=noise(x,y,8)*16+noise(x,y,4)*20+noise(x,y,2)*26+fine*41
  const bed=d<.75+rough*.54
  const edge=d<2.2+rough?.75*(min(a,b)<3?33:-43):0
- if(shell){
   const k=bed?165+f*.66:214+(n[0]-.5)*23+f*.71+edge*.6+sin((b+n[3]*35)*.64)*3
-  const t=bed?0:(n[1]-.5)*21
-  buffer[i++]=k+t*.48;buffer[i++]=k-10+n[2]*5;buffer[i++]=k-23-t+n[3]*6
-  continue
- }
- const l=bed?135+f*.6:197+(n[0]-.5)*(warm?83:54)+f+edge+sin((b+n[3]*35)*.64)*4
- const tint=bed?0:(n[1]-.4)*(warm?47:8)
- buffer[i++]=l+tint
- buffer[i++]=l-(warm?9:1)+n[2]*4
- buffer[i++]=l-(warm?19:2)-tint*.8+n[3]*5
+  const tint=bed?0:(n[1]-.5)*21
+  buffer[i++]=k+tint*.48;buffer[i++]=k-10+n[2]*5;buffer[i++]=k-23-tint+n[3]*6
  }
  return png(h,h,3,new Uint8Array(buffer.buffer))
+}
+// One periodic base colour, +Y normal and linear ARM set per stone.
+// Copy out before the next Rust allocation can grow the WASM memory.
+const sets=new Map()
+export function stoneMap(warm,layer){
+ if(!sets.has(warm)){
+  const n=1024,span=n*n*3,ptr=terrain.ashlar_texture(warm?1:0)
+  const data=new Uint8Array(terrain.memory.buffer,ptr,span*3)
+  sets.set(warm,[0,1,2].map(i=>png(n,n,3,data.subarray(span*i,span*(i+1)))))
+ }
+ return sets.get(warm)[layer]
 }
 export const styles={
  Campus:[],Water:[],Backdrop:[],Ground:[],
  Lawn:['leafy_grass_diff_1k.jpg',3.3],Asphalt:['asphalt_01_diff_1k.jpg',5.12],
  Pavers:['concrete_pavement_diff_1k.jpg',2.8],Plaster:['grey_plaster_diff_1k.jpg',3.9],
- Rubble:[()=>stone(true),5.25],Granite:[()=>stone(false),3.22],Shingle:['roof_tiles_14_diff_1k.jpg',2.95],
+ Rubble:[()=>stoneMap(true,0),4.8],Granite:[()=>stoneMap(false,0),3.424],Shingle:['roof_tiles_14_diff_1k.jpg',2.95],
  Glass:[],Bark:['oak_color_1k.jpg',2.4],
  LeafOak:['oak_color.png',1],LeafAsh:['ash_color.png',1],LeafPine:['pine_color.png',1],LeafGold:['aspen_color.png',1],
  NsuCourt:['../field/high1.jpg',1],NsuClass:['../field/high8.jpg',1],NsuStone:['../field/high13.jpg',1],NsuLibrary:['../field/env3.jpg',1],Steel:[],Brass:[],
@@ -64,8 +67,8 @@ export const styles={
  NsuOldHall:['../field/drjz_2020_6_b.jpg',1],NsuLawn:['../field/high20.jpg',1],
  NsuWings:['../field/park09.jpg',1],NsuHealth:['../field/park08.jpg',1],
  NsuGarden:['../field/park13.jpg',1],NsuNorth:['../field/fj16.jpg',1],
- CastStone:['concrete_floor_02_diff_1k.jpg',2.24],Setts:['pavement_05_diff_1k.jpg',3.21],RiverStone:['mossy_rock_diff_1k.jpg',1.64],NsuDorm:['../field/games24.jpg',1],NsuDorm26:['../field/games26.jpg',1],NsuHall:['../field/env4.jpg',1],Limestone:[()=>stone(false,true),2.2],WhiteLetters:[],
- BambooCulm:[()=>botanical(true),.47],LeafBamboo:[()=>botanical(false),1],BambooTwig:[],BananaSkin:[()=>paving(2),1],GrassPaver:[()=>paving(0),1.92],SportSurface:[()=>paving(1),1.8],RoadPaint:[],AutoWindow:[],Limewash:[]
+ CastStone:['concrete_floor_02_diff_1k.jpg',2.24],Setts:['pavement_05_diff_1k.jpg',3.21],RiverStone:['mossy_rock_diff_1k.jpg',1.64],NsuDorm:['../field/games24.jpg',1],NsuDorm26:['../field/games26.jpg',1],NsuHall:['../field/env4.jpg',1],Limestone:[limestone,2.2],WhiteLetters:[],
+ BambooCulm:[()=>botanical(true),.47],LeafBamboo:[()=>botanical(false),1],BambooTwig:[],BananaSkin:[()=>paving(2),1],GrassPaver:[()=>paving(0),1.92],SportSurface:[()=>paving(1),1.8],RoadPaint:[],AutoWindow:[],Limewash:[],Skylight:[]
 }
 export const keys=Object.keys(styles)
 if(openBuild)for(const key of keys)if(key.startsWith('Nsu'))styles[key]=[]

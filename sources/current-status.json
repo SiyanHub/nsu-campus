@@ -1,0 +1,499 @@
+{
+  "checkedOn": "2026-12-28",
+  "timeZone": "Asia/Shanghai",
+  "scope": "成都东软学院两校区楼号、用途与近期变化。核查以 2025–2026 年校方公开资料为主，保留早期原名及可核实范围。",
+  "reading": [
+    "published 为发文日期，event 为报道所述活动日期，scheduled 为通知拟定日期。图件的 lastModifiedUTC 来自网站文件响应头，无法据此确定绘图、拍摄或竣工日期。",
+    "mapLabelPx 取该校区图中橙色楼号圆标的约略中心，原图左上为原点，横向向右、纵向向下。该值只用于在原图上复查标签，不能充当建筑中心或测绘点。",
+    "frames 采用校方第 4132 号视频取样帧编号，referenceFrames 对应第 4131 号视频。面积单位为平方米，取自征集表、平面图或馆舍简介。"
+  ],
+  "buildings": [
+    {
+      "ids": ["F12"],
+      "name": "学生活动中心",
+      "refs": ["health", "both", "film", "f12"],
+      "status": "校图明确标名",
+      "mapLabelPx": [964, 256],
+      "frames": [745, 773],
+      "floor": 1,
+      "proposedAreasM2": [
+        182.88,
+        110
+      ],
+      "otherPlanAreaM2": 57,
+      "finding": "新校区图图例将学生活动中心标作 F12，号牌在 F7 与 F15 之间。双校区图和航拍可对照斜翼与屋顶绿地。2026 年一层征集表列约 182.88 平方米休闲项目和约 110 平方米餐饮项目，附图另标 57 平方米咖啡区。",
+      "limit": "附图和征集表的覆盖范围不同。店名、营业状态和整栋总面积均待核。"
+    },
+    {
+      "ids": ["F16", "F17"],
+      "name": "两栋公寓间的前院与低层建筑",
+      "refs": ["health", "both", "film", "fair25", "fair26"],
+      "status": "位置可辨，用途待核",
+      "frames": [635, 662],
+      "finding": "校图在两楼之间画有前院和未单独编号的建筑。航拍可见 F16 楼牌、切角低层屋顶、台阶和绿地。2025 年招聘会通知以两楼之间的学生活动中心指示会场，2026 年同类活动通知写 F3 教学楼。",
+      "limit": "两份通知只说明各次活动的拟用场地。缺乏把院内低楼命名为 F12 或认定活动中心迁址的依据。"
+    },
+    {
+      "ids": ["A8"],
+      "name": "综合楼，二楼大学生活动中心",
+      "refs": ["main", "a8", "a8Jan", "a8May", "a8Photo", "northExam"],
+      "status": "楼层用途有报道，朝向为推断",
+      "mapLabelPx": [957, 648],
+      "activityFloor": 2,
+      "proposedFloor": 1,
+      "proposedUnits": [
+        {
+          "rooms": [111],
+          "areaM2": 129.59
+        },
+        {
+          "rooms": [110],
+          "areaM2": 46.62
+        },
+        {
+          "rooms": [106, 107],
+          "areaM2": 50
+        }
+      ],
+      "finding": "A8 在 D12 以南、D7 以北，西邻 E2、东邻 D3。校团委报道明确二层场地。2025 年考点图标 A8 为医务室所在楼。首层项目平面两端有弧形外廊，图右侧有多道台阶。旧照可辨 A8 楼号、正面出檐和入口宽台阶。",
+      "limit": "面积为约数，106 与 107 室合计取一项。首层图未见指北针，参考图照将多道台阶朝向东侧前场，方向仍属推断。医务室所在楼层、现况与商户入驻情况待核。"
+    },
+    {
+      "ids": ["A9"],
+      "name": "食堂",
+      "refs": ["main", "guideA", "guideB", "northExam"],
+      "status": "2025 年考点图仍标食堂",
+      "mapLabelPx": [950, 340],
+      "finding": "A9 位于 E5 以东、D11 以北、北侧门以西。2023 年两份指南均列食堂与小超市，2025 年校方考点图仍将 A9 标作食堂。",
+      "limit": "缺少 2026 年具体店招、楼层分配和入口朝向的证据。"
+    },
+    {
+      "ids": ["B1"],
+      "name": "软件园餐厅",
+      "refs": ["main", "guideA", "guideB", "service", "northExam"],
+      "status": "2023 年全名，2025 年考点图称新食堂",
+      "mapLabelPx": [376, 873],
+      "cateringFloorMentioned": 2,
+      "finding": "B1 在西正门内、B3 与 C1 之间。2023 年指南称软件园餐厅，2025 年校方考点图标新食堂。学校人才培养页面提到 B1 餐厅二楼的餐饮服务。",
+      "limit": "“新食堂”是图例用语，无法据此判断翻新或扩建年限。现行店招和营业状态待核。"
+    },
+    {
+      "ids": ["A2", "A4"],
+      "name": "部门所在楼号",
+      "refs": ["main", "a2Meeting", "a4Room"],
+      "status": "楼号来自校图，教学和会议用途另有 2026 年报道",
+      "rooms": [
+        {
+          "id": "A2",
+          "room": 209,
+          "use": "财务资产部"
+        },
+        {
+          "id": "A2",
+          "room": 108,
+          "use": "后勤保障部"
+        },
+        {
+          "id": "A4",
+          "room": 201,
+          "use": "信息中心"
+        },
+        {
+          "id": "A2",
+          "room": 303,
+          "use": "会议室"
+        },
+        {
+          "id": "A4",
+          "room": 202,
+          "use": "教室"
+        }
+      ],
+      "finding": "校图分别将财务资产部和信息中心标在 A2 和 A4，另将马克思主义学院、数理与数据基础学院标在 A2 三楼。2026 年校方报道提及 A2-303 会议室、A4-202 教室。",
+      "limit": "房号仅用于核对楼栋，未据此还原室内分区。"
+    },
+    {
+      "ids": ["A3", "A11"],
+      "name": "报告厅",
+      "refs": ["a32026", "a112026", "main", "a11Guide", "a11Exhibit", "a11West", "a11F6"],
+      "status": "馆方明确两端门位，西门服务台见 2026 年 12 月公告",
+      "rooms": [
+        {
+          "id": "A3",
+          "room": 104
+        },
+        {
+          "id": "A11",
+          "room": 322
+        }
+      ],
+      "finding": "2023 年馆方问答指明东门入馆后面向阶梯阅览区，一层示意图将东门画在 101、121 室之间，西门在 111、113 室之间。二、三层示意图可辨中央挑空。2026 年有一层展厅活动和西门服务台报道。馆内的纪念和计算机展区不另设楼号。",
+      "limit": "三张分布图仅覆盖说明中的楼层。未确认楼顶体量、各门日常通行状态或室内实测尺寸。",
+      "guideLevels": [1, 2, 3],
+      "doorSides": ["东", "西"]
+    },
+    {
+      "ids": ["A11"],
+      "name": "华天图书馆",
+      "refs": ["main", "libinfo", "lib2026"],
+      "status": "馆内功能与楼号分别可核",
+      "finding": "2023 年馆方问答指明东门入馆后面向阶梯阅览区，一层图标东门在 101、121 室之间，西门在 111、113 室之间。二、三层示意图可辨中央挑空。2026 年有一层展厅活动和西门服务台报道。馆内的纪念及计算机展区未另设模型楼号。",
+      "limit": "未找到这两处展区另设独立楼栋的依据。"
+    },
+    {
+      "ids": ["B6"],
+      "name": "教学用房",
+      "refs": ["main", "b62025", "b62026"],
+      "status": "活动报道可核",
+      "classrooms": [202, 203, 204],
+      "finding": "2025 年报道提到三间二层教室，2026 年的教研活动仍使用 B6-204。",
+      "limit": "其余楼层及整楼归属待核。"
+    },
+    {
+      "ids": ["C6"],
+      "name": "教室与实训空间",
+      "refs": ["main", "c62025", "c62026"],
+      "status": "活动报道可核",
+      "classroom": 106,
+      "trainingRoom": 201,
+      "finding": "2025 年讲座使用 C6-106 教室，2026 年工作室活动使用 C6-201 实训空间。",
+      "limit": "其余楼层及整楼归属待核。"
+    },
+    {
+      "ids": ["D12", "E2"],
+      "name": "学生住宿",
+      "refs": ["main", "dorm2026"],
+      "status": "2026 年住宿用途可核",
+      "finding": "2026 年学生社区报道将两栋楼列入宿舍评比。",
+      "limit": "资料未说明宿舍所在楼层是否覆盖整栋。"
+    },
+    {
+      "ids": ["E1", "E3"],
+      "name": "楼号",
+      "refs": ["main", "both"],
+      "status": "楼号与相对位置可核，用途待核",
+      "finding": "校图中 E1 在 D1 以东，E3 在体育场北侧。",
+      "limit": "校图未给出两栋名称，缺少可靠的近期用途说明。"
+    },
+    {
+      "ids": ["E5"],
+      "name": "教学楼与藏书空间",
+      "refs": ["main", "northExam", "libinfo"],
+      "status": "考点图和馆方简介可核",
+      "planLevels": [1, 2, 3],
+      "collectionAreaM2": 500,
+      "finding": "2025 年考点公告所附一至三层平面可见三个内院、图下缘两处宽入口与对侧中央凸出。图书馆简介给出的 E5 馆舍藏书空间约 500 平方米。",
+      "limit": "考试使用楼层无法确定总层数。示意图方向需结合屋面与楼梯位置判断，藏书空间所属楼层未核。"
+    }
+  ],
+  "changes": [
+    {
+      "refs": ["vi"],
+      "status": "学校已报道的更新",
+      "finding": "2026 年 3 月工作总结提到视觉识别系统 2.0 上墙以及导视、文化墙、道旗和宣传栏的更新。",
+      "limit": "无逐点清单，标识尺寸、位置、更新日期与外观待核。"
+    },
+    {
+      "refs": ["siteWork"],
+      "status": "检查时有施工，工程范围未明",
+      "finding": "2026 年 10 月 27 日校内检查涉及施工现场、地下车库和食堂。",
+      "limit": "报道未给出工程名称、楼号、施工边界或完工日期。未据此增删建筑，也无法认定施工仍在继续。"
+    },
+    {
+      "refs": ["campus", "main", "northExam", "north25", "north26", "northNames"],
+      "status": "主校区迎新点与校图对照",
+      "gateCountInNotices": 3,
+      "arrivalPointsInFacultyReport": 4,
+      "finding": "2025、2026 年学院迎新材料均提及红大门、北二门、软件门及 B2 楼下。2026 年另一份迎新指引使用北 1 门、北 2 门、西门。2025 年考点公告明确北正门即红大门，导航名称为北 1 门。",
+      "limit": "B2 楼下是接待点。将北二门对应校图侧门、软件门对应西正门是交叉判断，未据此增设物理门洞。"
+    },
+    {
+      "refs": ["northExam", "examApr26", "examOct26"],
+      "status": "历史活动步道示意",
+      "eventWalkMinutes": {
+        "northToE5": 3,
+        "westToE5": 11
+      },
+      "finding": "2025 年考点附图的西线经过 B1 与 A6 西侧，再沿 A6 北侧向东，转至 A4 东侧通往 A3、E5 一带。附图分别估计北正门和西正门至考场步行时间。",
+      "limit": "图上时间仅供该次活动参考。所查 2026 年两份通用考试提示未更新校内路线，不能由此推定当前门禁或日常路线。"
+    },
+    {
+      "refs": ["health", "filmNorth", "arrival26"],
+      "status": "健康园北侧入口，活动期间可见",
+      "referenceFrames": [5290, 5359],
+      "finding": "校方视频可见 F7、F12、F15 一带的入口与临街边界。2026 年迎新画面可对照 F12 端部和弧形前场。新校区图中 F2 南面另绘环岛。",
+      "limit": "迎新布置具有临时性，图中的道路接续、绿带中断不足以证明常态通行或近年新增开口。"
+    },
+    {
+      "refs": ["arrival25", "arrival26", "shuttleQ"],
+      "status": "接站服务有记录，校区间常态交通待核",
+      "finding": "2025、2026 年校方迎新报道均提及车站与校园之间的接送。学校 2026 年 4 月教学质量调研反馈将优化校园交通列入后续计划。",
+      "limit": "接站专车与常设校区班车须分开核对。现有资料未确认新增校区间通道、站点、常态班线或永久改道。"
+    },
+    {
+      "refs": ["health", "guide26", "qa26"],
+      "status": "新校区配套用途，部分落位仍需核对",
+      "finding": "2026 年招生简介将青城山康道院、医疗元宇宙研究中心和数字艺术画廊列入东软健康园。新校区图例标注医疗元宇宙研究中心在 F2 三楼。",
+      "limit": "未核实康道院和画廊的确切楼号、入口朝向或占地范围，未据此单列新建筑。"
+    }
+  ],
+  "sources": {
+    "campus": {
+      "url": "https://www.nsu.edu.cn/HTML/service/article_129.html",
+      "kind": "校方校园地图入口"
+    },
+    "main": {
+      "url": "https://www.nsu.edu.cn/img/article/129/01.jpg",
+      "kind": "主校区图",
+      "imagePx": [1754, 1240],
+      "lastModifiedUTC": "2026-12-09"
+    },
+    "health": {
+      "url": "https://www.nsu.edu.cn/img/article/129/02.jpg",
+      "kind": "新校区图",
+      "imagePx": [1754, 1240],
+      "lastModifiedUTC": "2025-11-04"
+    },
+    "both": {
+      "url": "https://www.nsu.edu.cn/img/article/129/03.jpg",
+      "kind": "双校区示意图",
+      "imagePx": [1364, 758],
+      "lastModifiedUTC": "2025-11-04"
+    },
+    "film": {
+      "url": "https://www.nsu.edu.cn/HTML/image/2025/01/article_4132.html",
+      "kind": "校方视频，按页面归档年月标注",
+      "archiveMonth": "2025-01"
+    },
+    "f12": {
+      "url": "https://www.nsu.edu.cn/HTML/news/2026/03/article_4531.html",
+      "kind": "F12 一层服务项目征集通知",
+      "published": "2026-03-17",
+      "schedule": "https://img.nsu.edu.cn/upload/2026/3/20260317_100420.jpg",
+      "plan": "https://img.nsu.edu.cn/upload/2026/3/20260317_100704.jpg"
+    },
+    "fair25": {
+      "url": "https://career.nsu.edu.cn/2025/BE1415E7-B450-4542-866F-C97B2DB42D90.html",
+      "kind": "健康医疗科技学院春季招聘会通知",
+      "published": "2025-04-28",
+      "scheduled": "2025-05-09"
+    },
+    "fair26": {
+      "url": "https://career.nsu.edu.cn/2026/13490574-165B-488B-8634-667558708519.html",
+      "kind": "健康医疗类春季招聘会邀请函",
+      "published": "2026-04-15",
+      "scheduled": "2026-05-13"
+    },
+    "a8": {
+      "url": "https://www.nsu.edu.cn/HTML/news/2026/03/article_4550.html",
+      "kind": "A8 一层服务项目征集通知",
+      "published": "2026-03-25",
+      "schedule": "https://img.nsu.edu.cn/upload/2026/3/20260325_152258.jpg",
+      "plan": "https://img.nsu.edu.cn/upload/2026/3/20260325_151730.jpg"
+    },
+    "a8Jan": {
+      "url": "https://xg.nsu.edu.cn/2026/28444485-F336-44A5-ACDF-5C5EA5DB33A2.html",
+      "kind": "学生工作部晚会报道",
+      "published": "2026-01-14",
+      "event": "2026-01-14"
+    },
+    "a8May": {
+      "url": "https://tuanwei.nsu.edu.cn/2026/506037D5-9B64-4CF7-8C2A-E51093FD98D2.html",
+      "kind": "校团委五四表彰晚会报道",
+      "published": "2026-05-11",
+      "event": "2026-05-08"
+    },
+    "guideA": {
+      "url": "https://zs.nsu.edu.cn/Html/Content/6516_2023_3_15.html",
+      "kind": "招生信息网报考指南，生活设施小节",
+      "published": "2023-03-15"
+    },
+    "guideB": {
+      "url": "https://cec.nsu.edu.cn/2023/66770C00-2C94-4180-BF4E-D48BE129D383.html",
+      "kind": "继续教育学院报考指南，餐饮与日常购物小节",
+      "published": "2023-06-20"
+    },
+    "service": {
+      "url": "https://www.nsu.edu.cn/HTML/teach/article_53.html",
+      "kind": "学校人才培养页面，未标更新日期"
+    },
+    "b62025": {
+      "url": "https://sibm.nsu.edu.cn/2025/E595DABC-FE0F-43A8-A3D5-767C1D55369D.html",
+      "kind": "智能系统应用系教学活动报道",
+      "published": "2025-10-28",
+      "event": "2025-10-22"
+    },
+    "b62026": {
+      "url": "https://ise.nsu.edu.cn/2026/C3847EAF-C19D-4507-BFA6-DB1AAA238FCA.html",
+      "kind": "智能工程系教研活动报道",
+      "published": "2026-10-22",
+      "event": "2026-10-20"
+    },
+    "c62025": {
+      "url": "https://gz.nsu.edu.cn/2025/47280102-ACDD-4EFA-90B3-7DE430C957C6.html",
+      "kind": "数智应用技术学院讲座报道",
+      "published": "2025-04-01",
+      "event": "2025-03-28"
+    },
+    "c62026": {
+      "url": "https://cs.nsu.edu.cn/2026/37B697BA-E4AD-46D5-8BC8-2DC7D43E76D0.html",
+      "kind": "计算机与软件学院实训活动报道",
+      "published": "2026-11-26",
+      "event": "2026-11-20"
+    },
+    "a32026": {
+      "url": "https://english.nsu.edu.cn/2026/AB4419F0-AE80-4BD2-A304-DDA996DEF610.html",
+      "kind": "外国语学院配音秀报道",
+      "published": "2026-12-18",
+      "event": "2026-12-09"
+    },
+    "a112026": {
+      "url": "https://ise.nsu.edu.cn/2026/9867962B-5C0D-4470-85F0-A8EA086CE06B.html",
+      "kind": "电子工程系新生见面会报道",
+      "published": "2026-09-21",
+      "event": "2026-09-15"
+    },
+    "lib2026": {
+      "url": "https://lib.nsu.edu.cn/2026/7531BD7B-8216-4C4B-978E-3E408EB16672.html",
+      "kind": "图书馆新生教育活动报道",
+      "published": "2026-09-24"
+    },
+    "libinfo": {
+      "url": "https://lib.nsu.edu.cn/2023/8fde1980-c089-4c14-867f-7c33b527b762.html",
+      "kind": "华天图书馆馆舍简介",
+      "published": "2023-10-31"
+    },
+    "dorm2026": {
+      "url": "https://stuwork.nsu.edu.cn/2026/1AC3AB87-114B-4782-8E61-09422EED8D2B.html",
+      "kind": "学生工作部学生社区活动报道",
+      "published": "2026-10-28"
+    },
+    "vi": {
+      "url": "https://www.nsu.edu.cn/HTML/news/2026/03/article_4525.html",
+      "kind": "校方对文化景观和标识更新的总结",
+      "published": "2026-03-12"
+    },
+    "siteWork": {
+      "url": "https://www.nsu.edu.cn/HTML/news/2026/10/article_4992.html",
+      "kind": "学校校园安全检查报道",
+      "published": "2026-10-29",
+      "event": "2026-10-27"
+    },
+    "northExam": {
+      "url": "https://cec.nsu.edu.cn/2025/2AD9A932-04C6-4301-90B4-FBAD21C45937.html",
+      "kind": "2025 年 10 月校方考点公告，含校内步行路线和楼层图",
+      "published": "2025-10-22",
+      "eventDates": ["2025-10-25", "2025-10-26"],
+      "routeMap": "https://img.nsu.edu.cn/WSG/Images/23/23A3D1660DE96264939C539E2DE457DF.jpg",
+      "e5FloorPlans": [
+        "https://img.nsu.edu.cn/WSG/Images/E0/E0D9621C076CED045B976D508BB91F3A.jpg",
+        "https://img.nsu.edu.cn/WSG/Images/57/573FAD543445ED23B768AAF005617252.jpg",
+        "https://img.nsu.edu.cn/WSG/Images/3F/3FB4EACC266F90B6AE5F191FC154CC13.jpg"
+      ]
+    },
+    "a8Photo": {
+      "url": "https://img.nsu.edu.cn/WSG/Files/B/B205D40EA97C48B58E28A7243AA8D2E9.pdf#page=22",
+      "kind": "校方教学资料中的 A8 正面照片，日期采用教案封面",
+      "coverDate": "2020-10-25",
+      "page": 22
+    },
+    "a2Meeting": {
+      "url": "https://sz.nsu.edu.cn/2026/ADDE01CF-9C36-4590-BB8F-EA75E7B65461.html",
+      "kind": "马克思主义学院教师会议报道",
+      "published": "2026-04-16",
+      "event": "2026-04-15"
+    },
+    "a4Room": {
+      "url": "https://ise.nsu.edu.cn/2026/A4BFB2EC-1FFB-4484-B87E-8359186B1392.html",
+      "kind": "智能科学与工程学院教室活动报道",
+      "published": "2026-03-26",
+      "event": "2026-03-25"
+    },
+    "a11Exhibit": {
+      "url": "https://da.nsu.edu.cn/2026/7CA9D662-CC41-4983-9F3A-C01BC853765E.html",
+      "kind": "数字艺术与设计学院一层展厅报道",
+      "published": "2026-06-10",
+      "event": "2026-06-02"
+    },
+    "a11Guide": {
+      "url": "https://lib.nsu.edu.cn/2023/C7B0F9B5-B501-499F-B8E1-60D5EBB2E230.html",
+      "kind": "图书馆读者问答，第 8 项附三层示意图",
+      "published": "2023-11-03",
+      "floorPlans": [
+        "https://img.nsu.edu.cn/WSG/Images/FA/FA5E7CA6C8BED3B5263DDAA47534084C_b.jpg",
+        "https://img.nsu.edu.cn/WSG/Images/0A/0A1BA5F1F0DADECDC9C6287678D2668C_b.jpg",
+        "https://img.nsu.edu.cn/WSG/Images/21/21A7D1C3678E29979F177EE796077C79_b.jpg"
+      ]
+    },
+    "a11West": {
+      "url": "https://lib.nsu.edu.cn/2026/B03EC760-DA0E-4BB1-8ED7-49F153F4A6CB.html",
+      "kind": "图书馆活动通知，列 A11 西门服务台",
+      "published": "2026-12-23"
+    },
+    "a11F6": {
+      "url": "https://lib.nsu.edu.cn/2026/03D93956-F667-46A6-925A-6CEA8CF9A779.html",
+      "kind": "图书馆服务公告，同时列两校区服务台",
+      "published": "2026-12-15"
+    },
+    "north25": {
+      "url": "https://ise.nsu.edu.cn/2025/80FCC875-220B-4DF0-B3B7-409AE9C71CD6.html",
+      "kind": "智能科学与工程学院迎新安排",
+      "published": "2025-08-31",
+      "scheduled": "2025-09-01"
+    },
+    "north26": {
+      "url": "https://ise.nsu.edu.cn/2026/10DB95BF-52DA-4B1B-9202-E1CCD5B0AEFC.html",
+      "kind": "智能科学与工程学院迎新报道",
+      "published": "2026-08-30",
+      "event": "2026-08-30"
+    },
+    "northNames": {
+      "url": "https://gz.nsu.edu.cn/2026/28A93F0A-E4A6-4C55-85CB-EB6BA6DBAB92.html",
+      "kind": "数智应用技术学院迎新指引",
+      "published": "2026-08-28",
+      "scheduled": "2026-08-30"
+    },
+    "arrival25": {
+      "url": "https://stuwork.nsu.edu.cn/2025/78481D82-AE61-48F1-8E74-CE090168DEBD.html",
+      "kind": "学生工作部新生报到报道",
+      "published": "2025-09-02"
+    },
+    "arrival26": {
+      "url": "https://www.nsu.edu.cn/HTML/news/2026/08/article_4916.html",
+      "kind": "校方 2026 年迎新报道",
+      "published": "2026-08-30",
+      "forecourtImage": "https://img.nsu.edu.cn/upload/2026/8/20260830_181421.jpg"
+    },
+    "examApr26": {
+      "url": "https://cec.nsu.edu.cn/2026/E4EA276A-395F-4D0B-845E-41A51F3F8DDA.html",
+      "kind": "继续教育学院上半年考试提示",
+      "published": "2026-04-09"
+    },
+    "examOct26": {
+      "url": "https://cec.nsu.edu.cn/2026/5791D2DC-DF62-4FC3-9034-2C506994DFCB.html",
+      "kind": "继续教育学院下半年考试提示",
+      "published": "2026-10-20"
+    },
+    "filmNorth": {
+      "url": "https://www.nsu.edu.cn/HTML/image/2025/01/article_4131.html",
+      "kind": "校方视频，按页面归档年月标注",
+      "archiveMonth": "2025-01"
+    },
+    "shuttleQ": {
+      "url": "https://qlty.nsu.edu.cn/2026/0F7092DF-7029-49DD-99AF-BF890645E35D.html",
+      "kind": "教学质量调研反馈",
+      "published": "2026-04-21"
+    },
+    "guide26": {
+      "url": "https://zs.nsu.edu.cn/Html/zshc/",
+      "kind": "校方 2026 招生简介，东软健康园介绍",
+      "year": 2026,
+      "page": 4
+    },
+    "qa26": {
+      "url": "https://zs.nsu.edu.cn/Html/ZSWD.html",
+      "kind": "招生信息网 2026 报考答疑",
+      "year": 2026
+    }
+  }
+}

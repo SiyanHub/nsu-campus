@@ -5,7 +5,7 @@ const N: usize = 512;
 thread_local! {
     static TEX: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
 }
-fn rand(x: i32, y: i32, salt: i32) -> f64 {
+pub(crate) fn rand(x: i32, y: i32, salt: i32) -> f64 {
     let mut t = (x as u32).wrapping_mul(0x9e37_79b1)
         ^ (y as u32).wrapping_mul(0xb529_7a4d)
         ^ (salt as u32).wrapping_mul(0x68e3_1da4);
@@ -15,7 +15,7 @@ fn rand(x: i32, y: i32, salt: i32) -> f64 {
     t = t.wrapping_mul(0x85eb_ca77);
     f64::from(t ^ (t >> 16)) / f64::from(u32::MAX)
 }
-fn noise(u: f64, v: f64, cycles: i32, seed: i32) -> f64 {
+pub(crate) fn noise(u: f64, v: f64, cycles: i32, seed: i32) -> f64 {
     let x = u * cycles as f64;
     let y = v * cycles as f64;
     let ix = x.floor() as i32;

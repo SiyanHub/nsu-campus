@@ -1,7 +1,8 @@
 import {openBuild,exportFile} from './release-mode.mjs'
 import {profile,landHeight,lawnRelief,westRelief} from '../viewer/grade.js'
 import {readFileSync,writeFileSync} from 'node:fs'
-import {styles,keys,assign,xy,fileData} from './surfaces.mjs'
+import {exposure,daylightFor} from './daylight.mjs'
+import {styles,keys,assign,xy,fileData,stoneMap} from './surfaces.mjs'
 import {ShapeUtils,Vector2} from 'three'
 import {grid,project} from './plan.mjs'
 // Low-frequency chromatic variation is baked into standalone mesh colours.
@@ -96,7 +97,7 @@ function materials(){
   const bytes=fileData(file),b=align(bytes)
   const id=gltf.bufferViews.push({buffer:0,byteOffset:offset,byteLength:bytes.length})-1
   offset+=b.length;buffers.push(b)
-  const source=gltf.images.push({name,bufferView:id,mimeType:'image/jpeg'})-1
+  const source=gltf.images.push({name,bufferView:id,mimeType:bytes[0]===137?'image/png':'image/jpeg'})-1
   return gltf.textures.push({source,sampler:0})-1
  }
  gltf.images=[];gltf.samplers=[{magFilter:9729,minFilter:9987,wrapS:10497,wrapT:10497}];gltf.textures=[]
@@ -116,11 +117,17 @@ function materials(){
  }
  if(surfaces[name]){
   const [stem,scale,strength]=surfaces[name]
-  const index=channel(name+'_ARM',stem+'_arm_1k.jpg')
-  def.normalTexture={index:channel(name+'_Normal',stem+'_nor_gl_1k.jpg'),scale}
+  const generated=name==='Rubble'||name==='Granite'
+  const input=(layer,suffix)=>generated?()=>stoneMap(name==='Rubble',layer):stem+suffix+'_1k.jpg'
+  const index=channel(name+'_ARM',input(2,'_arm'))
+  def.normalTexture={index:channel(name+'_Normal',input(1,'_nor_gl')),scale}
   def.occlusionTexture={index,strength}
   def.pbrMetallicRoughness.metallicRoughnessTexture={index}
   def.pbrMetallicRoughness.roughnessFactor=.94
+ }
+ if(name==='Skylight'){
+  def.alphaMode='BLEND'
+  Object.assign(def.pbrMetallicRoughness,{baseColorFactor:[1,1,1,.22],roughnessFactor:.26})
  }
  gltf.materials.push(def)
  }
@@ -128,9 +135,11 @@ function materials(){
 function flush(){
  if(!m?.pos.length)return
  const {name,pos,col,norm,lo,hi,extras,instances}=m
- const POSITION=attr(new Float32Array(pos),5126,'VEC3',34962,{min:lo.map(Math.fround),max:hi.map(Math.fround)})
- const NORMAL=attr(new Float32Array(norm),5126,'VEC3',34962)
- const COLOR_0=attr(new Uint8Array(col),5121,'VEC4',34962,{normalized:true})
+ const pp=new Float32Array(pos),nn=new Float32Array(norm),cc=new Uint8Array(col)
+ if(m.daylight)exposure(m,pp,nn,cc)
+ const POSITION=attr(pp,5126,'VEC3',34962,{min:lo.map(Math.fround),max:hi.map(Math.fround)})
+ const NORMAL=attr(nn,5126,'VEC3',34962)
+ const COLOR_0=attr(cc,5121,'VEC4',34962,{normalized:true})
  const small=pos.length/3<65535
  let TEXCOORD_0,TANGENT,primitives=[]
  for(const [material,ind] of m.indices){
@@ -156,7 +165,7 @@ function flush(){
 }
 export function group(name,material=0,extras={},instances=null){
  flush()
- m={name,material,extras,instances,indices:new Map(),uv:[],pos:[],norm:[],col:[],lo:[Infinity,Infinity,Infinity],hi:[-Infinity,-Infinity,-Infinity]}
+ m={name,material,extras,instances,daylight:!instances&&daylightFor(name),indices:new Map(),uv:[],pos:[],norm:[],col:[],lo:[Infinity,Infinity,Infinity],hi:[-Infinity,-Infinity,-Infinity]}
 }
 // Clip every ground and road triangle to the same grade changes. Without this
 // split a long road chord could float above terrain or a lawn could hide paving.
@@ -187,7 +196,21 @@ function splitGrade(pts,col){
  for(const part of pieces)for(let i=1;i<part.length-1;i++)face([...part[0]],[...part[i]],[...part[i+1]],col)
  return true
 }
-export function face(a,b,c,col,d,custom){
+function subdivide(a,b,c,d,col,custom){
+ // Long flat walls have too few vertices for the falloff under a roof.
+ // Split only unwarped quads with generated UVs, not measured photo patches.
+ const u=(b[0]-a[0])**2+(b[1]-a[1])**2+(b[2]-a[2])**2
+ const v=(d[0]-a[0])**2+(d[1]-a[1])**2+(d[2]-a[2])**2
+ if(min(u,v)<1.86||max(u,v)<24||u*v<130)return false
+ if(abs(a[0]+c[0]-b[0]-d[0])+abs(a[1]+c[1]-b[1]-d[1])+abs(a[2]+c[2]-b[2]-d[2])>.001)return false
+ const nx=min(30,Math.ceil(sqrt(u)/3.86)),ny=min(30,Math.ceil(sqrt(v)/3.86))
+ const pt=(i,j)=>[0,1,2].map(k=>a[k]+(b[k]-a[k])*i/nx+(d[k]-a[k])*j/ny)
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)
+   face(pt(i,j),pt(i+1,j),pt(i+1,j+1),col,pt(i,j+1),custom,true)
+ return true
+}
+export function face(a,b,c,col,d,custom,sub=false){
+ if(!sub&&m.daylight&&d&&!custom?.uv&&!custom?.norm&&!custom?.tints&&a.groundOffset===undefined&&subdivide(a,b,c,d,col,custom))return
  if(!custom&&a.groundOffset!==undefined&&b.groundOffset!==undefined&&c.groundOffset!==undefined&&(!d||d.groundOffset!==undefined)&&splitGrade(d?[a,b,c,d]:[a,b,c],col))return
  let x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],u=c[0]-a[0],v=c[1]-a[1],w=c[2]-a[2]
  let nx=y*w-z*v,ny=z*u-x*w,nz=x*v-y*u,L=sqrt(nx*nx+ny*ny+nz*nz)

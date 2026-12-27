@@ -30,4 +30,6 @@
 
 [校方分区图](https://www.nsu.edu.cn/HTML/service/article_129.html)、[官方 VR 入口](https://www.nsu.edu.cn/HTML/image/article_207.html)、[校方相册](https://www.nsu.edu.cn/HTML/image/article_201.html)、[校园影像](https://www.nsu.edu.cn/HTML/image/list_49.html)、[2025 年 1 月影像](https://www.nsu.edu.cn/HTML/image/2025/01/article_4131.html)和[2025 年 11 月影像](https://www.nsu.edu.cn/HTML/image/2025/11/article_4421.html)用于识别地标、推算机位、对齐地面和立面。这里只提供相关链接、观察记录和重建结果，原照片、全景与视频的权利归原权利人。校门、出入口、树木、设施与场地可能已改变，资料日期不能代替当前现场复核。
 
+[E5 考点公告及分层示意](https://cec.nsu.edu.cn/2025/2AD9A932-04C6-4301-90B4-FBAD21C45937.html)给出一至三层平面。校方考场只覆盖部分房间，模型据可见屋面和分层图分段推估，无法断定楼层总数。图书馆西侧、南湖教学区和当前各楼用途的参考链接见 [E5 记录](sources/e5-fit.json)、[华天图书馆](sources/library-west.json)、[南湖岸线](sources/lake-classrooms.json)和[校方近期资料索引](sources/current-status.json)。
+
 以上各项许可仅适用于相应来源的材料。

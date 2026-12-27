@@ -7,15 +7,19 @@ import {plant,replaceTrees} from './botany.mjs'
 import {car} from './vehicles.mjs'
 import {inscription} from './gate-hardware.mjs'
 import {curb} from './health-site.mjs'
+import {e5SitePoint,flights,northLandings,westLandings} from './e5-register.mjs'
 const {PI,cos,sin}=Math
 const chalk=0xf3f3e9,asphalt=0x717878,concrete=0xdad5c9
 const street=u=>250-(u-798)/261
-const doorU=[839,910.5,985.4,1050.5]
+const walks=flights.map(({u,width})=>{
+ const [x,v]=e5SitePoint(u,231)
+ return {x,v,width}
+})
 const westRoad=smooth([[778.78,249.65],[778.34,224],[778.34,122.8],[780.12,115.02],[785.18,111.97],[795.3,111.48],[1039,112.42],[1064,115.27],[1074.21,120.75],[1076.41,142.61],[1076.41,237.63],[1078.7,249]],2,false)
 const stations=[]
 const world=q=>loc(...q)
 // Pavement extends under the thresholds. End each walkable centre line
-// half a metre outside the angled facade to leave turning clearance.
+// at a clear landing. The approaches share the 11° wall rotation.
 const lane=(path,width,color,h,usable=path)=>{
  line(path,width,color,h)
  meta.paths.push([width/2,usable.map(world)])
@@ -53,13 +57,32 @@ function road(){
   const at=(x,y)=>[u+sign*x,z+sign*y]
   flat([at(-3,-.184),at(.83,-.184),at(.83,-.818),at(3.45,0),at(.83,.818),at(.83,.184),at(-3,.184)],chalk,.107)
  }
- for(const u of doorU){
-  const x=u-.193,z=231+(u-932)*.00349
-  lane([[x,z+6.78],[x,street(x)-6.09]],7.209,concrete,.102)
-  for(let k=0;k<4;k++)line([[x-3.602,z+7.641+k],[x+3.602,z+7.641+k]],.031,0xa8a295,.108)
+ for(const {x,v,width} of walks){
+  const edge=street(x)-6.09,start=v+6.78
+  lane([[x,start],[x,edge]],width*2,concrete,.102)
+  for(let t=start+.92;t<edge;t+=1.04)
+   line([[x-width,t],[x+width,t]],.036,0xa8a295,.108)
+  const bays=Math.ceil(width/1.2)
+  for(let k=1;k<bays;k++){
+   const u=x-width+2*width*k/bays
+   line([[u,start],[u,edge]],.026,0xbab7b0,.107)
+  }
  }
- for(const z of [152.4,211.14])lane([[778.62,z],[798.11,z]],6.54,concrete,.081,[[778.62,z],[z<180?795.05:795.83,z]])
- for(const u of [852.6,924.55,996.3,1047.2])lane([[u,116.94],[u,131.45]],5.157,concrete,.079,[[u,116.94],[u,129.5+(u-796)*.00349]])
+ for(const [u,v] of westLandings){
+  const [x,z]=e5SitePoint(u,v)
+  lane([[778.62,z],[x+.62,z]],6.54,concrete,.081,[[778.62,z],e5SitePoint(u-2.64,v)])
+ }
+ for(const [u,v] of northLandings){
+  const [x,z]=e5SitePoint(u,v)
+  if(v===131){
+   lane([[x,116.94],[x,z+.5]],5.157,concrete,.079,[[x,116.94],e5SitePoint(u,v-2.84)])
+  }else{
+   // Turn towards the side of the projecting bay instead of crossing it.
+   const left=u<928,wall=left?908:948
+   const mid=e5SitePoint(u,v),end=e5SitePoint(wall+(left?-2.31:2.31),v)
+   lane([[x,116.94],mid,e5SitePoint(wall,v)],4.76,concrete,.079,[[x,116.94],mid,end])
+  }
+ }
 }
 function parking(){
  const l=761.81,r=772.16,t=134.46,n=18,step=5.21
@@ -115,14 +138,14 @@ export function e5Approach(exclude){
  group('E5_plant_supports')
  for(let i=0;i<18;i++){
   const x=803.86+15.13*i,z=street(x)-10.319+.55*sin(i*.66)
-  if(doorU.every(u=>Math.abs(u-x)>7.1))supports(x,z,1.092+.166*sin(i),5.886+.753*sin(5.21*i))
+  if(walks.every(q=>Math.abs(q.x-x)>q.width+3.89))supports(x,z,1.092+.166*sin(i),5.886+.753*sin(5.21*i))
  }
- for(const z of [134.18,166.72,184.36,197.94,223.62])supports(789.863,z,.916,5.654)
+ for(const z of [134.18,166.72,184.36,197.94,223.62])supports(z>=155&&z<=209?787.1:789.86,z,.916,5.654)
  for(let i=0;i<15;i++){
   const u=801.15+i*17.88
-  if([852.6,924.55,996.3,1047.2].every(t=>Math.abs(t-u)>6.66))supports(u,123.652,.962,5.735)
+  if((u<898||u>959)&&northLandings.every(([t])=>Math.abs(t-u)>6.66))supports(u,123.652,.962,5.735)
  }
- for(const x of [820.13,880.74,956.77,1021.53])bollard(x,street(x)-9.216)
+ for(const x of [820.13,880.74,975.76,1023.53])bollard(x,street(x)-9.216)
 }
 // The north side of A1 faces E5 across the 6.5 m road. The tree row and
 // two-panel banners are visible in the counter-shot of the same avenue.
@@ -177,7 +200,7 @@ function avenueDetails(){
  }
  const lawn=(l,r)=>flat([[l,233.289],[r,233.289],[r,street(r)-6.88],[l,street(l)-6.88]],0x87a348,.054)
  let l=797.89
- for(const x of doorU){lawn(l,x-3.883);l=x+3.514}
+ for(const {x,width} of walks){lawn(l,x-width-.29);l=x+width+.29}
  lawn(l,1064.37)
  for(const [x,z] of stations){
   if(z<234)continue
@@ -211,13 +234,13 @@ export function e5Planting(){
  const g=grid.M,s=sin(g.a*PI/180),c=cos(g.a*PI/180)
  replaceTrees((x,z)=>{
   const u=g.u+((x-g.x)*c+(z-g.z)*s)/g.k,v=g.v+((z-g.z)*c-(x-g.x)*s)/g.k
-  return u>760.2&&u<795.5&&v>105&&v<248||u>793&&u<1083&&v>102.5&&v<129.1||
+  return u>760.2&&u<795.5&&v>105&&v<248||u>793&&u<1083&&v>102.5&&v<131.1||
    u>795.5&&u<1069&&v>230.25&&v<249.6||u>1069&&u<1083&&v>112&&v<248||
    v>255.4&&v<264&&(u>806&&u<1009||u>1027&&u<1084.8)
  })
  avenueTrees()
  for(const [u,v,r,h] of stations)plant('Sapling',...project('M',u,v),r,h,u*.42+v)
- for(const u of doorU)for(const x of [-4.71,4.54]){
+ for(const {x:u,width} of walks)for(const x of [-width-1.36,width+1.33]){
   plant('Shrub',...project('M',u+x,234.33),.622,.812,u+x)
   plant('Shrub',...project('M',u+x,235.25),.476,.718,u-x)
  }

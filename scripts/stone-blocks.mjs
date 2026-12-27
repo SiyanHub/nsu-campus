@@ -6,12 +6,15 @@
 import {box,p,quad,pad,face,tone,meta,loc} from './mesh.mjs'
 import {thresholds} from './thresholds.mjs'
 import {projectQuad} from './court.mjs'
+import {lakeClassrooms,lakeRidge} from './lake-classrooms.mjs'
 const blocks={
  B2:[13,1,0],B5:[9.4,1,0],B3:[34,-1,1],B6:[39,-1,1],
  C2:[28,-1,2],C5:[27,-1,2],C7:[26,-1,2],C3:[33,1,3],C6:[30,1,3],C8:[28,1,3]
 }
 export const stoneStudy=id=>!!blocks[id]
-export const stoneNote=id=>stoneStudy(id)?
+const lakePair=id=>id==='C5'||id==='C7'
+export const stoneNote=id=>lakePair(id)?
+ '北面依南湖影像细化挑檐、幕墙和'+(id==='C7'?'红色':'灰色')+'弧墙。开窗和层高按画面比例推估，入口与现状待核。':stoneStudy(id)?
  '屋面分界按影像估计。'+(id==='B5'?'临湖侧大挑檐参考南湖山景图，照片楼号仍待核。':'')+
  '楼梯、方形开孔与玻璃幕墙参考校方建筑相册的同类建筑。门前铺装和连接路径按模型推估，入口方向待核。':''
 const gray=0x9d9a86,clay=0xbcae99,dark=0x373f49,ink=0x262d3a
@@ -30,121 +33,126 @@ export function stoneCollege(q,y){
  const screen=(u0,v0,u1,v1,h,k,col)=>quad(at(u0,v0,h),at(u0,v0,k),at(u1,v1,k),at(u1,v1,h),col)
  const main=(u,h,d)=>at(u,D+d,h)
  const plate=(fn,a,c,l,h,d,t)=>quad(fn(a,l,d),fn(a,h,d),fn(c,h,d),fn(c,l,d),t)
- const roofTop=high+(type===0?3.83:2.96)
+ const roofTop=lakePair(q.id)?lakeRidge(q.id):high+(type===0?3.83:2.96)
  const limb=type===0?7.4:type===1?9.6:10.9
  const rearWidth=min(ridge-.9,10.5)
  const lo=type===1?8:6,hi=L-limb
  pad(x-1.8,z-1.8,r+1.8,b+1.8,0xd2c7af,.045)
  // Recess the end of the service strip by the stair rather than hiding the
  // stair flights in a solid box. The exterior walls remain the collision limit.
- fill(0,rearWidth,L,D,-1.8,high,gray)
+ const north=lakePair(q.id)
+ fill(0,rearWidth,L,north?ridge-.52:D,-1.8,high,gray)
  fill(0,0,L-16.6,rearWidth,-1.86,high-.47,type===0?dark:clay)
  fill(L-16.6,0,L,rearWidth,-1.4,.13,0x99978c)
- fill(0,D-.08,L,D+.15,-1.08,.43,0x756e64)
- // Main window. Reflecting glass varies according to the surrounding trees.
- const opening=type===3?3.5:3.82
- const end=high-.13
- const frontage=type===0?0x465468:0x606872
- fill(lo-1,D,hi+.7,D+.33,opening-.67,end+.2,frontage)
- const spans=Math.round((hi-lo)/3.84)
- for(let i=0;i<spans;i++){
-  let l=lo+(hi-lo)*i/spans,c=lo+(hi-lo)*(i+1)/spans
-  for(let j=1;j<n;j++){
-   const base=opening+(j-1)*(end-opening)/(n-1),h=opening+j*(end-opening)/(n-1)
-   const glass=[0x487182,0x325c70,0x355c75,0x739ca9,0x3c5b6a][(i*5+j+Math.floor(i/2))%5]
-   plate(main,l,c,base,h,.375,glass)
-   plate(main,l,c,base+.25,h-.47,.411,glass)
-   if(j>1)fill(l,D+.32,c,D+1.05,base-.215,base+.03,dark)
-   for(let k of [.59,.78])plate(main,l,c,base+k*(h-base),base+k*(h-base)+.066,.483,steel)
-   plate(main,l,c,base,base+.117,.474,ink)
-  }
-  fill(l,D+.332,l+.11,D+.60,opening-.04,end+.03,alu)
-  if(i%4===0)fill(l,D+.615,l+.076,D+.667,opening+.5,end-.3,ink)
- }
- for(const u of [lo-1.2,hi+.58]){
-  fill(u,D-.4,u+1.03,D+1.12,.34,end+.78,type===2?gray:0x454650)
-  for(let j=0;j<n;j++)fill(u-.02,D+1.12,u+1.1,D+1.23,j*3.82+.37,j*3.82+.405,0x989997)
- }
- fill(lo-.5,D+.33,hi+.74,D+1.04,opening-.64,opening,dark)
- // Ground-storey ribbon divided into two panes, glass doors and a narrow sill.
- for(let i=0;i<spans;i++){
-  let l=lo+(hi-lo)*i/spans,c=lo+(hi-lo)*(i+1)/spans
-  const door=i>=Math.floor(spans*.58)&&i<Math.floor(spans*.58)+3
-  const h=door?.11:.81
-  if(door){
-   projectQuad(main,l,c,.11,opening-.69,.239,[[1014,810],[1100,809],[1102,1027],[1018,1026]],2,3,0xf7f7f7,19,1620,1080)
-   fill(l,D+.25,l+.092,D+.43,.07,opening-.7,alu)
-   fill(l-.06,D+.29,c+.06,D+.42,2.19,2.26,alu)
-   if(i===Math.floor(spans*.58)+1){
-    for(let v of [-.17,.18])fill(l+v,D+.43,l+v+.051,D+.61,1.05,1.92,steel)
-   }
-  }else if(i%2===0){
-   const left=l+.62
-   plate(main,left,c-.64,.57,2.87,.211,ink)
-   plate(main,left+.087,c-.731,.68,2.77,.239,0x3c5b6a)
-   plate(main,left,c-.52,2.11,2.18,.269,alu)
-  }
- }
- const width=(hi-lo)/spans
- thresholds(q.id,xy,D,lo+(Math.floor(spans*.58)+1.5)*width,width*3)
- // A folded metal roof over the glazed side. The adjoining thin masonry
- // spine projects beyond the end walls with a true square aperture.
- const roof=(u,t,h=0)=>at(u,ridge+.5+(D-ridge+2.9)*t,roofTop-.65+(high-roofTop+1.17)*t+h)
  fill(-.5,0,L-15.3,rearWidth,high-.47,high-.29,0x666d72)
  fill(.13,.08,L-16.7,.53,high-.43,high+.4,0x83796d)
+ const spans=Math.round((hi-lo)/3.84)
+ const width=(hi-lo)/spans
  const cap=lake?3.08:q.id==='C7'?1.64:4.52
- const jamb=Math.min(.69,cap*.222),post=Math.min(1.03,cap*.234)
- const piece=(a,b,h,k)=>fill(a,ridge-.52,b,ridge+.5,h,k,gray)
- piece(0,L,-.85,roofTop)
- for(let [u,dir] of [[0,-1],[L,1]]){
-  meta.obstacles.push({id:q.id,feature:'screen',pts:[[u,ridge-.52],[u,ridge+.5],[u+cap*dir,ridge+.5],[u+cap*dir,ridge-.52]].map(c=>loc(...xy(...c)))})
-  piece(u,u+cap*dir,-.85,roofTop-4.11)
-  piece(u,u+cap*dir,roofTop-2.36,roofTop)
-  piece(u,u+jamb*dir,roofTop-4.11,roofTop-2.36)
-  piece(u+dir*(cap-post),u+dir*cap,roofTop-4.11,roofTop-2.36)
-  const a=u+dir*jamb,c=u+dir*(cap-post)
-  for(const t of [-1,1]){
-   const p1=at(a,ridge,roofTop-3.245+.81*t),p2=at(c,ridge,roofTop-3.245-.81*t)
-   quad(p1,[p1[0],p1[1]+.059,p1[2]],[p2[0],p2[1]+.059,p2[2]],p2,steel)
+ const center=lo+(Math.floor(spans*.58)+1.5)*width,doorWidth=width*3
+ if(north)lakeClassrooms({id:q.id,y,at,fill,plate,main,xy,L,D,ridge,roofTop,cap,center,doorWidth})
+ else {
+  fill(0,D-.08,L,D+.15,-1.08,.43,0x756e64)
+  // Main window. Reflecting glass varies according to the surrounding trees.
+  const opening=type===3?3.5:3.82
+  const end=high-.13
+  const frontage=type===0?0x465468:0x606872
+  fill(lo-1,D,hi+.7,D+.33,opening-.67,end+.2,frontage)
+  for(let i=0;i<spans;i++){
+   let l=lo+(hi-lo)*i/spans,c=lo+(hi-lo)*(i+1)/spans
+   for(let j=1;j<n;j++){
+    const base=opening+(j-1)*(end-opening)/(n-1),h=opening+j*(end-opening)/(n-1)
+    const glass=[0x487182,0x325c70,0x355c75,0x739ca9,0x3c5b6a][(i*5+j+Math.floor(i/2))%5]
+    plate(main,l,c,base,h,.375,glass)
+    plate(main,l,c,base+.25,h-.47,.411,glass)
+    if(j>1)fill(l,D+.32,c,D+1.05,base-.215,base+.03,dark)
+    for(let k of [.59,.78])plate(main,l,c,base+k*(h-base),base+k*(h-base)+.066,.483,steel)
+    plate(main,l,c,base,base+.117,.474,ink)
+   }
+   fill(l,D+.332,l+.11,D+.60,opening-.04,end+.03,alu)
+   if(i%4===0)fill(l,D+.615,l+.076,D+.667,opening+.5,end-.3,ink)
   }
-  fill(u-dir*1.73,rearWidth-.09,u+dir*.28,ridge+2.3,high-.28,roofTop-2.17,gray)
- }
- fill(-cap-.12,ridge-.57,L+cap+.12,ridge+.61,roofTop,roofTop+.121,0x999a9c)
- const e0=lo-2.1,e1=hi+2.2
- for(let h of [-.32,0])quad(roof(e0,0,h),roof(e0,1,h),roof(e1,1,h),roof(e1,0,h),h?0x3a3734:0x535355)
- for(let u of [e0,e1])quad(roof(u,0),roof(u,1),roof(u,1,-.32),roof(u,0,-.32),0x2f3437)
- for(let u=e0;u<e1;u+=1.32)quad(roof(u,0,.035),roof(u,1,.035),roof(u+.053,1,.035),roof(u+.053,0,.035),0x777779)
- quad(roof(e0,1),roof(e1,1),roof(e1,1,-.32),roof(e0,1,-.32),0x383839)
- for(let u of [lo,hi]){
-  const start=roof(u,0,-.09),end=roof(u,1,-.12)
-  face(start,end,at(u,ridge+.5,high-.07),bronze)
-  face(at(u,D,high-.07),end,at(u,ridge+.5,high-.07),bronze)
- }
- fill(lo-1,ridge+.56,hi+1,D,high-.01,high+.42,0x4e5151)
-
- // Two end faces. The high, narrow window immediately beside the stone
- // wall reads as a vertical strip in the archive view.
- for(const [u,dir]of [[0,-1],[L,1]]){
-  const side=(v,h,d)=>at(u+dir*d,v,h)
-  const k=ridge+1.1
-  const width=D-ridge-2.55
-  plate(side,k,D-.31,.35,high-.05,.185,dark)
-  const narrow=min(5.81,width*.21)
-  for(let j=0;j<n;j++){
-   const h=j*3.82
-   plate(side,k+.2,k+narrow,h+.35,h+3.83,.21,0x487182)
-   for(let v of [k+.1,k+narrow/2,k+narrow])plate(side,v,v+.105,h+.24,h+3.83,.33,alu)
-   for(let y of [h+.25,h+2.23])plate(side,k+.1,k+narrow+.1,y,y+.059,.34,steel)
-   for(let i=0;i<3;i++){
-    const v=k+narrow+1.42+(width-narrow-2.61)/3*i
-    const r=v+(width-narrow-2.61)/3-.26
-    plate(side,v,r,h+1.43,h+2.22,.25,0x202e35)
-    plate(side,v+.094,r-.062,h+1.5,h+2.15,.32,0x739ca9)
-    plate(side,v+(r-v)*.6,v+(r-v)*.6+.073,h+1.5,h+2.2,.38,steel)
+  for(const u of [lo-1.2,hi+.58]){
+   fill(u,D-.4,u+1.03,D+1.12,.34,end+.78,type===2?gray:0x454650)
+   for(let j=0;j<n;j++)fill(u-.02,D+1.12,u+1.1,D+1.23,j*3.82+.37,j*3.82+.405,0x989997)
+  }
+  fill(lo-.5,D+.33,hi+.74,D+1.04,opening-.64,opening,dark)
+  // Ground-storey ribbon divided into two panes, glass doors and a narrow sill.
+  for(let i=0;i<spans;i++){
+   let l=lo+(hi-lo)*i/spans,c=lo+(hi-lo)*(i+1)/spans
+   const door=i>=Math.floor(spans*.58)&&i<Math.floor(spans*.58)+3
+   const h=door?.11:.81
+   if(door){
+    projectQuad(main,l,c,.11,opening-.69,.239,[[1014,810],[1100,809],[1102,1027],[1018,1026]],2,3,0xf7f7f7,19,1620,1080)
+    fill(l,D+.25,l+.092,D+.43,.07,opening-.7,alu)
+    fill(l-.06,D+.29,c+.06,D+.42,2.19,2.26,alu)
+    if(i===Math.floor(spans*.58)+1){
+     for(let v of [-.17,.18])fill(l+v,D+.43,l+v+.051,D+.61,1.05,1.92,steel)
+    }
+   }else if(i%2===0){
+    const left=l+.62
+    plate(main,left,c-.64,.57,2.87,.211,ink)
+    plate(main,left+.087,c-.731,.68,2.77,.239,0x3c5b6a)
+    plate(main,left,c-.52,2.11,2.18,.269,alu)
    }
   }
-  for(let j=1;j<n;j++)plate(side,k+narrow,D-.31,j*3.82,j*3.82+.023,.233,steel)
+  // A folded metal roof over the glazed side. The adjoining thin masonry
+  // spine projects beyond the end walls with a true square aperture.
+  const roof=(u,t,h=0)=>at(u,ridge+.5+(D-ridge+2.9)*t,roofTop-.65+(high-roofTop+1.17)*t+h)
+  const jamb=Math.min(.69,cap*.222),post=Math.min(1.03,cap*.234)
+  const piece=(a,b,h,k)=>fill(a,ridge-.52,b,ridge+.5,h,k,gray)
+  piece(0,L,-.85,roofTop)
+  for(let [u,dir] of [[0,-1],[L,1]]){
+   meta.obstacles.push({id:q.id,feature:'screen',pts:[[u,ridge-.52],[u,ridge+.5],[u+cap*dir,ridge+.5],[u+cap*dir,ridge-.52]].map(c=>loc(...xy(...c)))})
+   piece(u,u+cap*dir,-.85,roofTop-4.11)
+   piece(u,u+cap*dir,roofTop-2.36,roofTop)
+   piece(u,u+jamb*dir,roofTop-4.11,roofTop-2.36)
+   piece(u+dir*(cap-post),u+dir*cap,roofTop-4.11,roofTop-2.36)
+   const a=u+dir*jamb,c=u+dir*(cap-post)
+   for(const t of [-1,1]){
+    const p1=at(a,ridge,roofTop-3.245+.81*t),p2=at(c,ridge,roofTop-3.245-.81*t)
+    quad(p1,[p1[0],p1[1]+.059,p1[2]],[p2[0],p2[1]+.059,p2[2]],p2,steel)
+   }
+   fill(u-dir*1.73,rearWidth-.09,u+dir*.28,ridge+2.3,high-.28,roofTop-2.17,gray)
+  }
+  fill(-cap-.12,ridge-.57,L+cap+.12,ridge+.61,roofTop,roofTop+.121,0x999a9c)
+  const e0=lo-2.1,e1=hi+2.2
+  for(let h of [-.32,0])quad(roof(e0,0,h),roof(e0,1,h),roof(e1,1,h),roof(e1,0,h),h?0x3a3734:0x535355)
+  for(let u of [e0,e1])quad(roof(u,0),roof(u,1),roof(u,1,-.32),roof(u,0,-.32),0x2f3437)
+  for(let u=e0;u<e1;u+=1.32)quad(roof(u,0,.035),roof(u,1,.035),roof(u+.053,1,.035),roof(u+.053,0,.035),0x777779)
+  quad(roof(e0,1),roof(e1,1),roof(e1,1,-.32),roof(e0,1,-.32),0x383839)
+  for(let u of [lo,hi]){
+   const start=roof(u,0,-.09),end=roof(u,1,-.12)
+   face(start,end,at(u,ridge+.5,high-.07),bronze)
+   face(at(u,D,high-.07),end,at(u,ridge+.5,high-.07),bronze)
+  }
+  fill(lo-1,ridge+.56,hi+1,D,high-.01,high+.42,0x4e5151)
+
+  // Two end faces. The high, narrow window immediately beside the stone
+  // wall reads as a vertical strip in the archive view.
+  for(const [u,dir]of [[0,-1],[L,1]]){
+   const side=(v,h,d)=>at(u+dir*d,v,h)
+   const k=ridge+1.1
+   const width=D-ridge-2.55
+   plate(side,k,D-.31,.35,high-.05,.185,dark)
+   const narrow=min(5.81,width*.21)
+   for(let j=0;j<n;j++){
+    const h=j*3.82
+    plate(side,k+.2,k+narrow,h+.35,h+3.83,.21,0x487182)
+    for(let v of [k+.1,k+narrow/2,k+narrow])plate(side,v,v+.105,h+.24,h+3.83,.33,alu)
+    for(let y of [h+.25,h+2.23])plate(side,k+.1,k+narrow+.1,y,y+.059,.34,steel)
+    for(let i=0;i<3;i++){
+     const v=k+narrow+1.42+(width-narrow-2.61)/3*i
+     const r=v+(width-narrow-2.61)/3-.26
+     plate(side,v,r,h+1.43,h+2.22,.25,0x202e35)
+     plate(side,v+.094,r-.062,h+1.5,h+2.15,.32,0x739ca9)
+     plate(side,v+(r-v)*.6,v+(r-v)*.6+.073,h+1.5,h+2.2,.38,steel)
+    }
+   }
+   for(let j=1;j<n;j++)plate(side,k+narrow,D-.31,j*3.82,j*3.82+.023,.233,steel)
+  }
  }
+ thresholds(q.id,xy,D,center,doorWidth)
  if(q.id==='C5'){
   c5Corner({at,fill,plate,L,D,ridge,high,roofTop,xy})
   return y+roofTop+.121

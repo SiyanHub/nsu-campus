@@ -7,6 +7,7 @@ const {hypot,min,max}=Math
 // The canopy scattering mask should stay independent of the collision
 // details at stair edges. Preserve the clear space under the entire arch.
 const planting=new WeakMap()
+export function omitStairFromScatter(q){planting.set(q,null)}
 export function plantingAreas(){
  return meta.obstacles.map(q=>planting.has(q)?planting.get(q):q.pts).filter(Boolean)
 }
@@ -39,12 +40,12 @@ export function courtStairs(Y,obstacle){
  // The A4 aerial shows paving up to the glass, not a drop after the top step.
  steps('A4',Y,(u,v)=>[510.14-u,417-v],45,36.59,5,.667,.43)
  obstacle(rect(470.9,373,474.38,412),'A4')
- planting.set(meta.obstacles.at(-1),null)
+ omitStairFromScatter(meta.obstacles.at(-1))
  for(let v of [371.81,416.61]){
   box(473.64,v,507.31,v+.56,Y-.75,Y+.584,0x9d9a86)
   box(473.61,v-.035,507.34,v+.61,Y+.545,Y+.615,0xb6ada0)
   obstacle(rect(473.64,v,507.31,v+.56),'A4')
-  planting.set(meta.obstacles.at(-1),null)
+  omitStairFromScatter(meta.obstacles.at(-1))
  }
 }
 export function archStairs(Y){

@@ -190,7 +190,7 @@ async function init(){
  if(!o.isMesh)return
  const name=o.material.name
  o.material=mats.get(name)
- o.castShadow=['Steel','Brass','BananaSkin','Campus','Glass','Granite','Limestone','Plaster','Rubble','Shingle'].includes(name)||name.startsWith('Nsu')||item.name==='Nearby_buildings_context'
+ o.castShadow=['Steel','Brass','BananaSkin','Campus','Glass','Granite','Limestone','Plaster','Limewash','Rubble','Shingle'].includes(name)||name.startsWith('Nsu')||item.name==='Nearby_buildings_context'
  o.receiveShadow=true;o.geometry.computeBoundingBox()
  })
  scene.add(model);stage('正在载入地形和步行路线');await mountains(scene,data,geo,trees)

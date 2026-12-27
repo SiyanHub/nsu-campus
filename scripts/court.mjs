@@ -2,6 +2,7 @@
 // the original frame with a projective map instead of affine UVs on each wall.
 import {p,box,quad,face,meta,loc,rect,ground,post,tone,mix} from './mesh.mjs'
 const red=0x861e25,stone=0x9d9a86,plaster=0xf6f3e9,wood=0x67292a
+import {raisedStone} from './ashlar.mjs'
 import {stonePier} from './red-bridge.mjs'
 import {keys} from './surfaces.mjs'
 export {redBridge} from './red-bridge.mjs'
@@ -148,21 +149,10 @@ export function courtDoor(y,roof){
  for(let [a,b,H] of [[445.2,446.49,11.76],[447.38,449.63,12.05]]){
   box(759.75,a,777,b,y-1.1,y+H,0xb09b7d)
   box(759.63,a-.09,777.09,b+.094,y+H-.05,y+H+.07,0xb6a080)
-  const fn=(x,h,d)=>p(x,b+d,y+h)
-  // Sample only unobstructed stone. The wider archive patch also
-  // contained a diagonal eave that appeared twice on the masonry.
-  const sample=[[178,690],[264,706],[223,862],[139,852]]
-  const side=(z,h,d)=>p(777+d,z,y+h)
-  if(openBuild){
-   projectQuad(fn,762,777,.12,H-.015,.018,sample)
-   projectQuad(side,a,b,.12,H-.05,.019,sample)
-  }else for(let j=0;j<3;j++){
-   const h=.12+(H-.17)*j/3,k=.12+(H-.17)*(j+1)/3
-   for(let x=762;x<777;x+=5)projectQuad(fn,x,x+5,h,k,.018,sample,3,4,0xf4ece4)
-   const ratio=(b-a)/5
-   const lerp=(a,b)=>a.map((q,i)=>mix(q,b[i],ratio))
-   projectQuad(side,a,b,h,k,.019,[sample[0],lerp(sample[0],sample[1]),lerp(sample[3],sample[2]),sample[3]],2,4)
-  }
+  const key=a<446?4:9
+  raisedStone((s,h,d)=>p(759.75+2*s,b+d*2,y+h),8.625,H-.024,key)
+  raisedStone((s,h,d)=>p(777+d*2,b-2*s,y+h),(b-a)*.5,H-.024,key+1)
+  raisedStone((s,h,d)=>p(777-2*s,a-d*2,y+h),8.625,H-.024,key+2)
   block('A3 masonry',760,a,777,b)
  }
  box(775.38,446.21,776,447.51,y+.76,y+11.35,0x404340)

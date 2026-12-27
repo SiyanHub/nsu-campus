@@ -1,10 +1,9 @@
-// A11. The east entrance is named in the university's 30 June drill report.
+// A11. The east entry and folded canopy retain their independent camera fit.
 // https://lib.nsu.edu.cn/2026/51F52911-BD80-4E4B-8621-731234663993.html
-// Door, wings and the folded canopy use the frame fitted to environment
-// photos 03_b and 04_b. A conventional glass door is inferred at the west
-// recess from the separate reference to the west desk below. The side
-// elevations, atrium, heights and exact paving layout are estimates.
-// https://lib.nsu.edu.cn/2026/6F73D7AE-8C4A-4A71-A2B0-A4BE42CC8054.html
+// The west recess and the upper-level void use the school floor diagrams
+// and library views listed in sources/library-west.json. Dimensions are estimates.
+import {westDoor,southWest,westRoof,westLibraryPlanting} from './library-west.mjs'
+import {courtBox,libraryCourt} from './library-court.mjs'
 import {box,p,post,rect,loc,meta,quad,ground,face,tone,flat,line} from './mesh.mjs'
 import {keys} from './surfaces.mjs'
 import {project} from './plan.mjs'
@@ -33,24 +32,6 @@ function stoneBlock(x,z,r,b,h,k){
  wall(x,b,x,z,b/repeat,z/repeat)
  quad(p(x,z,k),p(x,b,k),p(r,b,k),p(r,z,k),0xcdcbc3)
  quad(p(x,z,h),p(r,z,h),p(r,b,h),p(x,b,h),0xa8a69e)
-}
-
-function westDoor(build,floor){
- const lift=ground(190.3,156.95)+.104-floor
- const block=(x,z,r,b,h,k,col)=>build(x,z,r,b,h+lift,k+lift,col)
- const frame=0x2b3031
- block(190.35,151.12,191.18,162.97,-.35,3.86,frame)
- for(let j=0;j<4;j++){
-  const a=151.37+2.86*j,b=a+2.7
-  block(190.275,a,190.36,b,.045,2.87,0x335061)
-  block(190.276,a,190.36,b,2.96,3.68,0x4a6774)
- }
- for(const v of [156.71,157.26])block(190.04,v,190.36,v+.085,.94,1.66,0xb2b7b8)
- block(187.64,149.7,191.32,164.42,3.85,4.07,frame)
- block(187.5,149.62,191.36,164.51,4.07,4.16,edge)
- for(const v of [151.23,162.81])block(187.91,v,190.73,v+.29,3.69,3.87,frame)
- const apron=[[174.7,144.2],[191.28,144.2],[191.28,169.3],[174.7,169.3]]
- flat(apron,0xd7cebc,.103)
 }
 
 // A shallow view into the vestibule. The public edition uses an abstract
@@ -291,9 +272,18 @@ export function library(q,base,title){
   else box(a,t,u,v,floor+l,floor+h,col)
  }
  const front=(l,r,d,f,h,k,col)=>block(door+d,c-r,door+f,c-l,h,k,col)
- const slab=(x,z,r,b,h,top=.46)=>{
-  block(x,z,r,b,-1.89,h-top,stone)
-  block(x+.16,z+.16,r-.16,b-.16,h-top,h-top+.06,0x918f89)
+ const slab=(x,z,r,b,h,top=.46,withCourt=false)=>{
+  // The outline, returns and original datum stay fixed. Only the middle
+  // volume below the skylight is removed from the main roof plate.
+  const strip=(a,v,u,t)=>{
+   block(a,v,u,t,-1.89,h-top,stone)
+   block(max(a,x+.16),max(v,z+.16),min(u,r-.16),min(t,b-.16),h-top,h-top+.06,0x918f89)
+  }
+  if(withCourt){
+   const [l,n,m,s]=courtBox
+   strip(x,z,r,n);strip(x,s,r,b)
+   strip(x,n,l,s);strip(m,n,r,s)
+  }else strip(x,z,r,b)
   for(let [a,v,i,j] of [[x,z,r,z+.47],[x,b-.47,r,b],[x,z,x+.47,b],[r-.47,z,r,b]]){
    block(a,v,i,j,h-top-.063,h-.05,stone)
    block(a-.028,v-.028,i+.028,j+.028,h-.05,h+.04,edge)
@@ -302,7 +292,7 @@ export function library(q,base,title){
  const parts=q.rects
  for(let i of [0,1,2,3,4,6,7]){
   const [x,z,r,b]=parts[i]
-  slab(x,z,r,b,i<3?R:H)
+  slab(x,z,r,b,i<3?R:H,.46,i===0)
  }
  // Neutral breaks along the north and south walls. The number of bays is
  // estimated by the external piers. No readable signs were invented here.
@@ -311,7 +301,8 @@ export function library(q,base,title){
   const wall=(l,r,a,b,h,k,m)=>block(l,edgeZ+side*a,r,edgeZ+side*b,h,k,m)
   wall(191.5,336.76,0,.29,-1.33,.34,plinth)
   wall(336.76,373.43,.03,.27,-1.36,.29,plinth)
-  for(let i=0;i<12;i++){
+  if(side>0)southWest(block,wall,floor,R)
+  for(let i=side>0?8:0;i<12;i++){
    const u=193.4+11.88*i
    wall(u,u+3.74,-.09,1.88,-1.4,R-.086,stone)
    wall(u-.12,u+3.86,-.1,2.06,R-.09,R+.048,edge)
@@ -334,25 +325,13 @@ export function library(q,base,title){
    }
   }
  }
- block(191,141.5,191.57,172,.47,15.84,glazing)
- for(let i=0;i<=9;i++)block(190.65,141.48+3.383*i,191.13,141.69+3.383*i,.31,16.01,edge)
- for(let j=0;j<=8;j++)block(190.73,141.36,191.06,172.25,.39+j*1.924,.5+j*1.924,metal)
  westDoor(block,floor)
- // Long glazed lantern with a slight twin fall and ventilators on the flat roof.
- block(220,133,290.36,180.5,R-.44,R+.59,0x707572)
+ westRoof(block,floor,R)
+ libraryCourt(floor,R)
  for(let side of [-1,1]){
-  const glass=(u,z,k=0)=>p(u,156.75+side*z,floor+R+1.86-.054*z+k)
-  for(let i=0;i<18;i++){
-   const a=220.08+i*3.89,b=a+3.89
-   quad(glass(a,0),glass(b,0),glass(b,23.74),glass(a,23.74),i%2?0x548096:0x517582)
-   quad(glass(a,0,.054),glass(a+.167,0,.054),glass(a+.167,23.74,.054),glass(a,23.74,.054),0xb2c5cd)
-  }
-  for(let j=0;j<5;j++){
-   const v=j*5.88
-   quad(glass(220.1,v,.081),glass(290.1,v,.081),glass(290.1,v+.124,.081),glass(220.1,v+.124,.081),0xacb8bb)
-  }
-  for(let u of [220,290.31])face(glass(u,0),glass(u,23.75),glass(u,0,-1.282),0x777d7f)
   for(let j=0;j<6;j++){
+   // The south-west bay in the A10 aerial has low roof cover here.
+   if(side>0&&j===0)continue
    const v=c+side*48,u=201.23+21.85*j
    block(u,v-2.89,u+6.75,v+2.89,R-.31,R+1.02,0xced1d2)
    block(u-.118,v-2.99,u+6.93,v+3,R+1.02,R+1.12,edge)
@@ -463,6 +442,7 @@ const approach=[
  ['Canopy',380.4,188.8,2.48,7.37],['Grove',405.2,210.5,4.84,12.71]
 ]
 export function libraryPlanting(clear){
+ westLibraryPlanting()
  for(const [tree,u,v,r,h] of approach){
   const [x,z]=project('M',u,v)
   if(!clear(x,z,.59)||meta.plants.some(([a,b])=>Math.hypot(x-a,z-b)<Math.max(2.56,r*.93)))continue

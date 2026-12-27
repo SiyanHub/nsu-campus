@@ -100,7 +100,7 @@ export function activityGround(){
  group('F12_forecourt_details')
  board()
  grasses()
- const lamp=siteFrame('F',718.6,143.19)
+ const lamp=siteFrame('F',715.15,140.14)
  lamp.post(0,0,.061,.01,3.08,0xbac0be,paint.steel)
  lamp.column(0,0,.276,.231,2.841,3.284,0xd9dad2)
  lamp.column(0,0,.318,.267,3.284,3.339,0x8a8d88)

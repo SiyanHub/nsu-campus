@@ -201,9 +201,20 @@ function lamps(q,lines){
  for(let [u,v,r,b]of lines){
  let l=hypot(u-r,v-b)
  for(let i=8;i<l;i+=46){
- const t=(q==='M'&&u===1273&&v+i===640?i-15:i)/l
- let [x,z]=projectPoint(q,mix(u,r,t),mix(v,b,t))
- if(blocked.some(f=>f(x,z,.5)))continue
+ // A regular pole interval sometimes lands on a crossing. Slide that
+ // one foundation along the verge, keeping the light and stem together.
+ const station=q==='M'&&u===1273&&v+i===640?i-15:i
+ let site
+ for(const d of [0,3,-3,6,-6,9,-9,12,-12]){
+  const t=(station+d)/l
+  if(t<0||t>1)continue
+  const [x,z]=projectPoint(q,mix(u,r,t),mix(v,b,t))
+  if(blocked.some(f=>f(x,z,.5)))continue
+  if(paths.some(([a,b,w])=>dist(x,z,a,b)<min(w+.19,1.76)**2))continue
+  site=[x,z];break
+ }
+ if(!site)continue
+ const [x,z]=site
  let y=ground(x,z)
  meta.plants.push([x,z]);post(x,z,.088,y,y+3.61,0x484d4e,6,.059)
  post(x,z,.28,y+3.58,y+3.94,0xffe9ac,6,.37)
