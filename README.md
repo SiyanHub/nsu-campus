@@ -6,9 +6,9 @@
 
 ## 直接下载
 
-[浏览器离线包](https://github.com/SiyanHub/nsu-campus/releases/download/v0.4.0-preview.1/NSU-browser.zip) · [通用 GLB 模型](https://github.com/SiyanHub/nsu-campus/releases/download/v0.4.0-preview.1/NSU-GLB.zip) · [版本记录和校验值](https://github.com/SiyanHub/nsu-campus/releases/tag/v0.4.0-preview.1)
+[浏览器离线包](https://github.com/SiyanHub/nsu-campus/releases/download/v0.4.0-preview.2/NSU-browser.zip) · [通用 GLB 模型](https://github.com/SiyanHub/nsu-campus/releases/download/v0.4.0-preview.2/NSU-GLB.zip) · [版本记录和校验值](https://github.com/SiyanHub/nsu-campus/releases/tag/v0.4.0-preview.2)
 
-下载浏览器包后先解压，双击 `index.html` 即可进入校园。下载包来自对应的预览版提交。主分支仍在根据公开资料补充细节，如需最新模型可按下方步骤构建。
+解压浏览器包后双击 `index.html`，从情人坡步行出发。按 `E` 可以随时俯瞰，从空中再按一次返回原来的落脚点。下载包来自对应的预览版提交。主分支仍在根据公开资料补充细节，如需最新模型可按下方步骤构建。
 
 ## 从源码构建
 
