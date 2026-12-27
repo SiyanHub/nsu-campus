@@ -7,7 +7,7 @@
     "build:wasm": "python scripts/kernel.py --test",
     "test": "node scripts/check-core.mjs",
     "build": "node scripts/build.mjs --open",
-    "verify": "node scripts/verify.mjs --open && node scripts/check-open.mjs && node scripts/fence-test.mjs --open",
+    "verify": "node scripts/verify.mjs --open && node scripts/check-open.mjs && node scripts/fence-test.mjs --open && node scripts/mound-test.mjs --open && node scripts/lakewalk-test.mjs --open && node scripts/approach-test.mjs --open",
     "test:browser": "node scripts/control-test.mjs web/index.html && node scripts/f12-walk.mjs --open",
     "render:posters": "node scripts/render-posters.mjs",
     "perf": "node scripts/perf.mjs runtime 1600 900 chrome web/index.html 4"

@@ -1,4 +1,5 @@
 // Courtyard and garden details, using the campus metre grid. The placements are indicative.
+import {softShore,southLanterns} from './pond-edge.mjs'
 import {nearLotus} from './lotus-bed.mjs'
 import {sedges} from './margins.mjs'
 import {group,meta,ground,use,loc,p,g,plane,inPoly,quad,face,tone,pad,box,post,ellipse,flat,band,line,PI,cos,sin,mix,min,max} from './mesh.mjs'
@@ -62,6 +63,7 @@ export function details(){
  group('Shore_stone_'+j)
  let pts=meta.water[j]
  for(let i=0;i<pts.length;i++){
+ if(j===1&&i>=7&&i<54)continue
  const a=pts[i],b=pts[(i+1)%pts.length]
  const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(d/.62)
  for(let k=0;k<n;k++){
@@ -70,12 +72,13 @@ export function details(){
  const u=x-(b[1]-a[1])*s/d,v=z+(b[0]-a[0])*s/d
  // Two rings have opposite winding. Uneven boulders sit toward
  // the water and the smaller profiles leave openings for grass.
- const shelf=.137+.126*cos(i*.62+k*.8)
- boulder(u,v,ground(u,v)-shelf,min(.89,r))
+ const shelf=.205+.165*cos(i*.62+k*.8)
+ const size=min(.76,r)*(.84+.16*sin(1.61*i+k*.91))
+ boulder(u,v,Math.max(meta.lakeLevels[j]-.03,ground(u,v)-shelf),size)
  }
  }
  }
- sedges();use('M');lotusBorders();group('Potted_cycads')
+ softShore();southLanterns();sedges();use('M');lotusBorders();group('Potted_cycads')
  for(let [x,z,s]of [[834.84,309.69,.83],[834.84,324.31,.84],[802.5,466,1.07],[802.3,486,1.15],[771.4,378.8,.88],[775,413,.91],[749,380,.85],[701,385,.82],[701,405,.81],[475,381,.83],[475,404,.79],[373.5,179.65,.83],[388.06,134.6,.89]])cycad(x,z,s,true)
  for(let [x,z,s]of [[414,439,1.69],[412.9,444.2,1.65],[414.7,448,1.6],[685,313,1.65],[722,314,1.4],[742,315,1.62],[692,476,1.39],[731,470,1.36],[169.86,996.43,1.45],[188,1002,1.66],[240,1004,1.24],[400,1011,1.06],[537,269,1.15],[680,301,1.22]])cycad(x,z,s,false)
  group('Court_details')

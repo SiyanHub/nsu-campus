@@ -4,6 +4,7 @@
 import {meta,group,use,flat,line,smooth,loc,rect,tone} from './mesh.mjs'
 import {grid,project} from './plan.mjs'
 import {activityWalkPlanting} from './activity-path.mjs'
+import {plantHealthFrontage} from './health-frontage.mjs'
 import {plant,replaceTrees} from './botany.mjs'
 import {siteFrame,paint} from './barrier-parts.mjs'
 import {curb} from './health-site.mjs'
@@ -11,6 +12,7 @@ const {cos,sin,PI}=Math
 
 export function activityGarden(){
  activityWalkPlanting()
+ plantHealthFrontage()
  // Replace only this patch and use explicitly seeded yaw angles so the
  // existing campus-wide sequence of branches and garden layouts is stable.
  const q=grid.F,c=cos(q.a*PI/180),s=sin(q.a*PI/180)

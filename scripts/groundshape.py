@@ -11,8 +11,8 @@ def rises(data,x,z):
    u=k['u']+2*(a*k['cos']+b*k['sin'])
    v=k['v']+2*(b*k['cos']-a*k['sin'])
    if np.ndim(u)==0 and np.ndim(v)==0:
-    if not (439.<u<777. and 530.<v<833.):continue
-   elif np.all((u<439.)|(u>777.)|(v<530.)|(v>833.)):continue
+    if not (439.<u<777. and 530.<v<861.):continue
+   elif np.all((u<439.)|(u>777.)|(v<530.)|(v>861.)):continue
    mound=0.
    for cu,cv,ru,rv,shape,height in k['lobes']:
     d=np.maximum(0.,1-((u-cu)/ru)**2-((v-cv)/rv)**2)
@@ -24,7 +24,16 @@ def rises(data,x,z):
     axis=435.+11.1*ramp(638.,670.,v)+18.1*ramp(677.,717.,v)-3.*ramp(717.,756.,v)
     rr=abs(axis-u)
     w=ramp(439.,445.,u)*ramp(641.,659.,v)*(1.-ramp(731.,746.,v))
-    mound=mound*(1.-w*(1.-ramp(0.,11.5,rr)))-.102*w*(1.-ramp(0.,3.75,rr))
+    t=np.minimum(1.,rr/11.5)
+    ease=np.minimum(1.,16.*t)
+    shoulder=ramp(0.,1.,t)+1.7*t*ease*(2.-ease)*(1.-t)**2
+    mound=mound*(1.-w*(1.-shoulder))-.102*w*(1.-ramp(0.,3.75,rr))
+   if k.get('bank') and np.any((v>750)&(v<861)&(u>490)&(u<720)):
+    rows=np.asarray(k['bank']).T
+    edge,reach,drop=(np.interp(u,rows[0],r) for r in rows[1:])
+    offset=edge-v
+    t=np.clip(np.where(offset>0,1.-offset/reach,1.+offset/6.),0.,1.)
+    mound=mound-drop*t*t*(3.-2.*t)
    ans=ans+mound
    continue
   t=np.maximum(0.,1-((a*k['cos']+b*k['sin'])/k['rx'])**2-((b*k['cos']-a*k['sin'])/k['rz'])**2)

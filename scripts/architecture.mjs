@@ -12,7 +12,7 @@ import {stoneCollege,stoneStudy,stoneNote} from './stone-blocks.mjs'
 import {library} from './library.mjs'
 import {pairedClassrooms} from './academics.mjs'
 import {standResidences} from './residences.mjs'
-import {gallery,courtDoor,towerFinish,lawnWall,westernClassroom,roofLanterns} from './court.mjs'
+import {redBridge,gallery,courtDoor,towerFinish,lawnWall,westernClassroom,roofLanterns} from './court.mjs'
 import {readFileSync} from 'node:fs'
 import {screens,screenLetters} from './north.mjs'
 import {details} from './features.mjs'
@@ -215,8 +215,7 @@ function hallways(){
  use(q);let base=ground((x+r)/2,(z+b)/2),h=base+4.6
  group('Walkway_'+x)
  if(q==='F'&&x===586){healthBridge(base);continue}
- const traditional=q==='M'&&x>700
- if(traditional)h=base+4.11
+ if(q==='M'&&x>700){redBridge(x,z,r,b,base);continue}
  if(q==='F'&&x!==503){
  box(x,z,r,b,h-.33,h+.21,0xdfd9cf)
  box(x,z+.1,r,b-.1,h+.21,h+3.74,0x487182)
@@ -237,24 +236,10 @@ function hallways(){
  }
  box(x,z,r,b,h-.34,h,0x9a8970);box(x-.35,z-.35,r+.35,b+.35,h,h+.27,slate)
  let vert=b-z>r-x,steps=Math.ceil(max(r-x,b-z)/14)
- if(traditional){
- const axis=(a,c,t,d)=>vert?[x+c,z+a,x+d,z+t]:[x+a,z+c,x+t,z+d]
- const len=Math.max(r-x,b-z),wid=Math.min(r-x,b-z)
- for(let c of [.09,wid-.59]){
- for(let dy of [-.25,.17,.93,1.18])box(...axis(0,c,len,c+.52),h+dy,h+dy+.15,0x8e2a26)
- let k=Math.round(len/5.2)
- for(let i=0;i<=k;i++){
- const a=i*len/k
- box(...axis(a-.133,c,a+.133,c+.56),h-.39,h+1.31,red)
- box(...axis(a-.92,c-.09,a+.92,c+.69),h+.12,h+1.02,red)
- box(...axis(a-.65,c-.13,a+.65,c+.72),h+.27,h+.87,0xeadfca)
- }
- }
- }
  for(let i=0;i<=steps;i++)for(let d of [0,1]){
  let u=vert?mix(x+1,r-1,d):mix(x+1,r-1,i/steps),v=vert?mix(z+1,b-1,i/steps):mix(z+1,b-1,d)
- box(u-.56,v-.56,u+.56,v+.56,base-1,h-.32,traditional?0x9d9a86:stone)
- if(traditional)box(u-.77,v-.77,u+.77,v+.77,h-.66,h-.24,0x9d9a86);meta.plants.push(loc(u,v))
+ box(u-.56,v-.56,u+.56,v+.56,base-1,h-.32,stone)
+ meta.plants.push(loc(u,v))
  }
  }
 }

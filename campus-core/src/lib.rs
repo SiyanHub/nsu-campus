@@ -6,6 +6,7 @@ mod collision;
 mod path;
 mod paving;
 mod relief;
+mod shore;
 mod walk;
 
 #[unsafe(no_mangle)]

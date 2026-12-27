@@ -210,12 +210,18 @@ export function canopy(f,x,z,w,d,c,{legs=true,h=2.24}={}){
   quad([u,h,v],[a,h,b],[a,h-.14,b],[u,h-.14,v],tone(c,.84))
   if(legs){
    const tx=x+(u-x)*.92,tz=z+(v-z)*.92
-   column(tx,tz,.04,.04,.05,h,silver,paint.steel)
+   // The poles sit just inboard of the roof edge. Carry them up to
+   // the sloping fly instead of leaving a visible gap above each leg.
+   column(tx,tz,.04,.04,.016,h+.046,silver,paint.steel)
+   column(tx,tz,.066,.066,h-.113,h+.055,0xd8dedb,paint.steel)
+   const rx=x+(a-x)*.92,rz=z+(b-z)*.92
+   f.beam([tx,h-.052,tz],[rx,h-.052,rz],.041,0xc5c9c9,paint.steel)
+   f.beam([tx,h+.023,tz],[x,h+.666,z],.038,0xb8bfc1,paint.steel)
    solid(tx-.037,tz-.037,tx+.037,tz+.037)
   }
  }
  if(!legs){
-  f.post(x,z,.033,.03,h+.67,silver,paint.steel)
+  f.post(x,z,.033,.03,h+.701,silver,paint.steel)
   f.post(x,z,.156,.033,.132,0x7e8180)
   solid(x-.14,z-.14,x+.14,z+.14)
  }

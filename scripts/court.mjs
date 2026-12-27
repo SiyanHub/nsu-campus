@@ -2,6 +2,9 @@
 // the original frame with a projective map instead of affine UVs on each wall.
 import {p,box,quad,face,meta,loc,rect,ground,post,tone,mix} from './mesh.mjs'
 const red=0x861e25,stone=0x9d9a86,plaster=0xf6f3e9,wood=0x67292a
+import {stonePier} from './red-bridge.mjs'
+import {keys} from './surfaces.mjs'
+export {redBridge} from './red-bridge.mjs'
 import {openBuild} from './release-mode.mjs'
 import {publicPanel} from './open-panel.mjs'
 export function projectQuad(at,a,b,h,H,d,source,cols=4,rows=6,tint=0xffffff,mat=17,w=1920,r=1080){
@@ -35,8 +38,36 @@ function column(u,v,y,H,w=1.42){
  }
  meta.plants.push(loc(u,v))
 }
-export function gallery(y,roof){
- // A2 western wall. Keep the column line separate from the inner ground floor.
+// A2 west entrance. The broadside aerial shows six windows, six roof
+// lights and three clear bays beneath the gallery. The close court image
+// supplies the glazing, capital, soffit and step profiles.
+function galleryRoof(y,centres){
+ const x=802.55,u=817.49,r=830.4,l=451.12,t=505.61,h=y+8.813
+ const top=(a,z,k=0)=>p(a,z,h+2.43*(a<u?(a-x)/(u-x):(r-a)/(r-u))+k)
+ const sheet=(a,b,c,d,k,col)=>quad(top(a,c,k),top(a,d,k),top(b,d,k),top(b,c,k),col)
+ sheet(x,u,l,t,0,0x414244)
+ sheet(u,r,l,t,0,0x3e4144)
+ for(const z of [l,t])face(top(x,z),top(u,z),top(r,z),plaster)
+ box(u-.19,l,u+.19,t,h+2.397,h+2.508,0x575555)
+ for(const z of centres){
+  const a=808.2,b=814.05
+  sheet(a-.085,b+.085,z-1.317,z+1.317,.024,0x3f4140)
+  sheet(a,b,z-1.214,z+1.214,.121,0xa5b4b8)
+  for(const v of [z-1.307,z+1.195]){
+   sheet(a,b,v,v+.111,.154,0x777e80)
+   quad(top(a,v),top(b,v),top(b,v,.148),top(a,v,.148),0x434947)
+  }
+  for(const q of [a,a+2.925,b]){
+   sheet(q-.069,q+.069,z-1.297,z+1.297,.151,0x555f61)
+   quad(top(q,z-1.246),top(q,z+1.246),top(q,z+1.246,.148),top(q,z-1.246,.148),0x596060)
+  }
+ }
+ for(const [d,e,H,K,col] of [[.05,.39,-.171,.02,red],[.01,.52,-.21,-.15,wood],[.15,.487,-.237,-.21,red],[.48,4.85,-.251,-.211,plaster]]){
+  box(x+d,l,x+e,t,h+H,h+K,col)
+ }
+}
+
+export function gallery(y){
  const x=805.96,start=454.1,end=503
  const base=4.45,cap=8.72
  const at=(v,h,d)=>p(x-d,v,y+h)
@@ -45,57 +76,67 @@ export function gallery(y,roof){
  wall(start,end,base+.13,cap,-9,.01,plaster)
  for(let h of [base-.43,base+.04,cap-.15])wall(start-.04,end+.04,h,h+.138,-9,.221,red)
  wall(start,end,4.585,4.66,-.02,.23,wood)
- roof(806,453.9,829,end,y+cap+.095,1.96,0x393c3d,3.2)
- wall(start-3.2,end+3.2,cap-.16,cap+.03,3.18,3.33,red)
- wall(start-3.18,end+3.18,cap-.162,cap-.14,-2.51,3.17,plaster)
- wall(start-3.2,end+3.2,cap-.20,cap-.155,3.12,3.4,0x5f2427)
+ const centres=[459.12,466.44,473.91,481.56,489.43,497.36]
+ galleryRoof(y,centres)
  for(let z=start-1;z<end+2;z+=3.47){
   const tip=z+.20
   for(let a of [z,tip])face(at(a,cap-.18,0),at(a,cap-.18,2.97),at(a,cap-.71,0),plaster)
   quad(at(z,cap-.71,0),at(z,cap-.18,2.97),at(tip,cap-.18,2.97),at(tip,cap-.71,0),plaster)
  }
- // Original source is already perspective corrected in UV, no area of sky or signage is used.
  const rectA=[[1307,605],[1354,573],[1368,654],[1323,676]]
  const rectB=[[1401,531],[1456,485],[1482,595],[1417,620]]
  const rectC=[[1533,407],[1611,345],[1652,513],[1571,555]]
- for(let z=start+.9;z<end-1;z+=10.38){
-  wall(z,z+10.38,7.19,7.35,-.02,.143,red)
-  wall(z,z+10.38,7.994,8.12,-.02,.144,red)
-  for(let i=0;i<3;i++){
-   const a=z+1.86+3.43*i,b=a+2.14
-   projectQuad(at,a,b,5.02,7.19,.078,[rectA,rectB,rectC][i],3,4)
-   for(let v of [a,b])wall(v-.1,v+.1,4.995,7.34,.03,.164,wood)
-   for(let v of [a,b])wall(v-.06,v+.06,7.23,8.11,.02,.14,wood)
-   wall(a-.18,b+.18,4.94,5.065,.03,.252,red)
-   wall(a,b,5.57,5.707,.10,.194,red)
-   wall(a+.54,b-.41,6.816,6.851,.09,.14,0x8b9b96)
+ wall(start+.28,end-.52,7.19,7.35,-.02,.143,red)
+ wall(start+.28,end-.52,7.994,8.12,-.02,.144,red)
+ for(const [i,m]of centres.entries()){
+  const a=m-1.824,b=m+1.824
+  projectQuad(at,a,b,5.02,7.19,.078,[rectA,rectB,rectC][i%3],3,4)
+  for(let v of [a,b]){
+   wall(v-.107,v+.107,4.995,7.34,.03,.178,wood)
+   wall(v-.068,v+.068,7.23,8.11,.02,.14,wood)
   }
-  const v=z+.46
-  column(806.78,v,y,4.03,1.48)
-  wall(v-.83,v+.83,4.01,4.46,-1.6,.23,red)
-  wall(v-.32,v+.32,4.02,4.45,.23,.24,plaster)
-  post(809.43,v+2.6,.41,y+3.925,y+3.975,0xd6d1bf,12)
+  wall(a-.19,b+.19,4.94,5.065,.03,.25,red)
+  wall(a,b,5.57,5.707,.10,.194,red)
+  wall(a+.137,b-.137,6.778,6.834,.09,.162,0x9da19d)
+  wall(m-.041,m+.041,5.025,7.186,.115,.161,0xa3a6a2)
+  for(const v of [a+.303,b-.303])wall(v-.037,v+.037,5.06,7.187,.132,.162,0xb3b3a8)
+  post(809.43,m,.41,y+3.925,y+3.975,0xd6d1bf,12)
  }
- // Steps, landing and a glazed entrance behind the colonnade.
- for(let i=0;i<5;i++)box(x-.04-i*.63,start-.08,814,end,y-.9,y+.65-i*.135,0xdfdbc9)
+ for(const v of [455.42,470.23,485.42,501.65]){
+  stonePier(806.79,v,y,4.038,1.557,.644,2.11,'A2')
+  wall(v-.83,v+.83,4.01,4.57,-1.6,.23,red)
+  wall(v-.33,v+.33,4.105,4.461,.204,.242,plaster)
+  wall(v-.36,v+.36,3.739,4.018,-4.68,-1.34,plaster)
+ }
+ // Pale stair nosings face the two existing potted cycads on the court.
+ for(let i=0;i<5;i++){
+  const a=x-.04-i*.63,h=y+.65-i*.126
+  box(a,start-.08,i? a+.638:813.5,end,y-.4,h,0xdfdbc9)
+  box(a-.037,start-.09,a+.074,end+.01,h-.037,h+.002,0xe4e0d3)
+ }
  box(810.6,452.6,813.35,end,y-.5,y+3.98,plaster)
- for(let i=0;i<4;i++){
-  let z=458.1+10.38*i
-  box(810.45,z,810.63,z+5.18,y+.82,y+3.51,wood)
-  for(let j=0;j<2;j++)box(810.35,z+.19+2.44*j,810.44,z+2.51+2.44*j,y+.88,y+3.31,0x34505a)
-  for(let h of [1.78,2.98])box(810.29,z+.07,810.53,z+5.11,y+h,y+h+.087,red)
+ box(810.37,453.7,810.64,end,y+.66,y+1.22,stone)
+ box(810.22,453.7,810.64,end,y+1.214,y+1.291,wood)
+ for(let z of [456.85,464.53,486.66,494.47]){
+  box(810.25,z,810.63,z+5.18,y+1.293,y+3.51,wood)
+  for(let j=0;j<2;j++)box(810.205,z+.19+2.44*j,810.24,z+2.51+2.44*j,y+1.348,y+3.31,0x34505a)
+  for(let h of [1.78,2.98])box(810.146,z+.07,810.33,z+5.11,y+h,y+h+.087,red)
  }
- block('A2 arcade',810.44,452.8,813.5,end)
+ box(810.188,472.68,810.66,483.7,y+.651,y+3.69,wood)
+ for(let i=0;i<4;i++){
+  const v=472.88+2.661*i
+  box(810.139,v,810.19,v+2.516,y+.72,y+3.068,0x34505a)
+  box(810.141,v,810.19,v+2.516,y+3.141,y+3.566,0x487182)
+ }
+ for(const v of [477.92,478.47])box(809.889,v,810.16,v+.085,y+1.49,y+2.115,0x97958e)
+ box(808.394,475.13,810.211,481.26,y+.65,y+.669,0x862e34)
+ block('A2 arcade',810.201,452.8,813.5,end)
  riser(803.29,start,810.66,end,y+.67,1)
  for(let [a,b,h]of [[451,453.6,10.42],[448.3,449.3,10.18]]){
   box(808.5,a,817.55,b,y-.3,y+h,0xb09b7d)
-  const row=(s,k,d)=>p(s,b+d,y+k)
-  projectQuad(row,808.5,816.6,.41,h-.07,.03,[[206,296],[359,313],[328,416],[280,409]],4,8)
   block('A2 return',808.49,a,813.22,b)
  }
 }
-
-
 // Grounded ramp profile supplies the eye height while crossing plinth treads.
 function riser(x,z,r,b,y,side){
  const [ax,az]=loc(x,z),[bx,bz]=loc(r,z),[cx,cz]=loc(x,b)
@@ -108,10 +149,20 @@ export function courtDoor(y,roof){
   box(759.75,a,777,b,y-1.1,y+H,0xb09b7d)
   box(759.63,a-.09,777.09,b+.094,y+H-.05,y+H+.07,0xb6a080)
   const fn=(x,h,d)=>p(x,b+d,y+h)
-  const sample=[[182,296],[360,312],[200,1005],[88,987]]
-  for(let x=762;x<777;x+=5)projectQuad(fn,x,x+4.998,.23,H-.015,.018,sample,4,13,0xfbe9d7)
+  // Sample only unobstructed stone. The wider archive patch also
+  // contained a diagonal eave that appeared twice on the masonry.
+  const sample=[[178,690],[264,706],[223,862],[139,852]]
   const side=(z,h,d)=>p(777+d,z,y+h)
-  projectQuad(side,a,b,.12,H-.05,.019,[[361,318],[371,321],[211,1003],[201,1001]],3,11)
+  if(openBuild){
+   projectQuad(fn,762,777,.12,H-.015,.018,sample)
+   projectQuad(side,a,b,.12,H-.05,.019,sample)
+  }else for(let j=0;j<3;j++){
+   const h=.12+(H-.17)*j/3,k=.12+(H-.17)*(j+1)/3
+   for(let x=762;x<777;x+=5)projectQuad(fn,x,x+5,h,k,.018,sample,3,4,0xf4ece4)
+   const ratio=(b-a)/5
+   const lerp=(a,b)=>a.map((q,i)=>mix(q,b[i],ratio))
+   projectQuad(side,a,b,h,k,.019,[sample[0],lerp(sample[0],sample[1]),lerp(sample[3],sample[2]),sample[3]],2,4)
+  }
   block('A3 masonry',760,a,777,b)
  }
  box(775.38,446.21,776,447.51,y+.76,y+11.35,0x404340)
@@ -155,20 +206,15 @@ export function courtDoor(y,roof){
  }
 }
 export function towerFinish(at){
- // Read two plinth stones and seven original bays separately, including the
- // varying inset heights. No cars, pennants, people or trees are baked in.
+ // Use a clear, continuous grey bond at walking height. The archival
+ // base crop includes temporary banners and foreground objects. The
+ // first two window bays already have separate mullions in tower().
  const stamp=(a,b,h,k,d,uv,n=4,m=6,tint=0xffffff)=>projectQuad(at,a,b,h,k,d,uv,n,m,tint)
- // Restrict the setts to an unobscured strip of the base in drjz_2020_1.
- for(let i=-2;i<=1;i++){
-  const a=i*3.78,b=a+3.78
-  for(let j=0;j<4;j++){
-   const u=j%2?941:1055
-   stamp(a,b,.119+j*2.142,2.261+j*2.142,7.578,[[u,833],[u+26,833],[u+26,868],[u,868]],1,1,i+j===1?0xf2f5f0:0xfbfaf8)
-  }
- }
+ const mat=keys.indexOf('Granite')
+ const panel=(x,h)=>at(x,h,7.579)
+ face(panel(-7.56,-.31),panel(-7.56,8.755),panel(7.56,8.755),0xe9edec,panel(7.56,-.31),
+  {mat,uv:[[0,1.8125],[0,0],[1.6875,0],[1.6875,1.8125]]})
  const pieces=[
-  [1.62,3.4,[[98,714],[135,714],[136,753],[99,753]]],
-  [5.06,8.03,[[99,613],[134,613],[134,676],[99,676]]],
   [9.22,12.54,[[94,524],[134,524],[134,587],[95,587]]],
   [13.42,16.68,[[93,445],[131,445],[132,506],[94,506]]],
   [17.82,21.06,[[91,366],[129,366],[131,426],[92,426]]],
@@ -177,7 +223,7 @@ export function towerFinish(at){
  ]
  for(let i=0;i<pieces.length;i++){
   const [h,k,c]=pieces[i]
-  stamp(-1.854,1.854,h,k,i<=1?7.99:7.55,c.map(([x,y])=>[x+894,y+203]),3,5,0xfff9ed)
+  stamp(-1.854,1.854,h,k,7.55,c.map(([x,y])=>[x+894,y+203]),3,5,0xfff9ed)
  }
  stamp(-4.72,4.72,30.48,34.38,7.64,[[963,356],[1036,360],[1037,412],[963,410]],8,5)
  // Return of the red window lattice. Use geometry for shadows and parallax.
@@ -261,12 +307,8 @@ export function lawnWall(y,roof){
   }
   for(let u of [x-2.11,x+1.79])bar(u,u+.32,1,H-.21,.298,red)
  }
- // West and east junction hips and the skylights in the gallery roof.
+ // West and east junction hips. The six western lights follow galleryRoof.
  for(let x of [820,938.2])roof(x-6.85,506.6,x+6.85,529,y+H+.16,2.02,0x3f4043,1.57)
- for(let v=459;v<500;v+=7.3){
-  const s=(x,z)=>p(x,z,y+8.942+(x-802.8)*.13335)
-  quad(s(806,v),s(813,v),s(813,v+1.18),s(806,v+1.18),0xa9b5c0)
- }
  // Long narrow windows on the stone-faced inner elevation.
  put(848,447.42,919,448.58,.15,12.36,stone)
  for(let h of [2.45,6.15,9.88])for(let i=0;i<5;i++){

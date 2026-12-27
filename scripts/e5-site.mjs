@@ -14,9 +14,11 @@ const doorU=[839,910.5,985.4,1050.5]
 const westRoad=smooth([[778.78,249.65],[778.34,224],[778.34,122.8],[780.12,115.02],[785.18,111.97],[795.3,111.48],[1039,112.42],[1064,115.27],[1074.21,120.75],[1076.41,142.61],[1076.41,237.63],[1078.7,249]],2,false)
 const stations=[]
 const world=q=>loc(...q)
-const lane=(path,width,color,h)=>{
+// Pavement extends under the thresholds. End each walkable centre line
+// half a metre outside the angled facade to leave turning clearance.
+const lane=(path,width,color,h,usable=path)=>{
  line(path,width,color,h)
- meta.paths.push([width/2,path.map(world)])
+ meta.paths.push([width/2,usable.map(world)])
 }
 function road(){
  // Redraw only the stretch at E5, above the older cycle marks. Keep
@@ -56,8 +58,8 @@ function road(){
   lane([[x,z+6.78],[x,street(x)-6.09]],7.209,concrete,.102)
   for(let k=0;k<4;k++)line([[x-3.602,z+7.641+k],[x+3.602,z+7.641+k]],.031,0xa8a295,.108)
  }
- for(const z of [152.4,211.14])lane([[778.62,z],[798.11,z]],6.54,concrete,.081)
- for(const u of [852.6,924.55,996.3,1047.2])lane([[u,116.94],[u,131.45]],5.157,concrete,.079)
+ for(const z of [152.4,211.14])lane([[778.62,z],[798.11,z]],6.54,concrete,.081,[[778.62,z],[z<180?795.05:795.83,z]])
+ for(const u of [852.6,924.55,996.3,1047.2])lane([[u,116.94],[u,131.45]],5.157,concrete,.079,[[u,116.94],[u,129.5+(u-796)*.00349]])
 }
 function parking(){
  const l=761.81,r=772.16,t=134.46,n=18,step=5.21
@@ -72,7 +74,7 @@ function parking(){
     const x=l+.47+j*1.194
     line([[x,z+.174],[x+2.27,z+step-.174]],.171,chalk,.089)
    }
-  }else if([0,2,14,16].includes(i)){
+  }else if([6,2,14,16].includes(i)){
    car((l+r)*.5,z+.5*step,i===2?.017:PI+.009,i===2?0x45484b:i===16?0xd9e0e2:0xe7ebea,i===2||i===14,.949)
   }
  }
@@ -162,7 +164,7 @@ function stoneEnd(u,sgn){
   f.quad([x,y,z],[x,y,z+.448],[x,y+.25,z+.448],[x,y+.25,z],col)
  }
  f.box(-.386,-1.29,.386,1.296,-.19,.163,0xaaa392,paint.concrete)
- meta.obstacles.push({id:'A1 north wall',pts:[[a,-1.177],[b,-1.177],[b,1.517],[a,1.517]].map(q=>f.footprint(...q))})
+ meta.obstacles.push({id:'A1',part:'north wall',pts:[[a,-1.177],[b,-1.177],[b,1.517],[a,1.517]].map(q=>f.footprint(...q))})
 }
 function avenueDetails(){
  group('E5_avenue',0,{estimated:true})

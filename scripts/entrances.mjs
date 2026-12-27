@@ -2,6 +2,7 @@
 // each local frame. Ascending height follows the same grade as the pavement.
 import {meta,group,use,line,flat,pad,loc,tone} from './mesh.mjs'
 import {innerApproach,innerDetails} from './west-entry.mjs'
+import {healthFrontage} from './health-frontage.mjs'
 import {siteFrame,paint} from './barrier-parts.mjs'
 import {accordion,bollard,boom,canopy,coveredLanes,inscription,jamb,kiosk,lantern,speedLimit} from './gate-hardware.mjs'
 const {sin,cos,PI}=Math
@@ -78,6 +79,26 @@ function north(){
  line(edge,.305,0xbcbab1,.102)
  line(edge,.087,0xe0ddd3,.108)
 }
+// In the 2019 overflight the grey roof by the four lanes has a low
+// rectangular cap. Its single support is offset from the centre (frames
+// 6086 and 6113). Keep it on a divider, clear of both walking axes.
+function westShelter(f){
+ const {column,beam,solid}=f
+ const x=-5.147,z=3.34,mast=-5.875
+ column(mast,z,.166,.391,.058,.134,0xd2d1c8,paint.concrete)
+ column(mast,z,.145,.194,.128,.196,0x8a8f8e,paint.steel)
+ column(mast,z,.076,.086,.172,2.34,0xd7dad9,paint.steel)
+ solid(mast-.084,z-.196,mast+.084,z+.196)
+ for(const d of [-.304,.304]){
+  beam([mast,2.076,z],[mast+.563,2.319,z+d],.037,0x9fa4a3,paint.steel)
+  column(x,z+d,2.281,.041,2.302,2.356,0xb0b7ba,paint.steel)
+ }
+ column(x,z,2.429,1.786,2.347,2.379,0x646c73)
+ column(x,z,2.502,1.863,2.367,2.464,0xb6b9bf)
+ column(x,z,2.426,1.784,2.464,2.483,0x939ba4)
+ column(x,z-.251,.776,.439,2.481,2.58,0x79838a)
+ column(x,z-.251,.816,.481,2.58,2.619,0xa9aeb6)
+}
 function west(){
  use('M')
  group('Gate_approach_W',3)
@@ -109,7 +130,7 @@ function west(){
  boom(f,3.211,2.55,-1,5.83,{pink:true})
  // A low equipment shelter and matching dark information kiosk. They sit
  // outside the six covered channels, leaving the central access lane clear.
- canopy(f,-5.402,3.34,2.564,1.836,0x8d9497,{legs:false,h:2.36})
+ westShelter(f)
  kiosk(f,7.232,3.605,1.73,1.585,{height:2.604,roof:.197})
  lantern(f,-8.772,2.235,{height:6.89,arm:1.788,sides:[1]})
  lantern(f,9.053,2.197,{height:6.89,arm:1.788,sides:[-1]})
@@ -171,8 +192,36 @@ function parkStone(){
   ;(meta.streetLights??=[]).push(f.at(x,.203,.727))
  }
 }
+// The school flyover from the south, frames 5220–5255, shows the
+// park-facing elevation of the larger booth. Keep the glazed street side
+// and model the pale panel joints, door head and small square end window.
+function eastBoothBack(f,x){
+ const wall=0xebebe7,frame=0x393c45
+ const cladding=(l,r,b,t,d=.008,c=wall)=>f.box(x+l,1.525,x+r,1.548+d,b,t,c)
+ cladding(-3.339,3.339,.05,2.968)
+ for(let i=1;i<8;i++){
+  const p=6.678*i/8-3.339
+  cladding(p-.006,p+.006,.083,2.952,.011,0xbabcb9)
+ }
+ for(let j=1;j<5;j++)cladding(-3.339,3.339,j*.594,j*.594+.014,.012,0xc4c6c3)
+ for(const [q,w,a,b] of [[-2.482,1.487,.082,2.208],[-.114,.947,.082,1.911],[1.873,.494,1.112,1.818]]){
+  const l=q-w*.5,r=q+w*.5
+  f.box(x+l-.032,1.545,x+r+.032,1.608,a,b,frame)
+  f.box(x+l+.026,1.609,x+r-.026,1.612,a+.041,b-.055,0x395464,paint.glass)
+  if(a>1)continue
+  f.column(x+q,1.618,w-.04,.017,.084,.256,0x5d605f)
+  f.column(x+q,1.619,w-.03,.021,1.667,1.72,frame)
+  if(w>1)f.column(x+q,1.622,.048,.028,.214,b-.014,frame)
+  for(const delta of w>1?[-.092,.092]:[-.322])f.post(x+q+delta,1.638,.012,.924,1.259,0xb2b1a9,paint.steel)
+  if(w<1){
+   f.column(x+q,1.668,1.268,.336,2.423,2.499,0x777c7b)
+   f.column(x+q,1.606,1.127,.186,2.402,2.432,frame)
+  }
+ }
+}
 function health(){
  use('F')
+ healthFrontage()
  group('Gate_approach_F',3)
  flat([[728,101],[768,99],[774,125],[725,125]],road,.063)
  flat([[511,948],[532,948],[538,965],[506,965]],road,.068)
@@ -183,6 +232,7 @@ function health(){
  // recessed flat roofs. The two lightweight awnings frame the opening.
  kiosk(f,-8.255,0,3.544,2.967,{height:3.21,roof:.22})
  kiosk(f,10.219,0,6.683,2.967,{height:3.21,roof:.24})
+ eastBoothBack(f,10.219)
  for(const [x,w] of [[-8.255,3.544],[10.219,6.683]]){
   f.column(x,0,w-.494,2.45,3.208,3.221,0x959996)
   for(const side of [-1,1]){

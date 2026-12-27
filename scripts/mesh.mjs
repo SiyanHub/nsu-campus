@@ -22,7 +22,7 @@ export const dem=JSON.parse(readFileSync('sources/terrain.json'))
 export const meta={canopyIndex,plane:dem.plane,profile,grid,foot:[],obstacles:[],water:[],items:[],paths:[],control:[],boundaries:[],plants:[],links:[]}
 export const {cos,sin,sqrt,PI,abs,min,max,round,hypot}=Math
 const [cx,cz]=project('M',lawnRelief.u,lawnRelief.v),ang=grid.M.a*Math.PI/180
-meta.knoll={x:cx,z:cz,cos:Math.cos(ang),sin:Math.sin(ang),rx:lawnRelief.ru*.5,rz:lawnRelief.rv*.5,rise:lawnRelief.rise,u:lawnRelief.u,v:lawnRelief.v,lobes:lawnRelief.lobes,channel:true,estimated:true}
+meta.knoll={x:cx,z:cz,cos:Math.cos(ang),sin:Math.sin(ang),rx:lawnRelief.ru*.5,rz:lawnRelief.rv*.5,rise:lawnRelief.rise,u:lawnRelief.u,v:lawnRelief.v,lobes:lawnRelief.lobes,bank:lawnRelief.bank,channel:true,estimated:true}
 const [wx,wz]=project('M',westRelief.u,westRelief.v),angleWest=ang+westRelief.rotation*PI/180
 meta.westRise={x:wx,z:wz,cos:Math.cos(angleWest),sin:Math.sin(angleWest),rx:westRelief.ru*.5,rz:westRelief.rv*.5,rise:westRelief.rise,shape:westRelief.shape,estimated:true}
 let seed=2379939

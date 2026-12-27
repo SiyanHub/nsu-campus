@@ -7,6 +7,8 @@ import {plazaCanopy} from './east-lawn.mjs'
 import {waterside} from './lake-trees.mjs'
 import {jumpGreen} from './trackside.mjs'
 import {e5Planting} from './e5-elevation.mjs'
+import {southPlanting} from './pond-edge.mjs'
+import {avenueDetail} from './avenue-detail.mjs'
 import {bankClearing} from './north-bank.mjs'
 import {libraryPlanting} from './library.mjs'
 import {westForest} from './west-forest.mjs'
@@ -352,6 +354,8 @@ export function garden(){
  westForest(treeSite)
  libraryPlanting(treeSite)
  bankClearing(treeSite)
+ avenueDetail(treeSite)
+ southPlanting(plant,treeSite)
  treeLibrary()
  bamboo()
  console.log('Area trees',meta.plants.length,'context buildings',meta.context)

@@ -42,7 +42,7 @@ npm run verify
 | ![体育场](sources/posters/MEET.jpg) | ![健康园](sources/posters/FN.jpg) | ![西门](sources/posters/W.jpg) |
 
 - 52 个楼号、157 个分区轮廓。双校区分别设置基准方向，部分建筑按航拍边线单独调整。
-- 情人坡采用连续高度场，包含两侧隆起、浅沟与林缘。竹丛包含竹节、枝叶与碰撞范围。F12 双段转折楼梯的步行高度跟随台阶变化。
+- 情人坡采用连续高度场，包含两侧隆起、浅沟与林缘。沿南湖弧形小径可以看到分散景石、草岸和七盏锥形灯，数量、尺寸和位置按不同年份影像推估。竹丛包含竹节、枝叶与碰撞范围。F12 双段转折楼梯的步行高度跟随台阶变化。
 - 模型保留校门、门卫室、栅栏和球场围网。移动时会检测建筑、水体、栏杆与树干，尽量沿障碍表面滑动。
 - Rust 与 WebAssembly 负责空间计算，Three.js 负责实时显示。模型图集与路线封面由浏览器渲染器生成。公开版不会下载校方原始照片、历史全景或视频。
 
@@ -50,13 +50,25 @@ npm run verify
 
 本项目以米为单位复原校园。建筑高度、入口朝向、林下道路、树种密度、坡高以及门禁开合状态仍有推估。相机位置来自不同日期的照片和视频，缺少整校同日测绘与每条路双向覆盖。模型不能证明任意位置已达到实景精度。校内道路或设施的实际通行情况以现场为准。
 
-[资料来源和许可](DATA.md) · [场地观察记录](sources/campus-field.json) · [情人坡北岸](sources/lawn-bank-evidence.json) · [围栏与校门](sources/rim-evidence.json) · [健康园](sources/health-residences.json) · [题字说明](sources/inscriptions.md)
+[资料来源和许可](DATA.md) · [场地观察记录](sources/campus-field.json) · [双峰、鞍部与南湖](sources/lawn-relief-evidence.json) · [情人坡北岸](sources/lawn-bank-evidence.json) · [围栏与校门](sources/rim-evidence.json) · [健康园](sources/health-residences.json) · [题字说明](sources/inscriptions.md)
 
 ## 开发和检查
 
-`npm test` 验证随仓库提供的 WebAssembly 模块。`npm run verify` 检查 glTF、轮廓、离线文件、可分发素材和围栏碰撞。`npm run test:browser` 需要本机已安装 Chrome，用真实键鼠事件测试行走、鼠标锁定、俯瞰返回和 F12 楼梯。`npm run perf` 启动离线 Chrome，分别记录十段转头、步行和快走的帧间隔、移动距离与显卡信息。检查报告保存在 `checks/`。
+`npm test` 验证随仓库提供的 WebAssembly 模块。`npm run verify` 检查 glTF、轮廓、离线文件、可分发素材、坡地网格和围栏碰撞，并双向检查校门通道、健康园门前人行道和三条湖坡步道。`npm run test:browser` 需要本机已安装 Chrome，用真实键鼠事件测试行走、鼠标锁定、俯瞰返回和 F12 楼梯。`npm run perf` 启动离线 Chrome，分别记录十段转头、步行和快走的帧间隔、移动距离与显卡信息。检查报告保存在 `checks/`。
 
-模型几何在 `scripts/`，渲染与交互在 `viewer/`，Rust 源码在 `campus-core/`。预计算的行人通行边界和路线随仓库提供。编辑建筑网格后，可在安装 NumPy、Shapely 2 的 Python 环境中运行 `python scripts/clearance.py --open`，接着重新构建并检查。修改地标后可用 `npm run render:posters` 更新模型图集，然后重新构建。
+模型几何在 `scripts/`，渲染与交互在 `viewer/`，Rust 源码在 `campus-core/`。预计算的行人通行边界和路线随仓库提供。只改界面时可直接构建。修改楼体、地形、门、植被或道路后，可用已安装 NumPy、Shapely 2、SciPy、rasterio 和 pyproj 的 Python 3 环境执行以下步骤。最后一步会检查道路中心线与楼体、水面的相交，并输出米制模型的地理坐标对照文件。
+
+```sh
+node scripts/build.mjs --open --model
+python scripts/clearance.py --open
+python scripts/route.py --open
+node scripts/strolls.mjs --open
+node scripts/build.mjs --open --web
+npm run render:posters
+node scripts/build.mjs --open --web
+npm run verify
+python scripts/check.py --open
+```
 
 ## 运行 Rust 测试
 

@@ -9,7 +9,7 @@ export function sedges(){
  for(let j=0;j<2;j++){
   group('Lake_grasses_'+j,0,{estimated:true})
   const bank=meta.water[j]
-  const water=min(...bank.map(x=>plane(...x)))-.18
+  const water=meta.lakeLevels[j]
   for(let i=0;i<bank.length;i++){
    const a=bank[i],b=bank[(i+1)%bank.length]
    const dx=b[0]-a[0],dz=b[1]-a[1],d=Math.hypot(dx,dz)

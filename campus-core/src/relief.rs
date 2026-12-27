@@ -50,7 +50,13 @@ fn channel(u: f64, v: f64, h: f64) -> f64 {
     }
     let w = ramp(439., 445., u) * ramp(641., 659., v) * (1. - ramp(731., 746., v));
     let x = (u - channel_axis(v)).abs();
-    h * (1. - w * (1. - ramp(0., 11.5, x))) - 0.102 * w * (1. - ramp(0., 3.75, x))
+    // Blend the low strip into the rising western shoulder. A second
+    // cubic term removes a steep lip while preserving the crown, invert
+    // and the tangents at both limits of this estimated cross-section.
+    let t = (x / 11.5).min(1.);
+    let a = (16. * t).min(1.);
+    let shoulder = ramp(0., 1., t) + 1.7 * t * a * (2. - a) * (1. - t) * (1. - t);
+    h * (1. - w * (1. - shoulder)) - 0.102 * w * (1. - ramp(0., 3.75, x))
 }
 #[unsafe(no_mangle)]
 pub extern "C" fn lawn_height(u: f64, v: f64) -> f64 {
@@ -110,6 +116,18 @@ mod tests {
         assert!(lawn_height(channel_axis(704.), 704.) < -0.09);
         assert!(lawn_height(channel_axis(704.) + 4., 704.) > 0.08);
         assert_eq!(lawn_height(462., 758.), 0.);
+    }
+    #[test]
+    fn channel_shoulder_is_gradual() {
+        let mut steepest = 0.0_f64;
+        for row in 0..=420 {
+            for column in 0..=152 {
+                let (u, v) = (439. + column as f64 * 0.25, 641. + row as f64 * 0.25);
+                let rise = lawn_grade(u, v, 0).hypot(lawn_grade(u, v, 1));
+                steepest = steepest.max(rise);
+            }
+        }
+        assert!((0.31..0.38).contains(&steepest), "slope {steepest}");
     }
     #[test]
     fn derivative_and_speed() {

@@ -178,3 +178,15 @@
 !/scripts/limewash.mjs
 !/sources/lawn-bank-evidence.json
 !/scripts/perf.mjs
+!/scripts/avenue-detail.mjs
+!/scripts/health-frontage.mjs
+!/scripts/pond-edge.mjs
+!/scripts/red-bridge.mjs
+!/scripts/approach-test.mjs
+!/scripts/lakewalk-test.mjs
+!/scripts/mound-test.mjs
+!/sources/lawn-relief-evidence.json
+!/scripts/route.py
+!/scripts/stops.py
+!/scripts/strolls.mjs
+!/scripts/check.py

@@ -1,3 +1,5 @@
+import {heightOnGrade} from '../viewer/grade.js'
+import {southTrail} from './pond-edge.mjs'
 import {jumpStrip} from './trackside.mjs'
 import {swale} from './lawn-detail.mjs'
 import {blueStand,westGround} from './west-courts.mjs'
@@ -41,10 +43,13 @@ function bikes(areaId,start,end){
 // A worn footway on the south flank. The centreline is read in the reference
 // grid and constrained at the bank by the 2024 aerial in the school album.
 function lawnTrail(){
- const pts=smooth([[418,743],[460,747],[491,750],[521,743],[537,743],[553,748],[587,751],[608,748],[632,735],[649,732],[674,733],[693,739],[720,749],[741,751],[768,750],[809,746]],2,false)
+ // The arc continues through sparse trees to the curb. The last seven
+ // metres hidden by the canopy are an estimate, kept out of the roadway.
+ const pts=smooth([[380.2,756],[388.6,754],[396.1,750.2],[404.2,747],[412.3,743.7],[418,743],[460,747],[491,750],[521,743],[537,743],[553,748],[587,751],[608,748],[632,735],[649,732],[674,733],[693,739],[720,749],[741,751],[768,750],[809,746]],2,false)
  line(pts,2.34,0x9c9a65,.021)
  line(pts,1.79,0xb4af89,.033)
  const xy=pts.map(([x,z])=>loc(x,z))
+ meta.crossLawn={width:.975,routeIndex:meta.paths.length,estimated:true}
  meta.paths.push([.975,xy])
  let offset=.18
  for(let j=1;j<pts.length;j++){
@@ -67,12 +72,35 @@ function base(){
  const knoll=(s,t)=>ellipse(0,0,s.rx*t,s.rz*t,192).map(([u,v])=>[s.x+u*s.cos-v*s.sin,s.z+v*s.cos+u*s.sin])
  // Follow both curved banks with one continuous sheet in the main 0.5 m grid.
  const limits=[[437,588,753],[446,578,754],[470,561,755],[478,559,757.5],[484,557,760.5],[490,556,765],[500,553,781],[515,547,800],[530,541.5,817],[540,537,826],[550,531.5,832],[566,525,839],[586,522,840],[610,523,841],[627,525,839],[654,531,829],[670,537,819],[686,548,806],[706,560,791],[717,569,779],[724,572,769],[735,578,757],[744,583,754],[762,592,750],[781,601,740]]
+ // The lower grass strip shares its south contour with the water mask.
+ // Include breakpoints of the measured sections so an oblique shoreline
+ // does not cut across the field or leave a vertical step above the rocks.
+ const shelf=meta.knoll.bank
+ for(const [x] of shelf){
+  const i=limits.findIndex(p=>p[0]>x)
+  if(i<1||limits[i-1][0]===x)continue
+  const a=limits[i-1],b=limits[i],t=(x-a[0])/(b[0]-a[0])
+  limits.splice(i,0,[x,mix(a[1],b[1],t),mix(a[2],b[2],t)])
+ }
+ function bankRow(u,top,bottom,k,n){
+  const i=shelf.findIndex(q=>q[0]>=u)
+  const t=k/n
+  if(i<=0||i>=shelf.length)return mix(top,bottom,t)
+  const a=shelf[i-1],b=shelf[i],f=(u-a[0])/(b[0]-a[0])
+  const weight=min(1,i-1+f,shelf.length-i-f)
+  const end=mix(bottom,mix(a[1],b[1],f)-.09,weight)
+  // Concentrate the last 16 rows within the last few metres.
+  const density=min(1,(i-1+f)/3.4,(shelf.length-i-f)/3.4)
+  const pivot=mix(mix(top,end,1-16/n),end-8.6,density)
+  const w=1-16/n
+  return k<n-16?mix(top,pivot,t/w):mix(pivot,end,(k-n+16)/16)
+ }
  const grid=[],across=155
  for(let i=1;i<limits.length;i++){
-  const [a,l,r]=limits[i-1],[b,t,d]=limits[i],steps=Math.ceil((b-a)/(a<478?.57:1.8))
+  const [a,l,r]=limits[i-1],[b,t,d]=limits[i],steps=Math.ceil((b-a)/(a<478?.57:a>485&&a<718?1.19:1.8))
   for(let j=i===1?0:1;j<=steps;j++){
    const s=j/steps,u=mix(a,b,s),n=across*(u<=478?3:1)
-   grid.push(Array.from({length:n+1},(_,k)=>project('M',u,mix(mix(l,t,s),mix(r,d,s),k/n))))
+   grid.push(Array.from({length:n+1},(_,k)=>project('M',u,bankRow(u,mix(l,t,s),mix(r,d,s),k,n))))
   }
  }
  const boundary=[...grid.map(c=>c[0]),...grid.at(-1).slice(1),...grid.slice(0,-1).reverse().map(c=>c.at(-1)),...grid[0].slice(1,-1).reverse()]
@@ -110,14 +138,18 @@ function base(){
  meta.boundaries.push(pts.map(pt=>loc(...pt)))
  }
  use('W')
+ meta.lakeLevels=[]
  for(const [j,pts]of ponds.entries()){
- const level=min(...pts.map(q=>ground(...q)))-.18
+ const level=min(...pts.map(([x,z])=>heightOnGrade(x*meta.plane[1]+z*meta.plane[2],meta.profile)))-.18
+ meta.lakeLevels.push(level)
  group('Lake_edge_'+j,3)
  for(let i=0;i<pts.length;i++){
  const a=pts[i],b=pts[(i+1)%pts.length]
- quad(g(...a,.085),p(...a,level-.08),p(...b,level-.08),g(...b,.085),0x665c42)
+ const edge=j===1&&i>=7&&i<54?.009:.024
+ quad(g(...a,edge),p(...a,level-.08),p(...b,level-.08),g(...b,edge),0x665c42)
  }
- line(pts,.32,0x877c60,.049,true)
+ if(j===1)line(pts.slice(54).concat(pts.slice(0,8)),.22,0x877c60,.021)
+ else line(pts,.22,0x877c60,.026,true)
  group('Lake_'+j,1)
  flat(pts,0x408985,0,level)
  }
@@ -161,7 +193,6 @@ function grounds(){
  [[525,410],[540,418],[562,437],[595,454]],
  // The interior bank here is turf right up to the stone edge. In the
  // two opposite obliques the continuous path is on the far bank.
- smooth([[493,751],[511,797],[553,835],[592,845],[622,843],[665,820],[710,783],[719,750]],2,false),
  [[662,1013],[662,1096],[815,1095]],
  [[811,828],[830,828]],[[951,848],[1013,848],[1075,848]],[[809,932],[1009,946]],[[964,756],[1019,758],[1077,748]],
  [[1258.8,905],[1258.8,1039],[1250,1092]],[[1266,1024],[1016,1024]],
@@ -169,6 +200,7 @@ function grounds(){
  [[740,469],[763,489],[800,491]],[[895,388],[952,389],[997,402],[1007,443]],[[1286,612],[1416,612]],
  [[329,251],[327,271]],[[151,241],[435,237],[551,236]],[[151,498],[369,498]],[[151,903],[313,904]]
  ])minor(a,3.7)
+ southTrail()
  lawnTrail()
  // School main-campus map, lower-left corner of A2 to the lane north of E2.
  // Aerial images hide the centre of the path under the canopy. Width is inferred.
@@ -294,7 +326,7 @@ function grounds(){
  [[185,691],[217,662],[336,657],[438,661],[506,664],[603,665]],[[375,685],[376,636]],
  [[420,848],[411,924]],[[584,856],[575,908]],[[514,860],[522,881]],[[727,850],[747,879],[767,888]],
  [[786,225],[844,225],[916,201]],[[791,303],[830,305]],[[786,543],[824,543]],
- [[781,635],[917,638],[932,654]],[[245,850],[259,873],[293,872]],[[572,497],[565,569],[579,664]],
+ [[781,634.2],[801,632.9],[837,632.8],[851,635.4],[917,638],[932,654]],[[245,850],[259,873],[293,872]],[[572,497],[565,569],[579,664]],
  [[420,802],[432,798]],[[500,640],[513,691]],[[825,750],[815,916],[966,921]],
  [[678,260],[690,369],[718,488],[707,510],[708,676]]
  ])minor(a,4.6)
@@ -350,7 +382,7 @@ function court(x,z,axis=0,tennis=false){
  flat(shape,west?0x4479a8:tennis?0xb57964:area==='M'?0x647f98:0xbd806a,.065)
  flat(r(-15,-28,15,28),west?0x4184b4:tennis?0x518575:area==='M'?0x436c8b:0x59958a,.078)
  const mark=(ps,cl=false)=>line(ps,west?.113:.15,west?0xf4f4eb:0xf4e6cc,.106,cl)
- if(tennis){tennisNet(x,z);mark(r(-11,-24,11,24),true);mark(r(-8,-24,8,24),true);mark(r(-8,-13,8,13),true);mark([pt(0,-13),pt(0,13)])}
+ if(tennis){tennisNet(x,z,axis);mark(r(-11,-24,11,24),true);mark(r(-8,-24,8,24),true);mark(r(-8,-13,8,13),true);mark([pt(0,-13),pt(0,13)])}
  else {
  mark(r(-15,-28,15,28),true)
  flat(ellipse(x,z,3.62,3.62),west?0xcc6557:0xc27a51,.087)

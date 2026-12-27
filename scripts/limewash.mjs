@@ -11,6 +11,7 @@ export function limewash(groups){
   if(/BankPine|LeanPine|BankShade/.test(name))return 'northBank'
   if(u>71&&u<170&&v>938&&v<1084&&!/WestCypress|WestPlum/.test(name))return 'westGate'
   if(u>805&&u<1083&&v>258.1&&v<263.4)return 'teaching'
+  if(u>540&&u<650&&v>132&&v<248)return 'avenue'
   if(u>396&&u<821&&v>431&&v<495)return 'avenue'
   if(u>373&&u<392&&v>190&&v<317)return 'library'
   if(u>613&&u<825&&v>306&&v<512&&name==='Ginkgo')return 'avenue'

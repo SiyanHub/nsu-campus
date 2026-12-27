@@ -9,12 +9,16 @@ import {tube} from './landmarks.mjs'
 export function swale(){
  use('M')
  group('Lake_edge_swale',3)
- const axis=v=>terrain.channel_axis(v)
- const width=v=>(.88+.085*sin(v*.62)+.091*cos(v*.48))*Math.min(1,.15+(v-645)*.067)
- for(let v=645;v<749;v+=.5){
+ // The dark swale reaches the rounded south-west lip of the upper lake.
+ // The terminal slab at the opposite end stops short of the lower pond.
+ const axis=v=>v<645?431.875+(terrain.channel_axis(645)-431.875)*(v-638.6875)/6.3125:terrain.channel_axis(v)
+ const width=v=>(.88+.085*sin(v*.62)+.091*cos(v*.48))*Math.min(1,.74+(v-638.68)*.024)
+ const cuts=[638.6875,...Array.from({length:221},(_,j)=>639+j*.5)]
+ for(let i=1;i<cuts.length;i++){
+  const v=cuts[i-1],next=cuts[i]
   const point=(v,r,h)=>g(axis(v)+width(v)*r,v,h)
   for(let e of [-1,1]){
-   const a=point(v,0,.021),b=point(v+.5,0,.021),c=point(v+.5,e,.035),d=point(v,e,.035)
+   const a=point(v,0,.021),b=point(next,0,.021),c=point(next,e,.035),d=point(v,e,.035)
    if(e===1)quad(a,b,c,d,0x6b664b)
    else quad(a,d,c,b,0x6b664b)
   }
@@ -22,8 +26,8 @@ export function swale(){
  let seed=44545
  const r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
  group('Shore_stone_swale',3)
- for(let j=0;j<310;j++){
-  const v=649+r()*96,u=axis(v)+(j%2?1:-1)*(r()*.57+.48)*width(v)
+ for(let j=0;j<335;j++){
+  const v=639+r()*106,u=axis(v)+(j%2?1:-1)*(r()*.57+.48)*width(v)
   const w=.089+r()*.247,h=.051+r()*.086,z=.16+r()*.34,th=r()*6.28
   const b=ground(u,v),col=tone(0x9d997f,.71+r()*.43),mat=keys.indexOf('RiverStone')
   const loop=Array.from({length:7},(_,i)=>{
@@ -45,7 +49,7 @@ export function swale(){
   const z=746.95+i*.72
   quad(g(u-2.24,z-.328,.077),g(u-2.24,z+.323,.077),g(u+2.24,z+.323,.077),g(u+2.24,z-.328,.077),0xcdbea1)
  }
- meta.swale={grid:'M',along:[645,749],estimate:true,channelAt:[650,675,700,725,747].map(v=>[axis(v),v])}
+ meta.swale={grid:'M',along:[638.6875,749],estimate:true,channelAt:[638.6875,650,675,700,725,747].map(v=>[axis(v),v])}
 }
 // Banana-like large leaves next to the E2 planting visible on the two autumn
 // views. Split longitudinally into left and right blades, with open tears.

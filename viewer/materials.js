@@ -2,6 +2,7 @@ import {facadeGlass as glass,panes} from './glazing.js'
 import * as T from 'three'
 import {evening,spill,eveningGround,eveningWall} from './evening.js'
 import {assetBytes} from './binary.js'
+import {terrain} from './kernel.js'
 import {region,samples} from './foothills.js'
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js'
 let seed=909153
@@ -158,6 +159,19 @@ const leaf=`
  diffuseColor.rgb*=vec3(1.236,1.275,1.052)*light;
  totalEmissiveRadiance+=diffuseColor.rgb*(.031+.047*(1.-againstSky));
 `
+// Sample the same Rust surface that positions the camera and the mesh.
+// Half-float linear interpolation gives the grass roots a continuous 25 cm
+// grid without maintaining a third copy of the two relief formulas in GLSL.
+function grassHeights(){
+ const w=704,h=720,field=new Uint16Array(w*h)
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+  const u=432+i*.5,v=508+j*.5
+  field[j*w+i]=T.DataUtils.toHalfFloat(terrain.lawn_height(u,v)+terrain.bank_height(u,v))
+ }
+ const out=new T.DataTexture(field,w,h,T.RedFormat,T.HalfFloatType)
+ out.minFilter=T.LinearFilter;out.magFilter=T.LinearFilter;out.needsUpdate=true
+ return {value:out}
+}
 function glslGrade(){
  const {plane,profile}=window.campusData
  const f=v=>Number(v).toFixed(10)
@@ -168,20 +182,9 @@ function glslGrade(){
  }
  const mound=window.campusData.knoll
  if(mound?.lobes){
-  const {x,z,cos,sin,u,v,lobes}=mound
+  const {x,z,cos,sin,u,v}=mound
   source+='{vec2 localHill=vec2('+f(u)+','+f(v)+')+2.*mat2('+[cos,-sin,sin,cos].map(f)+')*(transformed.xz-vec2('+f(x)+','+f(z)+'));'
-  source+='if(all(lessThan(abs(localHill-vec2(610.,684.)),vec2(175.,155.)))){float gradeBefore=grade;'
-  for(const [cu,cv,ru,rv,shape,height] of lobes)source+='{vec2 r=(localHill-vec2('+f(cu)+','+f(cv)+'))/vec2('+f(ru)+','+f(rv)+');float a=max(0.,1.-dot(r,r));grade+='+f(height)+'*a*a*(1.+(1.-a)*'+f(shape)+');}'
-  if(mound.channel)source+=`
-    if(localHill.x<477.&&localHill.y>641.&&localHill.y<746.){
-     float z=localHill.y;
-     float axis=435.+11.1*smoothstep(638.,670.,z)+18.1*smoothstep(677.,717.,z)-3.*smoothstep(717.,756.,z);
-     float gap=abs(localHill.x-axis);
-     float w=smoothstep(439.,445.,localHill.x)*smoothstep(641.,659.,z)*(1.-smoothstep(731.,746.,z));
-     grade=mix(grade,gradeBefore,w*(1.-smoothstep(0.,11.5,gap)))-.102*w*(1.-smoothstep(0.,3.75,gap));
-    }
-   `
-  source+='}}\n'
+  source+='grade+=texture2D(raisedLawn,((localHill-vec2(432.,508.))*2.+.5)/vec2(704.,720.)).r;}\n'
  }
  for(const k of [mound?.lobes?null:mound,window.campusData.westRise])if(k)source+='{vec2 vHill=transformed.xz-vec2('+f(k.x)+','+f(k.z)+');vec2 hUV=mat2('+f(k.cos)+','+f(-k.sin)+','+f(k.sin)+','+f(k.cos)+')*vHill/vec2('+f(k.rx)+','+f(k.rz)+');float hillCap=max(0.,1.-dot(hUV,hUV));grade+='+f(k.rise)+'*hillCap*hillCap*(1.+(1.-hillCap)*'+f(k.shape||0)+');}\n'
  return source
@@ -287,12 +290,14 @@ export function style(mat,kind){
  }
  body+='\ndiffuseColor.rgb*=baseTint;\n'
  body+=soil?eveningGround:eveningWall(kind)
+ const heights=blade?grassHeights():null
  const key=family((kind==='Glass'||kind==='Lawn'||blade||plant?kind==='Blades'?'blades':plant?'leaf':kind:'base')+'\n'+body)
  mat.customProgramCacheKey=()=>key
  mat.onBeforeCompile=s=>{
  Object.assign(s.uniforms,shared)
+ if(blade)s.uniforms.raisedLawn=heights
  s.uniforms.baseTint={value:new T.Vector3(...tint)}
- s.vertexShader=(blade?'attribute vec2 rootXZ; uniform sampler2D groundMap;':'')+'varying vec3 campusPos;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+ s.vertexShader=(blade?'attribute vec2 rootXZ; uniform sampler2D groundMap, raisedLawn;':'')+'varying vec3 campusPos;\n'+s.vertexShader.replace('#include <begin_vertex>',`
  #include <begin_vertex>
  ${blade?`
  vec2 offset=floor((cameraPosition.xz-rootXZ+16.)/32.)*32.;

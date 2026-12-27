@@ -16,11 +16,11 @@ import shapely as sh
 
 LABELS = [
     ('成都东软学院','brush',.12), ('精勤博学  学以致用','brush',.075),
-    ('Neusoft','latin',.002), ('华天图书馆','brush',.07),
+    ('Neusoft','latin',.002), ('华天图书馆','brush',.07), ('華天圖書館','brush',.07),
     ('A1','latin',.04), ('A2','latin',.04), ('A7','latin',.053), ('C5','latin',.018),
     ('东软健康园','sans',.046), ('Neusoft Healthcare Park','latin',.012), ('15','latin',-.01),
 ] + [(text,'latin',.037) for text in ('F7','F8','F10','F16','F18')]
-OPEN = {'brush':'MaShanZheng-Regular.ttf','latin':'NotoSansSC[wght].ttf','sans':'NotoSansSC[wght].ttf'}
+OPEN = {'brush':'MaShanZheng-Regular.ttf','traditional':'LXGWWenKaiTC-Bold.ttf','latin':'NotoSansSC[wght].ttf','sans':'NotoSansSC[wght].ttf'}
 LOCAL = {'brush':'simkai.ttf','latin':'arialbd.ttf','sans':'simhei.ttf'}
 
 
@@ -76,8 +76,10 @@ def load_font(path, weight):
 
 
 def inscription(text, family, gap, font_dir, public):
+    if public and text == '華天圖書館':
+        family = 'traditional'
     path = font_dir / (OPEN if public else LOCAL)[family]
-    glyphs, cmap, em = load_font(path, 700 if public and family!='brush' else None)
+    glyphs, cmap, em = load_font(path, 700 if public and family in ('sans','latin') else None)
     cur = 0
     triangles, outlines = [], []
     for char in text:
@@ -97,7 +99,7 @@ def inscription(text, family, gap, font_dir, public):
             pts = np.vstack(rings)
             inds = ear.triangulate_float64(pts,np.cumsum(list(map(len,rings)),dtype='uint32'))
             triangles.extend(pts[inds].reshape((-1,3,2)).round(5).tolist())
-            if text.startswith('F') or text in ('Neusoft','C5','东软健康园','Neusoft Healthcare Park'):
+            if text.startswith('F') or text in ('Neusoft','C5','东软健康园','Neusoft Healthcare Park','華天圖書館'):
                 outlines.extend(rings)
     if not triangles:
         raise ValueError('No triangles for '+text)
@@ -106,7 +108,7 @@ def inscription(text, family, gap, font_dir, public):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--public',action='store_true',help='Use Ma Shan Zheng and Noto Sans SC')
+    parser.add_argument('--public',action='store_true',help='Use Ma Shan Zheng, LXGW WenKai TC and Noto Sans SC')
     parser.add_argument('--font-dir',type=Path,default=os.getenv('NSU_FONT_DIR'))
     parser.add_argument('--output',type=Path)
     args = parser.parse_args()
