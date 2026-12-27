@@ -15,7 +15,7 @@ let pruning=false,seed=75017
 const draw=()=>pruning?((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296):rand()
 const r=(a=0,b=1)=>a+(b-a)*draw()
 let captured=[]
-const habits={LeanPine:[4.24,17,15],BankPine:[4.24,17,15],BankShade:[2.55,6.97,13],BankWillow:[3.78,8.21,14],Sapling:[1.37,3.97,13],GateTree:[8.8,14.3,14],Canopy:[3.72,9.1,13],Grove:[3.6,9.1,14],Crown:[3.82,8.6,13],WestPlum:[3.82,8.6,13],WestCypress:[2.65,11.2,14],Ginkgo:[3.53,9.4,16],Cedar:[2.65,11.2,15],Willow:[3.96,9,14],Shrub:[1,.96,13],Hedge:[1,1.35,14]}
+const habits={BankTopiary:[.93,1.86,14],LeanPine:[4.24,17,15],BankPine:[4.24,17,15],BankShade:[2.55,6.97,13],BankWillow:[3.78,8.21,14],Sapling:[1.37,3.97,13],GateTree:[8.8,14.3,14],Canopy:[3.72,9.1,13],Grove:[3.6,9.1,14],Crown:[3.82,8.6,13],WestPlum:[3.82,8.6,13],WestCypress:[2.65,11.2,14],Ginkgo:[3.53,9.4,16],Cedar:[2.65,11.2,15],Willow:[3.96,9,14],Shrub:[1,.96,13],Hedge:[1,1.35,14]}
 export function plant(name,x,z,radius,height,yaw=r(0,6.283),sx=1){
  const [R,H]=habits[name],s=radius/R
  if(!groves.has(name))groves.set(name,[])
@@ -251,6 +251,23 @@ function youngTree(){
   }
  }
 }
+// A clipped crown on a visible short stem, repeatedly seen along the east
+// bend of the south lawn. The outside twigs stop at slightly different radii.
+function bankTopiary(){
+ const fork=new Vec(.018,.73,-.023)
+ stem(new Vec(0,-.08,0),fork,.068,.039,7)
+ for(let j=0;j<19;j++){
+  const theta=j*2.4,angle=r(-.12,.92),radius=.38*cos(angle)
+  const knot=new Vec(radius*cos(theta),.79+.42*sin(angle),radius*sin(theta))
+  stem(fork,knot,.016,.004,4)
+  for(let i=0;i<13;i++){
+   const a=theta+r(-.51,.51),k=(i+.05+r(0,.85))/13
+   const elev=Math.asin(2*k-1),width=.56*cos(elev)
+   const start=new Vec(width*cos(a),1.03+.48*sin(elev),width*sin(a))
+   sprig(start,a+r(-.41,.41),elev+.07,r(.27,.37),1.02,1.16)
+  }
+ }
+}
 function shrub(){
  for(let i=0;i<26;i++){
  let a=i*2.4,b=radial(a,r(.25,.76),r(.18,.7)*H)
@@ -306,13 +323,14 @@ export function treeLibrary(){
  pruning=raised||local
  group('Plant_'+name+(raised?'_trimmed':''),0,{},instances)
  type=name;[R,H,tex]=habits[name]
- variant=({LeanPine:0xbecbd4,BankPine:0xb6c8d1,BankShade:0xdae9bb,BankWillow:0xf1f7cb,Sapling:0xf8ffdc,GateTree:0xe7f4cb,Canopy:0xedf4ff,Grove:0xf3faff,Crown:0xffefb7,WestPlum:0xb057cb,WestCypress:0xd9edb8,Ginkgo:0xfbdf8a,Cedar:0xbedaff,Willow:0xeaffc2,Hedge:0xddeacc,Shrub:0xe3eab9})[name]
+ variant=({BankTopiary:0xc1e1b1,LeanPine:0xbecbd4,BankPine:0xb6c8d1,BankShade:0xdae9bb,BankWillow:0xf1f7cb,Sapling:0xf8ffdc,GateTree:0xe7f4cb,Canopy:0xedf4ff,Grove:0xf3faff,Crown:0xffefb7,WestPlum:0xb057cb,WestCypress:0xd9edb8,Ginkgo:0xfbdf8a,Cedar:0xbedaff,Willow:0xeaffc2,Hedge:0xddeacc,Shrub:0xe3eab9})[name]
  if(name==='GateTree')overhang()
  else if(name==='Cedar')cedar(raised)
  else if(name==='LeanPine'||name==='BankPine')bankPine()
  else if(name==='BankShade'||name==='BankWillow')bankShade(name==='BankWillow')
  else if(name==='WestCypress')cypress()
  else if(name==='Sapling')youngTree()
+ else if(name==='BankTopiary')bankTopiary()
  else if(H<2)shrub()
  else canopy(raised)
  if(!['Shrub','Hedge'].includes(name))coats.push({name,instances,trunks:captured})

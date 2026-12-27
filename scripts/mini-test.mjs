@@ -90,19 +90,40 @@ try{
  assert.equal((await mapState()).scope,'near')
  await click('#landscapeStops')
  await p.screenshot({path:dir+'menu.jpg',quality:91})
+ // Use real pointer hit tests. An overlapping search box used to intercept
+ // clicks on the top rows of the location menu on laptops.
+ async function menuTarget(id){
+  const target=p.locator('[data-land="'+id+'"]')
+  const hit=await target.evaluate(b=>{
+   b.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})
+   const r=b.getBoundingClientRect(),x=r.x+r.width*.5,y=r.y+r.height*.5
+   const actual=document.elementFromPoint(x,y)
+   return {x,y,ok:actual?.closest('[data-land]')===b,element:actual?.outerHTML.slice(0,70)}
+  })
+  assert(hit.ok,id+' covered by '+hit.element)
+  return hit
+ }
  const names=await p.locator('#localMenu button').evaluateAll(bs=>bs.map(b=>b.dataset.land))
- for(const name of ['KNOLL','METALTREE','TERRACE','T','LAKERD','ARCADE','C7','DINING','FMIRROR','GROVE','FSTAIRS'])assert(names.includes(name),name)
+ for(const name of ['KNOLL','METALTREE','TERRACE','C7DECK','DORME','T','LAKERD','ARCADE','C7','DINING','FMIRROR','GROVE','FSTAIRS'])assert(names.includes(name),name)
+ for(const [width,height] of [[1280,720],[1024,640],[853,544],[487,764],[1480,850]]){
+  await p.setViewportSize({width,height})
+  await d.tick(2)
+  for(const id of names)await menuTarget(id)
+  await menuTarget(names[0])
+  if(width===1280)await p.screenshot({path:dir+'menu-short.jpg',quality:90})
+ }
  let prev=point(await d.tick(2))
  for(const [i,id]of names.entries()){
-  if(i)await d.click('#landscapeStops')
-  await d.click('[data-land="'+id+'"]')
+  if(i)await click('#landscapeStops')
+  const hit=await menuTarget(id)
+  await p.mouse.click(hit.x,hit.y)
   const s=await d.tick(2)
   assert.equal(s.mode,'walk')
   assert.equal(+s.layer,0)
   assert(metres(prev,point(s))>1,id)
   prev=point(s)
   out.stops.push({id,position:prev,eye:s.camera.split(',').map(Number),yaw:+s.heading,pitch:+s.pitch})
-  if(['TERRACE','T','LAKERD','ARCADE','C7','DINING','FMIRROR','FSTAIRS','KNOLL'].includes(id))await d.store(dir+id+'.jpg')
+  if(['TERRACE','C7DECK','DORME','T','LAKERD','ARCADE','C7','DINING','FMIRROR','FSTAIRS','KNOLL'].includes(id))await d.store(dir+id+'.jpg')
  }
  assert.equal(d.requests.length+d.errors.length,0)
  console.log(out.stops.length+' starting points, click errors (m)',out.picks.map(p=>p.miss))

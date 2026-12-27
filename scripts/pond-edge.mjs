@@ -3,7 +3,8 @@
 // fixtures, bounds of plant clusters and individual rocks are estimates.
 import {group,meta,ground,use,loc,p,g,face,post,box,line,plane,smooth,tone,PI,cos,sin,mix} from './mesh.mjs'
 import {project} from './plan.mjs'
-const lights=[[490.4,752.2],[507.1,790.9],[542,827.9],[597.6,846.9],[646.4,833.2],[681.8,809.8],[713,777.5]]
+// Reprojected from the autumn oblique. Set back from the walking ribbon.
+const lights=[[497.3,770.04],[514.21,800.41],[541.38,826.98],[589.75,848.52],[623.64,845.30],[650.16,830.91],[682.27,808.95],[710.49,785.67],[726.95,762.73]]
 const path=[[492.84,748.62],[511,797],[553,835],[592,845],[622,843],[665,820],[710,783],[719.48,748.06]]
 export function southTrail(){
  const trail=smooth(path,2,false)
@@ -34,6 +35,7 @@ export function southLanterns(){
   post(u,v,.466,base+4.21,base+4.28,0xb5bcba,12,.163)
   const q=loc(u,v)
   meta.plants.push(q)
+  ;(meta.streetLights??=[]).push([q[0],base+4.01,q[1]])
  }
 }
 // Build each rock from a few offset rings. The lower rings are buried,
@@ -125,13 +127,55 @@ export function softShore(){
  }
  Object.assign(meta.southWalk,{stones:rocks,cobbles:small})
 }
+// x anchors are the column of the crown in the uncropped 1920px autumn
+// view. Water-side stems stay within the bank. Older summer images show
+// much denser growth, particularly near u=520. Leave the 2025 gaps open.
+const shorelineForms=[
+ [1259,493.56,767.43,.90,1.38],[1254,495.3,768.08,.86,1.74],
+ [1247,497.11,773.8,.97,1.46],[1213,506.58,791.21,.55,.89],
+ [1160,524.8,815.1,1.03,1.41],[1154,527.3,817.42,.85,1.09],
+ [1098,550.63,835.33,.86,1.83,'Sapling'],
+ [1045,572.18,846.38,.80,1.74,'BankTopiary'],
+ [1032,577.6,848.1,2.02,5.26,'BankShade'],
+ [983,598.46,850.5,.88,1.68,'BankTopiary'],[977,600.88,851.1,.64,1.05],
+ [903,631.51,843.76,1.06,1.78],[900,633,841.6,.63,.83],
+ [844,655.27,829.43,.92,1.77,'BankTopiary'],
+ [808,669.23,819.51,.78,1.91,'BankTopiary'],
+ [755,689.11,805.25,.84,1.95,'BankTopiary'],
+ [732,697.35,799.35,.87,2.04,'BankTopiary'],
+ [710,705.24,793.03,.94,1.95,'BankTopiary'],
+ [694,710.62,789.84,.70,1.91,'BankTopiary'],[681,714.64,782.99,1.07,1.34],
+ [677,715.6,781.14,.93,1.21],[670,717.7,778.2,.91,1.59],
+ [667,718.55,776.77,.68,1.65],
+ // Two small uprights on the grass side of the path.
+ [1153,524.4,802.81,.68,2.28,'Sapling'],[1167,520.89,801.6,.86,1.17]
+]
 export function southPlanting(plant,free){
+ const minStem=(form,r)=>form==='Shrub'?r*.37:.47
+ const register=[]
+ for(const [col,u,v,r,h,form='Shrub'] of shorelineForms){
+  const [x,z]=project('M',u,v)
+  let placed=false
+  for(let i=0;!placed&&i<72;i++){
+   const a=2.4*i+.08*col,d=i?.131*Math.sqrt(i):0
+   const A=x+d*cos(a),B=z+d*sin(a)
+   const clearance=form==='BankShade'?1.22:r
+   if(!clearPath([A,B],clearance)||!free(A,B,.14)||meta.plants.some(([j,k])=>(A-j)**2+(B-k)**2<(.21+minStem(form,r))**2))continue
+   plant(form,A,B,r,h,col*.14)
+   if(h>1.2)meta.plants.push([A,B])
+   register.push({col,form,x:A,z:B,height:h,radius:r,adjustment:d})
+   placed=true
+  }
+  if(!placed)throw Error('Lake edge planting intersects path at '+col)
+ }
+ meta.southWalk.reference='sources/south-verge.json'
+ meta.southWalk.forms=register
  let count=0
  for(const [x,z,r,h,a] of sections){
-  if(clearPath([x,z],r)&&free(x,z,.25)&&!meta.plants.some(([u,v])=>(x-u)**2+(z-v)**2<(r+.16)**2)){
+  if(!register.some(q=>(q.x-x)**2+(q.z-z)**2<(q.radius+r*.6)**2)&&clearPath([x,z],r)&&free(x,z,.25)&&!meta.plants.some(([u,v])=>(x-u)**2+(z-v)**2<(r+.16)**2)){
    plant('Shrub',x,z,r,h,a)
    count++
   }
  }
- meta.southWalk.shrubs=count
+ meta.southWalk.shrubs=count+register.filter(t=>t.form==='Shrub'||t.form==='BankTopiary').length
 }

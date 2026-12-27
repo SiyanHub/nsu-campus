@@ -66,5 +66,5 @@ report=dict(limit_m=8,starts=results,minimumCentre=min(q['centre']for q in resul
 Path('checks/visibility.json').write_text(json.dumps(report,indent=1),encoding='utf8')
 print(len(results),'walk starts, shortest view',report['minimumCentre'],'m, shortest headroom over eye',report['minimumAboveEye'],'m, capped at 8 m')
 failures=[k for k in results if k['centre']<3 or k['clear']<6 or k['overhead']<.38]
-assert len(starts)>=26 and len({s['id']for s in starts})==len(starts)
+assert len(starts)>=30 and len({s['id']for s in starts})==len(starts)
 assert not failures,failures

@@ -55,18 +55,20 @@ export function trackRailings(){
  wireSegments.push({area:'M',name:'long jump',points:[[1358,1176],[1377,1182],[1449,1182],[1470,1173]],base:.24,top:2.25})
  const f=siteFrame('M',1414,789.1)
  group('Gate_track_podium')
- f.column(0,0,6.196,1.845,-.117,.165,0xbfbba7,paint.concrete)
- f.column(0,0,6.015,1.646,.164,.292,0xd4d3ca,paint.granite)
- f.column(0,0,5.962,1.605,.291,.329,0x9b8a77)
+ // 20240914_085042: one low, reddish-brown plinth with a narrow lip.
+ // The footprint and the collision perimeter stay in the same local frame.
+ f.column(0,0,6.16,1.816,-.117,.194,0x894932)
+ f.column(0,0,6.19,1.844,.194,.216,0xa36a52)
+ for(let i=-2;i<=2;i++)f.column(1.12*i,.909,.009,.004,.055,.193,0x62362a)
  f.solid(-3.095,-.922,3.095,.922)
  for(let i=-1;i<=1;i++){
   const X=i*2.198,H=i===0?18.14:17.08
-  f.post(X,0,.197,.324,.513,0xb8bcbf,paint.steel,10,.154)
-  f.post(X,0,.103,.51,H,0xd3d6d6,paint.steel,10,.063)
+  f.post(X,0,.105,.214,H,0xd3d6d6,paint.steel,12,.063)
   f.post(X,0,.103,H-.054,H+.016,0xb9bfc2,paint.steel,10)
   f.post(X,0,.097,H+.016,H+.069,0xc7cbce,paint.steel,10,.03)
-  f.column(X,.099,.051,.028,1.13,1.366,0x8d9594,paint.steel)
-  f.tube([X,.827,.108],[X,H,.084],.004,0xc9c6b6,0,4)
+  f.column(X,.099,.057,.028,1.12,1.353,0x8d9594,paint.steel)
+  f.tube([X,1.235,.109],[X+.069,1.214,.185],.011,0xb7b8b1,paint.steel,6)
+  f.tube([X,1.238,.124],[X,H,.084],.004,0xe0d9c8,0,5)
   fabric(f,H-.123,X,i===0)
  }
 }

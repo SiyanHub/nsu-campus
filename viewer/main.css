@@ -275,7 +275,7 @@ body.sphereClean #spherical{visibility:hidden}
 #guidedWalks{color:#15342a;background:#eddbb0;padding:0 13px}
 #trail #guidedWalks:hover{background:#ffeec7}
 #localMenu{min-width:100%;position:absolute;bottom:52px;left:-6px;right:-6px;color:#204036;background:#fffef9f8;border-radius:15px;padding:11px 7px 7px;box-shadow:0 9px 26px #0a241f40;backdrop-filter:blur(18px)}
-#localMenu>span{display:block;padding:3px 10px 7px;font-size:11px;letter-spacing:.08em;color:#63766b}
+#localMenu>div>span{display:block;padding:3px 10px 7px;font-size:11px;letter-spacing:.08em;color:#63766b}
 #localMenu [data-land]{height:36px;width:100%;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;padding:0 10px;color:#14392f}
 #localMenu button small{font-size:12px;color:#50695d;margin-left:12px;font-weight:400}
 #trail #localMenu button:hover,#localMenu button:focus-visible{background:#deeade}
@@ -311,8 +311,15 @@ body.sphereClean #spherical{visibility:hidden}
 @media(max-width:1150px){#view.walk~#bottom #hint{font-size:11px;letter-spacing:0}}
 @media(max-width:950px){#view.walk~#bottom #hint span{display:none}}
 
-#localMenu:not([hidden]){width:425px;max-width:calc(100vw - 40px);max-height:calc(100vh - 205px);overflow:auto;display:grid;grid-template-rows:repeat(15,auto);grid-auto-flow:column;gap:1px 8px}
+#localMenu:not([hidden]){width:425px;max-width:calc(100vw - 40px);max-height:calc(100vh - 205px);overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;overscroll-behavior:contain;scrollbar-width:thin}
+#trail:has(#localMenu:not([hidden])){z-index:15;opacity:1;pointer-events:auto}
+#localMenu>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+#localMenu>div>span{position:sticky;top:-11px;padding-top:7px;background:#fffef9;z-index:1}
+#localMenu>div [data-land]{width:100%;line-height:1.25;white-space:nowrap;flex-shrink:0}
+#localMenu>div [data-land] small{margin-left:6px}
+@media(max-height:865px){#localMenu>div [data-land]{height:32px}}
+@media(max-height:780px){#localMenu>div [data-land]{height:30px}#localMenu>div [data-land] small{font-size:11px}}
 #localMenu [data-land]{width:auto;font-size:13px;border-radius:9px}
 #localMenu small{font-variant-numeric:tabular-nums}
-@media(max-width:508px){#localMenu:not([hidden]){width:222px;display:block;max-height:54vh}}
+@media(max-width:508px){#localMenu:not([hidden]){width:225px;display:block;max-height:min(54vh,calc(100vh - 226px))}#localMenu>div+div{margin-top:10px}}
 #view.walk~#bottom #hint{pointer-events:auto}

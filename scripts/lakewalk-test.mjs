@@ -2,6 +2,7 @@
 // centre alone would miss a covered bend and obstacles at the walking edge.
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
+import {project} from './plan.mjs'
 import {collision} from '../viewer/walk.js'
 import {exportFile} from './release-mode.mjs'
 const data=JSON.parse(readFileSync(exportFile('campus.json')))
@@ -41,6 +42,19 @@ for(const side of [0,margin*.5,-margin*.5,margin,-margin])for(const reverse of [
    results.steps++
   }
  }
+}
+if(name==='southWalk'){
+ const {lights,forms}=data.southWalk
+ assert.equal(lights.length,9)
+ assert.equal(forms.filter(q=>q.form==='BankTopiary').length,8)
+ assert(forms.every(r=>r.adjustment<1.11))
+ for(const [u,v]of lights){
+  const [x,z]=project('M',u,v)
+  assert(world(x,z),'lamp must be solid')
+  assert.equal(data.streetLights.filter(([x1,,z1])=>Math.hypot(x1-x,z1-z)<2.5).length,1)
+  assert.equal(data.obstacles.filter(q=>q.id==='lake-light').length,0)
+ }
+ Object.assign(results,{lamps:lights.length,plantAnchors:forms.length})
 }
 if(name==='crossLawn'){
  const {rows,stones,pitch,minLongitudinalGap}=data.crossLawn

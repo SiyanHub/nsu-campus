@@ -33,18 +33,29 @@ function mound(x,z,h){
  return terrain.relief(u,v,rise,h.shape||0)
 }
 // Return a signed offset. The lake landing is below the old bank in places.
+function nearPlatform(x,z,data){
+ if(!data.lakeTerrace)return null
+ const inside=h=>Math.abs(x-h.x)<=7&&Math.abs(z-h.z)<=7
+ const primary=data.lakeTerrace
+ if(inside(primary))return primary
+ if(data.lakeTerraces)for(const other of data.lakeTerraces)if(inside(other))return other
+ return null
+}
 export function terraceRise(x,z,data){
- const h=data.lakeTerrace
- if(!h||Math.abs(x-h.x)>6||Math.abs(z-h.z)>6)return 0
- const dx=x-h.x,dz=z-h.z,u=515.3+2*(dx*h.cos+dz*h.sin),v=925+2*(dz*h.cos-dx*h.sin)
+ const h=nearPlatform(x,z,data)
+ if(!h)return 0
+ // Use the plan origin. Stored feature centres are rounded to millimetres,
+ // which can misclassify contacts right on the lip by one whole riser.
+ const g=data.grid.M,a=g.a*Math.PI/180,c=Math.cos(a),s=Math.sin(a)
+ const dx=(x-g.x)/g.k,dz=(z-g.z)/g.k,u=g.u+dx*c+dz*s,v=g.v+dz*c-dx*s
  const y=landHeight(x,z,data)
  return terrain.terrace_height(u,v,y,h.level)-y
 }
 export function terraceHit(ray,t,data){
- const h=data.lakeTerrace,d=ray.direction,o=ray.origin
- if(!h||!Number.isFinite(t)||d.y>=-.06)return t
+ const d=ray.direction,o=ray.origin
+ if(!Number.isFinite(t)||d.y>=-.06)return t
  const x=o.x+d.x*t,z=o.z+d.z*t
- if(Math.abs(x-h.x)>6||Math.abs(z-h.z)>6)return t
+ if(!nearPlatform(x,z,data))return t
  // Correct the hit distance against the uneven sloped apron, with a
  // fallback for glancing rays that would cross the outline mid-step.
  let q=t

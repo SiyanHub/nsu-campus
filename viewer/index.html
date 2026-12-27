@@ -46,10 +46,12 @@
   <button id="landscapeStops" aria-controls="localMenu" aria-expanded="false" title="跳到三维场景中的步行位置"><span data-ico="lake"></span>校园地点 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8 6 4 10 8"/></svg></button>
   <button id="guidedWalks" title="选择一条连续步行路线">步行路线</button>
   <div id="localMenu" hidden>
+   <div role="group" aria-label="校园景点">
    <span>步行起点</span>
    <button data-land="KNOLL">情人坡 <small>踏石小径</small></button>
    <button data-land="METALTREE">金属树 <small>朝钟楼</small></button>
    <button data-land="TERRACE">亲水平台 <small>C5 湖岸</small></button>
+   <button data-land="C7DECK">东侧平台 <small>C7 湖岸</small></button>
    <button data-land="LAKERD">南湖竹带 <small>D5 旁</small></button>
    <button data-land="HILLCREST">西坡顶 <small>向东看</small></button>
    <button data-land="PINES">北岸松林 <small>坡脚草坪</small></button>
@@ -61,7 +63,10 @@
     <button data-land="A11">华天图书馆 <small>东门</small></button>
     <button data-land="HALLWAY">E5 教学楼 <small>南侧校道</small></button>
     <button data-land="ARCADE">A8 弧廊 <small>红柱台阶</small></button>
+   </div>
+   <div role="group" aria-label="校门、教学区与健康园">
     <span>校门、教学区与健康园</span>
+    <button data-land="DORME">D12 东翼 <small>南侧门廊</small></button>
     <button data-land="DINING">A9 食堂 <small>南门外</small></button>
     <button data-land="C7">南湖教学区 <small>C7 外廊</small></button>
     <button data-land="FMIRROR">F2 镜池 <small>门前露台</small></button>
@@ -76,6 +81,7 @@
     <button data-land="E3FIELD">运动场 <small>E3 楼南</small></button>
     <button data-land="FSTAIRS">活动中心 <small>F12 大台阶</small></button>
     <button data-land="F6">健康园图书馆 <small>F6</small></button>
+   </div>
   </div>
  </div>
  <button id="lastSpot" class="jump" title="上一处 ([)">‹</button>

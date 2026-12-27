@@ -366,29 +366,62 @@ function grounds(){
 import {goal,hoop,tennisNet,perimeter} from './wirework.mjs'
 function field(){
  use('M');group('Stadium',3)
- const x=1414,z=979
- const oval=r=>[...ellipse(x,z-84.39,r,r,42,PI,PI*42/41),...ellipse(x,z+84.39,r,r,42,0,PI*42/41)]
- exclude(oval(111))
+ const x=1414,z=979,tangent=84.39
+ const arc=(u,v,r,a,span,n)=>ellipse(u,v,r,r,n+1,a,span*(n+1)/n)
+ const oval=(r,n=80)=>[...arc(x,z-tangent,r,PI,PI,n),...arc(x,z+tangent,r,0,PI,n)]
+ // Keep the original exclusion polygon, independent of curve tessellation.
+ exclude(oval(111,41))
  exclude(rect(1270,884,1319,1076))
- flat(oval(109),0x378574,.055)
- flat(oval(94),0xbe5145,.076)
- pad(x-94,z-138,x-73,z+138,0xbd5149,.078)
- for(let k=0;k<=8;k++){const a=73+k*2.44;line(oval(a),.145,0xf9e2cf,.099,true);line([[x-a,z-139],[x-a,z+139]],.147,0xf6e1cc,.103)}
- flat(oval(72.97),0x538852,.105)
- for(let i=0;i<14;i++)pad(x-68,z-105+i*15,x+68,z-90+i*15,i%2?0x5b984f:0x639e54,.113)
- const mark=(pts,c=true)=>line(pts,.26,0xf2eee0,.127,c)
- mark(rect(x-68,z-105,x+68,z+105));mark([[x-68,z],[x+68,z]],false);mark(ellipse(x,z,18.3,18.3,42))
- for(let s of [-1,1]){
- const end=z+s*105
- mark(rect(x-40.32,end,x+40.32,end-s*33));mark(rect(x-18.3,end,x+18.3,end-s*11))
- let a=ellipse(x,end-s*22,18.3,18.3,20,-s*.649,-s*1.843)
- mark(a,false);flat(ellipse(x,end-s*22,.36,.36,10),light,.129)
- for(let e of [-7.32,7.32])post(x+e,end,.14,ground(x+e,end),ground(x+e,end)+2.44,light,6)
- goal(x,end,s,ground(x,end))
- box(x-7.42,end-.12,x+7.42,end+.12,ground(x,end)+2.4,ground(x,end)+2.56,light)
- for(let i=0;i<4;i++)line([[x+73,z+s*84-i*1.3],[x+92.5,z+s*84-i*1.3]],.14,light,.124)
+ flat(oval(109),0x338a78,.055)
+ // The red surface continues through the two D-shaped areas beyond the goals.
+ const rubber=0xcf5546,paint=0xf6f1e7
+ flat(oval(94),rubber,.076)
+ pad(x-94,z-138,x-73,z+138,rubber,.078)
+ for(let i=0;i<=8;i++){
+  const radius=73+i*2.44
+  line(oval(radius),.113,paint,.099,true)
+  // Only the two extensions of the sprint lanes need a second stroke.
+  for(const sign of [-1,1])line([[x-radius,z+sign*tangent],[x-radius,z+sign*138]],.113,paint,.102)
  }
- for(const v of [z-132,z-99,z,z+92,z+135])line([[x-92.6,v],[x-73,v]],.2,0xfff3d7,.116)
+ // Recessed drainage strip immediately outside the turf. The short slots
+ // are visible along the near touchline in the 2025 overhead photograph.
+ for(const sign of [-1,1]){
+  const u=x+sign*72.51
+  pad(u-.257,z-tangent,u+.257,z+tangent,0xb44937,.084)
+  for(let i=-84;i<=84;i++)pad(u-.092,z+i-.135,u+.092,z+i+.135,0x733728,.095)
+ }
+ // 13 alternating strips from the halfway line to each goal. Clip each
+ // end to the track radius and leave a short apron behind the white line.
+ const edge=v=>Math.sqrt(72.19**2-max(abs(v)-tangent,0)**2)
+ for(let i=-13;i<13;i++){
+  const a=i===-13?-107.6:i*105/13,b=i===12?107.6:(i+1)*105/13
+  const n=max(abs(a),abs(b))>tangent?6:1
+  const green=i%2?0x78ad5b:0x57904f
+  for(let j=0;j<n;j++){
+   const u=mix(a,b,j/n),v=mix(a,b,(j+1)/n),r=edge(u),s=edge(v)
+   quad(g(x-r,z+u,.113),g(x-s,z+v,.113),g(x+s,z+v,.113),g(x+r,z+u,.113),green)
+  }
+ }
+ const mark=(pts,closed=false)=>line(pts,.227,paint,.127,closed)
+ mark(rect(x-68,z-105,x+68,z+105),true)
+ mark([[x-68,z],[x+68,z]])
+ mark(ellipse(x,z,18.3,18.3,60),true)
+ flat(ellipse(x,z,.23,.23,12),paint,.129)
+ for(const s of [-1,1]){
+  const end=z+s*105
+  for(const [r,d] of [[40.32,33],[18.3,11]])mark([[x-r,end],[x-r,end-s*d],[x+r,end-s*d],[x+r,end]])
+  const a=Math.asin(11/18.3)
+  mark(arc(x,end-s*22,18.3,-s*a,-s*(PI-2*a),22))
+  flat(ellipse(x,end-s*22,.23,.23,12),paint,.129)
+  for(const e of [-1,1]){
+   mark(arc(x+e*68,end,2,e===1?PI:0,s*e*PI/2,10))
+   post(x+e*7.32,end,.14,ground(x+e*7.32,end),ground(x+e*7.32,end)+2.44,light,8)
+  }
+  goal(x,end,s,ground(x,end))
+  box(x-7.42,end-.12,x+7.42,end+.12,ground(x,end)+2.4,ground(x,end)+2.56,light)
+  for(let i=0;i<4;i++)line([[x+73,z+s*84-i*1.3],[x+92.5,z+s*84-i*1.3]],.113,paint,.108)
+ }
+ for(const v of [z-132,z-99,z,z+92,z+135])line([[x-92.6,v],[x-73,v]],.113,paint,.108)
  stands()
 }
 const slate2=0x50616a

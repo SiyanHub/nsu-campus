@@ -240,18 +240,8 @@ export function oldHall(y,title){
 }
 // Simple corner benches along the two walks. Position and count are indicative.
 export function bankDetails(){
- // The west two are visible in K. The eastern pair on the
- // same planted margin, the count and locations are approximate.
- for(const [u,v,h]of [[605.4,839.8,3.29],[625,843.6,3.52],[659.7,826,3.31],[687.6,806,3.52]]){
-  const y=ground(u,v),top=y+h
-  post(u,v,.27,y-.1,y+.19,0x7f8074,8)
-  post(u,v,.142,y+.17,y+.7,0x435248,8,.119)
-  post(u,v,.098,y+.65,top-.28,0x9da491,8,.076)
-  post(u,v,.12,top-.33,top-.27,0x6e8578,7,.266)
-  post(u,v,.228,top-.27,top-.054,0xecebd9,9,.275)
-  post(u,v,.37,top-.05,top+.08,0x425e51,9,.08)
-  meta.obstacles.push({id:'lake-light',pts:rect(u-.23,v-.23,u+.23,v+.23).map(q=>loc(...q))})
- }
+ // The single row of shore lights and their stem colliders are laid out
+ // with the planting in pond-edge. Keep these bench clearances separate.
  for(const [x,z,angle]of [[435.57,538.02,-.52],[491,568,-.22],[628,533,.13],[699,570,.68],[736,596,.62],[617,738,-.12],[567,824,.17]]){
   const y=ground(x,z),c=Math.cos(angle),s=Math.sin(angle)
   const at=(a,b,h)=>p(x+a*c-b*s,z+a*s+b*c,y+h)

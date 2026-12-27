@@ -83,6 +83,9 @@ export function assign(name,base,hex,nx,ny,nz){
  if([{v:0xa0666c},{v:0x754750},{v:0xcd9391}].some(o=>o.v===hex))return [0,hex]
  if([0x325c70,0x487182,0x355c75,0x3c5b6a,0x739ca9].includes(hex))return [11,hex]
  if(name==='Courts_west_parking'&&hex===0xd4d6c7)return [keys.indexOf('GrassPaver'),0xfafcfc]
+ // Use the neutral Rust grain for the track and the two shades of artificial
+ // turf. The natural lawn material would replace both greens with one tint.
+ if(name==='Stadium'&&[0x338a78,0xcf5546,0xb44937,0x78ad5b,0x57904f].includes(hex))return [keys.indexOf('SportSurface'),hex]
  if(name==='Stadium_jump'&&[0x96a997,0x8e5153].includes(hex))return [keys.indexOf('SportSurface'),hex]
  if(name==='Courts_main'&&[0x4479a8,0x4184b4,0xcc6557,0xce5449].includes(hex))return [keys.indexOf('SportSurface'),hex]
  if(name==='Neusoft_roundabout'){

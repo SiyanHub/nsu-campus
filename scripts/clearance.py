@@ -19,12 +19,14 @@ def floor(scene,points):
  y=np.where((raw>=profile[0,0])&(raw<=profile[-1,0]),np.interp(raw,*profile.T),raw)
  from groundshape import rises
  y=y+rises(scene,x,z)
- t=scene.get('lakeTerrace')
- if t:
-  ids=np.where((np.abs(x-t['x'])<=6)&(np.abs(z-t['z'])<=6))[0]
+ landings=scene.get('lakeTerraces') or ([scene['lakeTerrace']] if scene.get('lakeTerrace') else [])
+ for t in landings:
+  ids=np.where((np.abs(x-t['x'])<=7)&(np.abs(z-t['z'])<=7))[0]
   if ids.size:
-   dx=x[ids]-t['x'];dz=z[ids]-t['z']
-   u=515.3+2*(dx*t['cos']+dz*t['sin']);v=925+2*(dz*t['cos']-dx*t['sin'])
+   g=scene['grid']['M']
+   c=np.cos(np.deg2rad(g['a']));sn=np.sin(np.deg2rad(g['a']))
+   dx=(x[ids]-g['x'])/g['k'];dz=(z[ids]-g['z'])/g['k']
+   u=g['u']+dx*c+dz*sn;v=g['v']+dz*c-dx*sn
    join=np.interp(u,*np.asarray(t['join']).T)
    inside=(v>=t['front'])&(v<=join)&(u>=t['left'])&(u<=t['right'])
    inside&=(v>=t['heel'])|((u>=t['west'])&(u<=t['east']))
