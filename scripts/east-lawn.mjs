@@ -5,6 +5,7 @@
 import {meta,loc,g,p,box,pad,line,post,quad,face,rect,flat,rand,smooth,tone,group,use,ground} from './mesh.mjs'
 import {project} from './plan.mjs'
 import {plant} from './botany.mjs'
+import {d12Front,d12Trees} from './d12-front.mjs'
 const {abs,min,max,round,hypot,sin,cos}=Math
 const white=0xf5f2ea,reed=0x903e34,red=0xa74036,rim=0x802526,granite=0xb6ada0
 const frame=0x20272a,louvre=0x8a8c83,ash=0x979992
@@ -230,6 +231,7 @@ export function eastPlaza(exclude){
  meta.eastCourt={refs:['HILL','L','NSU 4554','NSU E8332BFE'],paths,estimated:true,windowRows:4,westBays:6,westEave:eave,roofRise,mainSquare:lower.map(q=>loc(...q)),fan:start.map(q=>loc(...q))}
 }
 export function plazaCanopy(){
+ d12Trees()
  // Avoid repeated hallmarks across different buildings. Heights here are assumed.
  for(const [name,u,v,r,h]of [['Crown',820.8,609.9,2.49,6.61],['Grove',817,632.6,3.57,8.61],
   ['Sapling',842.12,647.1,1.53,5.16],['Crown',842.3,676.7,2.23,6.48],['Canopy',828.7,701,5.63,11.64],
@@ -339,9 +341,9 @@ export function dormitory(q,j,y){
    wingFace(e,1.4,e.L-2,5,false,987);wingFace(w,1.2,w.L-1.72,5,false,191)
    endPanel(n,0,n.L,true)
   }else if(j===3){
-   wingFace(e,1.3,e.L-1.32,8,false,168)
+   wingFace(e,1.3,e.L-1.32,8,true,168)
    wingFace(w,1.3,w.L-1.32,8,false,734)
-   endPanel(s,0,s.L,true)
+   d12Front(s)
   }else{
    wingFace(s,2,s.L-1.81,9,true,694)
    wingFace(n,39.5,81.14,3,false,155)

@@ -1,4 +1,5 @@
 import {heightOnGrade} from '../viewer/grade.js'
+import {steppingStones} from './stepping.mjs'
 import {southTrail} from './pond-edge.mjs'
 import {jumpStrip} from './trackside.mjs'
 import {swale} from './lawn-detail.mjs'
@@ -67,21 +68,9 @@ function lawnTrail(){
  // The arc continues through sparse trees to the curb. The last seven
  // metres hidden by the canopy are an estimate, kept out of the roadway.
  const pts=smooth([[380.2,756],[388.6,754],[396.1,750.2],[404.2,747],[412.3,743.7],[418,743],[460,747],[491,750],[521,743],[537,743],[553,748],[587,751],[608,748],[632,735],[649,732],[674,733],[693,739],[720,749],[741,751],[768,750],[809,746]],2,false)
- line(pts,2.34,0x9c9a65,.021)
- line(pts,1.79,0xb4af89,.033)
  const xy=pts.map(([x,z])=>loc(x,z))
- meta.crossLawn={width:.975,routeIndex:meta.paths.length,estimated:true}
+ meta.crossLawn={width:.975,routeIndex:meta.paths.length,estimated:true,...steppingStones(xy)}
  meta.paths.push([.975,xy])
- let offset=.18
- for(let j=1;j<pts.length;j++){
-  const [a,b]=pts[j-1],[x,z]=pts[j],du=x-a,dv=z-b,l=hypot(du,dv)
-  const width=.83+.088*sin(175.13*j),n=[du/l,dv/l]
-  for(;offset<l;offset+=.967){
-   const e=(s,r)=>g(a+n[0]*(offset+s)-n[1]*r,b+n[1]*(offset+s)+n[0]*r,.049)
-   quad(e(0,width),e(.76,width),e(.76,-width),e(0,-width),tone(0xc1baa3,.95+.047*sin(offset+6.4*j)))
-  }
-  offset-=l
- }
 }
 function base(){
  use('M')

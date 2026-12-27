@@ -3,13 +3,18 @@
 import {group,flat,line,use,meta,tone} from './mesh.mjs'
 import {siteFrame,paint} from './barrier-parts.mjs'
 const {cos,sin,PI}=Math
-const ivory=0xedeee6,alum=0x9caaa9
+const alum=0x9caaa9
 
+// Both the paving and kerb generator use this outline. Only the widened
+// junction needs clipping. Along the straight verge preserve the road edge.
+const boundary=[[145.9,1019],[140.4,1003.5],[145.8,997],[145.4,970],[158.1,970],[158.3,995.9],[163.4,999.8],[173.95,1000.5],[173.78,1023.9],[169.9,1025.4],[169.8,1038.47],[159.6,1041.8],[158.96,1045.53],[159.11,1069.5],[146.13,1069.84],[145.6,1044.44],[139.38,1035.57]]
+const court=[[169.95,1000.46],[198,999.7],[199.51,1023.74],[169.95,1023.87]]
+export const westJunction=[[144.2,997.8],...boundary.slice(5,8),...court.slice(1,3),
+ ...boundary.slice(8,13),boundary[15]]
 export function innerApproach(){
  use('M')
  const chalk=0xe2e3db
  // Widen the apron on the B1/C1 side. Stop before the circular paving.
- const boundary=[[145.9,1019],[140.4,1003.5],[145.8,997],[145.4,970],[158.1,970],[158.3,995.9],[163.4,999.8],[173.95,1000.5],[173.78,1023.9],[169.9,1025.4],[169.8,1038.47],[159.6,1041.8],[158.96,1045.53],[159.11,1069.5],[146.13,1069.84],[145.6,1044.44],[139.38,1035.57]]
  flat(boundary,0x717878,.062)
  line(boundary.slice(4,12),.207,chalk,.075)
  line([[145.6,975],[145.87,991],[144.91,998]],.19,chalk,.076)
@@ -18,7 +23,7 @@ export function innerApproach(){
   line([[x,v],[x,v+3.385]],.191,chalk,.079)
  }
  // The school photograph shows broad paving continuing to the dining hall.
- flat([[169.95,1000.46],[198,999.7],[199.51,1023.74],[169.95,1023.87]],0xd7cebc,.069)
+ flat(court,0xd7cebc,.069)
 }
 
 function parking(f){
@@ -74,13 +79,13 @@ function cone(f,x){
 // tighter upright crown and pairs of narrow folded leaflets.
 function cycad(f,phase,scale){
  const {post,tri,quad,solid,tube}=f
- post(0,0,.194,-.123,.866*scale,0x645239,0,10,.124)
+ post(0,0,.194,-.123,.571*scale,0x645239,0,10,.124)
  for(let j=0;j<9;j++){
-  post(0,0,.214-j*.009,.14+j*.073,.231+j*.073,0x594532,0,9,.182-j*.008,false)
+  post(0,0,.214-j*.009,.06+j*.047,.122+j*.047,0x594532,0,9,.182-j*.008,false)
  }
  for(let i=0;i<34;i++){
   const k=i/34,theta=phase+i*2.39996,c=cos(theta),s=sin(theta)
-  const w=scale*(1.452-.638*k+.07*sin(i*76.3)),start=scale*(.707+k*.11),a=.854+.385*k,b=1.491-1.04*k
+  const w=scale*(1.549-.529*k+.07*sin(i*76.3)),start=scale*(.486+k*.088),a=1.315+.16*k,b=1.676-1.123*k
   const axis=(t,d=0,h=0)=>[c*w*t-s*d,start+scale*t*(a-b*t)+h,s*w*t+c*d]
   const color=tone(i%3===0?0x426328:0x325628,.602+.473*k+.226*sin(i*8.992))
   for(let j=0;j<5;j++)tube(axis(j/5),axis((j+1)/5),.0113-.0015*j,0x66672d,0,4,.0098-.0015*j,false)
@@ -98,12 +103,29 @@ function cycad(f,phase,scale){
  }
  solid(-.192,-.192,.192,.192)
 }
+// A slender Y support and dark tapered lantern on each inner verge.
+// Their locations are based on the 2025 image. Neither is a new tree.
+function pathLamp(f){
+ const {post,tube,solid}=f
+ post(0,0,.046,-.038,2.797,0xd1d1c8,paint.steel,8,.036)
+ post(0,0,.048,1.934,2.011,0x343c3d)
+ for(let s of [-1,1])tube([0,2.571,0],[s*.124,3.328,0],.017,0xcccbbf,paint.steel,6)
+ post(0,0,.043,2.787,3.12,0x263438,0,8,.115)
+ post(0,0,.113,3.12,3.409,0xbac0b5,0,8,.138)
+ post(0,0,.172,3.406,3.474,0x374243,0,8,.152)
+ post(0,0,.147,3.473,3.519,0x63696a,paint.steel,8,.051)
+ solid(-.046,-.046,.046,.046)
+}
 export function innerDetails(){
  group('Gate_W_roadside')
+ // Four visible cones on the eastern shoulder in twdr_2025_12_b.
+ // They are temporary street furniture. The 2019 flight showed eight.
  const posts=siteFrame('M',160.1,1020.9,90)
- for(const v of [1007.24,1010.93,1014.68,1019.17,1023.77,1028.16,1032.67,1037.02])cone(posts,(v-1020.9)/2)
+ for(const v of [1014.66,1020.33,1026.68,1033.94])cone(posts,(v-1020.9)/2)
  bin(siteFrame('M',161.74,1043.9,90))
  parking(siteFrame('M',162.35,1050.34,90))
+ pathLamp(siteFrame('M',162.6,998.58,90))
+ pathLamp(siteFrame('M',165.15,1041.36,90))
  group('Gate_W_cycads')
  cycad(siteFrame('M',165.46,994.04,90,false),.74,1.063)
  cycad(siteFrame('M',164.97,1046.61,90,false),.141,1.11)

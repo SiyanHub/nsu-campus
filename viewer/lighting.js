@@ -96,15 +96,15 @@ export function contactPass(renderer){
  float dist=-p.z;
  float sky=smoothstep(5000.,9000.,dist);
  float exposure=mix(adjust,1.07,evening);
- vec3 tint=mix(vec3(.947,.995,1.051),vec3(1.041,1.014,.979),smoothstep(.03,.44,l));
- c=mix(vec3(l),c,mix(.967,1.05,evening));
+ vec3 tint=mix(vec3(.872,.974,1.117),vec3(1.032,1.019,.987),smoothstep(.03,.44,l));
+ c=mix(vec3(l),c,mix(1.044,1.05,evening));
  c*=tint*mix(exposure,1.075,sky);
  c*=1.039-.055*dot(center,center);
  float veilMask=mix(.34,.069,evening);
  vec3 glow=max(vec3(0.),scatter-veilMask)*.67+max(vec3(0.),veil-veilMask*.78)*.33;
  c+=glow*mix(.068,.355,evening);
  // Keep the sky texture and its contrast at the horizon.
- float air=(1.-exp(-max(0.,dist-8.)*.00056))*(1.-sky);
+ float air=(1.-exp(-max(0.,dist-16.)*.00049))*(1.-sky);
  vec3 exposed=mix(max(vec3(0.),c),vec3(.55,.624,.68),air*.614);
  vec3 daylight=mix(response(exposed),c,sky*.79);
  vec3 bluehour=mix(response(max(vec3(0.),c)),c,.10);

@@ -1,6 +1,7 @@
 import {evening,projectors} from './evening.js'
 import {options,settings,walkSpeed} from './controls.js'
 import {collision} from './walk.js'
+import {miniMap} from './mini.js'
 import {launchMap} from './launchMap.js'
 import {pathFollower} from './travel.js'
 import {mountains} from './foothills.js'
@@ -42,10 +43,10 @@ function changeLight(on,manual=false){
  btn.classList.toggle('active',on)
  btn.title=on?'回到日光 (B)':'切换模拟暮色 (B)'
  splashes.visible=on
- hemisphere.color.set(on?0xbacffd:0xdde8ee)
+ hemisphere.color.set(on?0xbacffd:0xd9e9f8)
  hemisphere.groundColor.set(on?0xdfbea9:0xdacdb4)
- hemisphere.intensity=on?.821:1.87
- sun.intensity=on?.359:2.22
+ hemisphere.intensity=on?.821:1.68
+ sun.intensity=on?.359:2.55
  sun.color.set(on?0xbfd4fb:0xfff3de)
  scene.fog.color.set(on?0x466d99:0xccd5d6)
  scene.fog.near=on?275:660
@@ -466,12 +467,14 @@ function clearPoint(x,z){
  return coords('M',601,637)
 }
 const spot={
+ LAKERD:[812,884,812,705,3.6],ARCADE:[1261,672,1213,643,9.65],DINING:[1232,249,1165,189,12],
+ FMIRROR:[522,936,514,858,5.7],
  PINES:[575,519,601,553,-.85],HALLWAY:[1024,249,850,249,4.5],
  E3FIELD:[1397,857,1396,780,6.44],FSTAIRS:[762.398,294,762.398,247,8.7],
  JUMP:[1437,1161,1437,1184,-3.5],EASTNET:[1513,951,1528,884,3.55],
  WESTGATE:[55,1019,153,1019,2],PARKGATE:[522,982,522,884,2],IRON:[112,960,52,980,1.75],
  COURT:[138.25,572,100,623,1.35],COURTLANE:[151,580,128,702,2],PARKN:[751,88,751,182,3],
- KNOLL:[656,672,696,550,5.74],GROVE:[561.4,1017.3,525.4,993.3,8.84],BAMBOO:[698,713,751,631,3.9],
+ KNOLL:[610,750,687,692,2.1],METALTREE:[656,672,696,550,5.74],GROVE:[561.4,1017.3,525.4,993.3,8.84],BAMBOO:[698,713,751,631,3.9],
  HILLCREST:[543,652,719,613,-2.1],WATERWAY:[461,750,445,645,2.4],GARDEN:[830.11,540.45,904.2,564.2,2.15],
  E2P:[834.7,746.5,843.1,714.8,5.85],
  FC:[599,835,601,750,5.5],FA:[372.6,785.48,277,784.4,1], N2:[597,37,596,199,6],TREE:[631,660,741,522,4.4],
@@ -769,29 +772,14 @@ function updateLabels(){
  el.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-100%)';el.hidden=false;used.push(R)
  }
 }
-const mc=$('#mini'),ctx=mc.getContext('2d')
-const miniLoc=(x,z)=>[164+x*.254,157+z*.254]
+const mc=$('#mini'),inset=miniMap(mc,$('#mapRange'),data,()=>{dirty=true})
 function drawMini(){
- let c=ctx;c.clearRect(0,0,310,410)
- function path(pts,fill,stroke,w){
- c.beginPath();for(let a of pts)c.lineTo(...miniLoc(...a))
- if(fill){c.closePath();c.fillStyle=fill;c.fill()}
- if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke()}
- }
- for(let q of data.boundaries)path(q,'#cbdcb9','#789579',1.6)
- for(let [w,q] of data.paths)path(q,null,'#fdfbf1',max(w*.16,1))
- for(let q of data.water)path(q,'#6ca7a5')
- for(let q of data.foot)path(q.pts,selected===q.id?'#d96137':'#849884')
- const finish=travel.route(path)
- if(finish){
-  c.beginPath();c.arc(...miniLoc(...finish),6.4,0,2*PI);c.fillStyle='#ce562c';c.fill()
-  c.strokeStyle='#fff';c.lineWidth=2.8;c.stroke()
- }
- const [x,z]=miniLoc(state.x,state.z)
- c.save();c.translate(x,z);c.rotate(state.a)
- c.fillStyle='#bf4d2d';c.strokeStyle='#fff';c.lineWidth=3;c.beginPath()
- c.moveTo(0,-16);c.lineTo(-10,10);c.lineTo(0,6);c.lineTo(10,10);c.closePath();c.fill();c.stroke();c.restore()
- $('#miniinfo').textContent=(bank==='B'?'两区总览':state.z>329?'新校区':state.z>227?'校区之间':'主校区')+'  ·  '+String((round(state.a*rad)%360+360)%360).padStart(3,'0')+'°'
+ const hFov=2*Math.atan(1/cam.projectionMatrix.elements[0])
+ inset.update(state,mode==='walk',selected,travel,hFov)
+ const region=bank==='B'?'两区总览':state.z>329?'新校区':state.z>227?'校区之间':'主校区'
+ const heading=String((round(state.a*rad)%360+360)%360).padStart(3,'0')
+ const info=region+'  ·  '+heading+'°'
+ if($('#miniinfo').textContent!==info)$('#miniinfo').textContent=info
 }
 function hideSearch(){$('#results').hidden=true;$('#search').blur();dirty=true}
 function search(){
@@ -954,15 +942,20 @@ function events(){
  e.stopPropagation()
  }
  mc.oncontextmenu=e=>{
- e.preventDefault()
- if(mode!=='walk')return
- const b=mc.getBoundingClientRect()
- travel.goTo(null,{x:((e.clientX-b.left)/b.width*310-164)/.254,z:((e.clientY-b.top)/b.height*410-157)/.254})
+  e.preventDefault()
+  if(mode!=='walk')return
+  const [x,z]=inset.pick(e)
+  travel.goTo(null,{x,z})
  }
  mc.onclick=e=>{
- let b=mc.getBoundingClientRect()
- let x=clamp(((e.clientX-b.left)/b.width*310-164)/.254,-552,455),z=clamp(((e.clientY-b.top)/b.height*410-157)/.254,-550,957)
- closeCard();if(mode==='walk')enter('',{x,z});else {shelter(z>330?'F':'M');orient({x,z,d:min(state.d,640)})}
+  const [u,v]=inset.pick(e),x=clamp(u,-552,455),z=clamp(v,-550,957)
+  closeCard()
+  if(mode==='walk'){
+   if(blocked(x,z)){toast('这里无法落脚，请选空地或按 M 查看地图');return}
+   const {a,p}=state,zoom=walkingFov
+   enter('',{x,z})
+   state.a=a;state.p=p;walkingFov=zoom
+  }else{shelter(z>330?'F':'M');orient({x,z,d:min(state.d,640)})}
  }
  window.addEventListener('pointerdown',e=>{if(!e.target.closest('#searchbox'))hideSearch()})
  c.oncontextmenu=e=>e.preventDefault()

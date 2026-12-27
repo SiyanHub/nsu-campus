@@ -2,6 +2,8 @@
 // junctions and paved aprons. Dimensions and storm inlet spacing are assumed.
 import {meta,use,group,inPoly,bbox,g,quad,line,cos,sin,hypot,mix,tone} from './mesh.mjs'
 import {margin} from './site.mjs'
+import {project} from './plan.mjs'
+import {westJunction} from './west-entry.mjs'
 const {floor,min,max,round}=Math
 const clip=(t)=>min(1,max(0,t))
 function exclude(p){
@@ -11,6 +13,7 @@ function exclude(p){
 export function verges(){
  use('W');group('Kerbs',3,{estimated:true})
  const mask=[...margin,...meta.water,...meta.obstacles.map(q=>q.pts)].map(exclude)
+ mask.push(exclude(westJunction.map(p=>project('M',...p))))
  const cells=new Map()
  const cell=(i,j)=>i*2000+j,at=(x,z)=>cell(floor(x/12),floor(z/12))
  const segments=[]

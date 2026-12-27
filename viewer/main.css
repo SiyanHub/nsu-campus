@@ -210,8 +210,11 @@ body.sphereClean #spherical{visibility:hidden}
 
 
 /* The map uses the same world transform and pedestrian collision volumes. */
-#minimap #pickWalk{font:600 11px/1.1 "Microsoft YaHei UI",sans-serif;position:absolute;right:9px;top:9px;padding:6px 8px;gap:5px;border-radius:7px;background:#fffdf7f2;box-shadow:0 1px 5px #344e3833;color:#184e41}
-#minimap #pickWalk:hover{background:#184e41;color:white}
+#minimap #mapRange,#minimap #pickWalk{font:600 11px/1.1 "Microsoft YaHei UI",sans-serif;position:absolute;right:9px;top:9px;padding:6px 8px;gap:5px;border-radius:7px;background:#fffdf7f2;box-shadow:0 1px 5px #344e3833;color:#184e41}
+#minimap #mapRange{right:auto;left:9px}
+#minimap #mapRange[hidden]{display:none}
+@media(max-width:1000px),(max-height:673px){#minimap #mapRange,#minimap #pickWalk{font-size:10px;padding:5px 6px}#minimap #pickWalk b{display:none}}
+#minimap #mapRange:hover,#minimap #pickWalk:hover{background:#184e41;color:white}
 #minimap #pickWalk b{font:600 10px/1 Arial;opacity:.68}
 #walkMap{width:min(1170px,96vw);max-width:96vw;height:min(850px,94vh);max-height:94vh;padding:0;overflow:hidden;background:#fdfcf7;color:#153f35;border:1px solid #fff;border-radius:19px;box-shadow:0 18px 62px #1530254d;user-select:none}
 #walkMap[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
@@ -308,7 +311,7 @@ body.sphereClean #spherical{visibility:hidden}
 @media(max-width:1150px){#view.walk~#bottom #hint{font-size:11px;letter-spacing:0}}
 @media(max-width:950px){#view.walk~#bottom #hint span{display:none}}
 
-#localMenu:not([hidden]){width:425px;max-width:calc(100vw - 40px);max-height:calc(100vh - 205px);overflow:auto;display:grid;grid-template-rows:repeat(11,auto);grid-auto-flow:column;gap:1px 8px}
+#localMenu:not([hidden]){width:425px;max-width:calc(100vw - 40px);max-height:calc(100vh - 205px);overflow:auto;display:grid;grid-template-rows:repeat(14,auto);grid-auto-flow:column;gap:1px 8px}
 #localMenu [data-land]{width:auto;font-size:13px;border-radius:9px}
 #localMenu small{font-variant-numeric:tabular-nums}
 @media(max-width:508px){#localMenu:not([hidden]){width:222px;display:block;max-height:54vh}}

@@ -17,7 +17,7 @@
 <div id="readout" class="panel" hidden></div>
 <div id="notice" hidden></div>
 <section id="onFoot" aria-label="室外步行路线" hidden><span data-ico="person"></span><div><b id="whereTo"></b><span id="remaining"></span></div><button id="goFast" aria-pressed="false">加快脚步</button><button id="stopWalk" title="结束引导，继续自由行走 (Esc)">停下</button></section>
-<div class="panel" id="minimap"><canvas id="mini" width="310" height="410" title="点击小地图定位，步行时右键沿路走过去"></canvas><button id="pickWalk" title="地图选点步行 (M)" aria-label="地图选点步行">选点 <b>M</b></button><div id="miniinfo"></div></div>
+<div class="panel" id="minimap"><canvas id="mini" width="310" height="410" title="上北下南，滚轮缩放，左键到此，右键沿路走过去"></canvas><button id="mapRange" hidden>全图</button><button id="pickWalk" title="地图选点步行 (M)" aria-label="地图选点步行">选点 <b>M</b></button><div id="miniinfo"></div></div>
 <div id="bottom"><div class="panel" id="places"></div>
 <div id="hint"><span></span><b></b><button id="grab" title="自由转头，按 Esc 释放 (Q)">鼠标转向 <kbd>Q</kbd></button><button id="tune" title="步行操作设置 (I)">设置 <kbd>I</kbd></button></div></div>
 <div id="status"><div id="scale"><div></div><span></span></div><button id="accuracy"><i></i>公开资料复原 · 非实测</button></div>
@@ -47,7 +47,9 @@
   <button id="guidedWalks" title="选择一条连续步行路线">步行路线</button>
   <div id="localMenu" hidden>
    <span>步行起点</span>
-   <button data-land="KNOLL">情人坡 <small>金属树</small></button>
+   <button data-land="KNOLL">情人坡 <small>踏石小径</small></button>
+   <button data-land="METALTREE">金属树 <small>朝钟楼</small></button>
+   <button data-land="LAKERD">南湖竹带 <small>D5 旁</small></button>
    <button data-land="HILLCREST">西坡顶 <small>向东看</small></button>
    <button data-land="PINES">北岸松林 <small>坡脚草坪</small></button>
    <button data-land="BAMBOO">坡东竹丛 <small>近 E2</small></button>
@@ -57,7 +59,11 @@
     <button data-land="EASTNET">绿网树荫 <small>东直道外</small></button>
     <button data-land="A11">华天图书馆 <small>东门</small></button>
     <button data-land="HALLWAY">E5 教学楼 <small>南侧校道</small></button>
-    <span>校门、球场与健康园</span>
+    <button data-land="ARCADE">A8 弧廊 <small>红柱台阶</small></button>
+    <span>校门、教学区与健康园</span>
+    <button data-land="DINING">A9 食堂 <small>南门外</small></button>
+    <button data-land="C7">南湖教学区 <small>C7 外廊</small></button>
+    <button data-land="FMIRROR">F2 镜池 <small>门前露台</small></button>
     <button data-land="N2">北正门 <small>红门广场</small></button>
     <button data-land="WESTGATE">西正门 <small>门岗外</small></button>
     <button data-land="SIDE">北侧门 <small>铁栏步道</small></button>

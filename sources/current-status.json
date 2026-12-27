@@ -9,12 +9,25 @@
   ],
   "buildings": [
     {
-      "ids": ["F12"],
+      "ids": [
+        "F12"
+      ],
       "name": "学生活动中心",
-      "refs": ["health", "both", "film", "f12"],
+      "refs": [
+        "health",
+        "both",
+        "film",
+        "f12"
+      ],
       "status": "校图明确标名",
-      "mapLabelPx": [964, 256],
-      "frames": [745, 773],
+      "mapLabelPx": [
+        964,
+        256
+      ],
+      "frames": [
+        745,
+        773
+      ],
       "floor": 1,
       "proposedAreasM2": [
         182.88,
@@ -25,33 +38,64 @@
       "limit": "附图和征集表的覆盖范围不同。店名、营业状态和整栋总面积均待核。"
     },
     {
-      "ids": ["F16", "F17"],
+      "ids": [
+        "F16",
+        "F17"
+      ],
       "name": "两栋公寓间的前院与低层建筑",
-      "refs": ["health", "both", "film", "fair25", "fair26"],
+      "refs": [
+        "health",
+        "both",
+        "film",
+        "fair25",
+        "fair26"
+      ],
       "status": "位置可辨，用途待核",
-      "frames": [635, 662],
+      "frames": [
+        635,
+        662
+      ],
       "finding": "校图在两楼之间画有前院和未单独编号的建筑。航拍可见 F16 楼牌、切角低层屋顶、台阶和绿地。2025 年招聘会通知以两楼之间的学生活动中心指示会场，2026 年同类活动通知写 F3 教学楼。",
       "limit": "两份通知只说明各次活动的拟用场地。缺乏把院内低楼命名为 F12 或认定活动中心迁址的依据。"
     },
     {
-      "ids": ["A8"],
+      "ids": [
+        "A8"
+      ],
       "name": "综合楼，二楼大学生活动中心",
-      "refs": ["main", "a8", "a8Jan", "a8May", "a8Photo", "northExam"],
+      "refs": [
+        "main",
+        "a8",
+        "a8Jan",
+        "a8May",
+        "a8Photo",
+        "northExam"
+      ],
       "status": "楼层用途有报道，朝向为推断",
-      "mapLabelPx": [957, 648],
+      "mapLabelPx": [
+        957,
+        648
+      ],
       "activityFloor": 2,
       "proposedFloor": 1,
       "proposedUnits": [
         {
-          "rooms": [111],
+          "rooms": [
+            111
+          ],
           "areaM2": 129.59
         },
         {
-          "rooms": [110],
+          "rooms": [
+            110
+          ],
           "areaM2": 46.62
         },
         {
-          "rooms": [106, 107],
+          "rooms": [
+            106,
+            107
+          ],
           "areaM2": 50
         }
       ],
@@ -59,28 +103,56 @@
       "limit": "面积为约数，106 与 107 室合计取一项。首层图未见指北针，参考图照将多道台阶朝向东侧前场，方向仍属推断。医务室所在楼层、现况与商户入驻情况待核。"
     },
     {
-      "ids": ["A9"],
+      "ids": [
+        "A9"
+      ],
       "name": "食堂",
-      "refs": ["main", "guideA", "guideB", "northExam"],
+      "refs": [
+        "main",
+        "guideA",
+        "guideB",
+        "northExam"
+      ],
       "status": "2025 年考点图仍标食堂",
-      "mapLabelPx": [950, 340],
+      "mapLabelPx": [
+        950,
+        340
+      ],
       "finding": "A9 位于 E5 以东、D11 以北、北侧门以西。2023 年两份指南均列食堂与小超市，2025 年校方考点图仍将 A9 标作食堂。",
       "limit": "缺少 2026 年具体店招、楼层分配和入口朝向的证据。"
     },
     {
-      "ids": ["B1"],
+      "ids": [
+        "B1"
+      ],
       "name": "软件园餐厅",
-      "refs": ["main", "guideA", "guideB", "service", "northExam"],
+      "refs": [
+        "main",
+        "guideA",
+        "guideB",
+        "service",
+        "northExam"
+      ],
       "status": "2023 年全名，2025 年考点图称新食堂",
-      "mapLabelPx": [376, 873],
+      "mapLabelPx": [
+        376,
+        873
+      ],
       "cateringFloorMentioned": 2,
       "finding": "B1 在西正门内、B3 与 C1 之间。2023 年指南称软件园餐厅，2025 年校方考点图标新食堂。学校人才培养页面提到 B1 餐厅二楼的餐饮服务。",
       "limit": "“新食堂”是图例用语，无法据此判断翻新或扩建年限。现行店招和营业状态待核。"
     },
     {
-      "ids": ["A2", "A4"],
+      "ids": [
+        "A2",
+        "A4"
+      ],
       "name": "部门所在楼号",
-      "refs": ["main", "a2Meeting", "a4Room"],
+      "refs": [
+        "main",
+        "a2Meeting",
+        "a4Room"
+      ],
       "status": "楼号来自校图，教学和会议用途另有 2026 年报道",
       "rooms": [
         {
@@ -113,9 +185,20 @@
       "limit": "房号仅用于核对楼栋，未据此还原室内分区。"
     },
     {
-      "ids": ["A3", "A11"],
+      "ids": [
+        "A3",
+        "A11"
+      ],
       "name": "报告厅",
-      "refs": ["a32026", "a112026", "main", "a11Guide", "a11Exhibit", "a11West", "a11F6"],
+      "refs": [
+        "a32026",
+        "a112026",
+        "main",
+        "a11Guide",
+        "a11Exhibit",
+        "a11West",
+        "a11F6"
+      ],
       "status": "馆方明确两端门位，西门服务台见 2026 年 12 月公告",
       "rooms": [
         {
@@ -129,78 +212,189 @@
       ],
       "finding": "2023 年馆方问答指明东门入馆后面向阶梯阅览区，一层示意图将东门画在 101、121 室之间，西门在 111、113 室之间。二、三层示意图可辨中央挑空。2026 年有一层展厅活动和西门服务台报道。馆内的纪念和计算机展区不另设楼号。",
       "limit": "三张分布图仅覆盖说明中的楼层。未确认楼顶体量、各门日常通行状态或室内实测尺寸。",
-      "guideLevels": [1, 2, 3],
-      "doorSides": ["东", "西"]
+      "guideLevels": [
+        1,
+        2,
+        3
+      ],
+      "doorSides": [
+        "东",
+        "西"
+      ]
     },
     {
-      "ids": ["A11"],
+      "ids": [
+        "A11"
+      ],
       "name": "华天图书馆",
-      "refs": ["main", "libinfo", "lib2026"],
+      "refs": [
+        "main",
+        "libinfo",
+        "lib2026"
+      ],
       "status": "馆内功能与楼号分别可核",
       "finding": "2023 年馆方问答指明东门入馆后面向阶梯阅览区，一层图标东门在 101、121 室之间，西门在 111、113 室之间。二、三层示意图可辨中央挑空。2026 年有一层展厅活动和西门服务台报道。馆内的纪念及计算机展区未另设模型楼号。",
       "limit": "未找到这两处展区另设独立楼栋的依据。"
     },
     {
-      "ids": ["B6"],
+      "ids": [
+        "B6"
+      ],
       "name": "教学用房",
-      "refs": ["main", "b62025", "b62026"],
+      "refs": [
+        "main",
+        "b62025",
+        "b62026"
+      ],
       "status": "活动报道可核",
-      "classrooms": [202, 203, 204],
+      "classrooms": [
+        202,
+        203,
+        204
+      ],
       "finding": "2025 年报道提到三间二层教室，2026 年的教研活动仍使用 B6-204。",
       "limit": "其余楼层及整楼归属待核。"
     },
     {
-      "ids": ["C6"],
+      "ids": [
+        "C6"
+      ],
       "name": "教室与实训空间",
-      "refs": ["main", "c62025", "c62026"],
+      "refs": [
+        "main",
+        "c62025",
+        "c62026",
+        "c6show24"
+      ],
       "status": "活动报道可核",
       "classroom": 106,
       "trainingRoom": 201,
-      "finding": "2025 年讲座使用 C6-106 教室，2026 年工作室活动使用 C6-201 实训空间。",
-      "limit": "其余楼层及整楼归属待核。"
+      "finding": "2025 年讲座使用 C6-106 教室，2026 年工作室活动使用 C6-201 实训空间。2024 年作品展在三楼举行。",
+      "limit": "分层活动地点不足以证明各层完整用途和目前的房间分布。"
     },
     {
-      "ids": ["D12", "E2"],
+      "ids": [
+        "D12",
+        "E2"
+      ],
       "name": "学生住宿",
-      "refs": ["main", "dorm2026"],
+      "refs": [
+        "main",
+        "dorm2026"
+      ],
       "status": "2026 年住宿用途可核",
       "finding": "2026 年学生社区报道将两栋楼列入宿舍评比。",
       "limit": "资料未说明宿舍所在楼层是否覆盖整栋。"
     },
     {
-      "ids": ["E1", "E3"],
+      "ids": [
+        "E1",
+        "E3"
+      ],
       "name": "楼号",
-      "refs": ["main", "both"],
+      "refs": [
+        "main",
+        "both"
+      ],
       "status": "楼号与相对位置可核，用途待核",
       "finding": "校图中 E1 在 D1 以东，E3 在体育场北侧。",
       "limit": "校图未给出两栋名称，缺少可靠的近期用途说明。"
     },
     {
-      "ids": ["E5"],
+      "ids": [
+        "E5"
+      ],
       "name": "教学楼与藏书空间",
-      "refs": ["main", "northExam", "libinfo"],
+      "refs": [
+        "main",
+        "northExam",
+        "libinfo"
+      ],
       "status": "考点图和馆方简介可核",
-      "planLevels": [1, 2, 3],
+      "planLevels": [
+        1,
+        2,
+        3
+      ],
       "collectionAreaM2": 500,
       "finding": "2025 年考点公告所附一至三层平面可见三个内院、图下缘两处宽入口与对侧中央凸出。图书馆简介给出的 E5 馆舍藏书空间约 500 平方米。",
       "limit": "考试使用楼层无法确定总层数。示意图方向需结合屋面与楼梯位置判断，藏书空间所属楼层未核。"
+    },
+    {
+      "ids": [
+        "A5"
+      ],
+      "name": "教学楼",
+      "refs": [
+        "main",
+        "a526"
+      ],
+      "status": "2026 年教室使用可核",
+      "finding": "A5-102 在 2026 年 12 月 10 日举办招聘会。",
+      "limit": "报道未提供整栋立面、入口朝向和楼层总数。"
+    },
+    {
+      "ids": [
+        "C8"
+      ],
+      "name": "数字艺术与设计学院教学区",
+      "refs": [
+        "main",
+        "c8show23",
+        "c8room24"
+      ],
+      "status": "历史活动地点可核",
+      "finding": "2023 年作品展开幕地点为 C8 一楼。2024 年宣讲地点为 C8-306。",
+      "limit": "活动地点仅支持当时的楼号和楼层，未按报道推测建筑之间的连接方式。"
+    },
+    {
+      "ids": [
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F15",
+        "F16",
+        "F17",
+        "F18"
+      ],
+      "name": "健康园公寓",
+      "refs": [
+        "health",
+        "residences22",
+        "residences26"
+      ],
+      "status": "部分有学生住宿依据",
+      "finding": "2022 年校方通知涉及新校区 F15 至 F18 宿舍。2026 年 7 月的走访报道将 F10、F16 和 F18 记为学生公寓。",
+      "limit": "未凭楼号顺序推断 F7 至 F9 的住宿对象，也无法用这些报道确定今天的门禁和人员安排。"
     }
   ],
   "changes": [
     {
-      "refs": ["vi"],
+      "refs": [
+        "vi"
+      ],
       "status": "学校已报道的更新",
       "finding": "2026 年 3 月工作总结提到视觉识别系统 2.0 上墙以及导视、文化墙、道旗和宣传栏的更新。",
       "limit": "无逐点清单，标识尺寸、位置、更新日期与外观待核。"
     },
     {
-      "refs": ["siteWork"],
+      "refs": [
+        "siteWork"
+      ],
       "status": "检查时有施工，工程范围未明",
       "finding": "2026 年 10 月 27 日校内检查涉及施工现场、地下车库和食堂。",
       "limit": "报道未给出工程名称、楼号、施工边界或完工日期。未据此增删建筑，也无法认定施工仍在继续。"
     },
     {
-      "refs": ["campus", "main", "northExam", "north25", "north26", "northNames"],
+      "refs": [
+        "campus",
+        "main",
+        "northExam",
+        "north25",
+        "north26",
+        "northNames"
+      ],
       "status": "主校区迎新点与校图对照",
       "gateCountInNotices": 3,
       "arrivalPointsInFacultyReport": 4,
@@ -208,7 +402,11 @@
       "limit": "B2 楼下是接待点。将北二门对应校图侧门、软件门对应西正门是交叉判断，未据此增设物理门洞。"
     },
     {
-      "refs": ["northExam", "examApr26", "examOct26"],
+      "refs": [
+        "northExam",
+        "examApr26",
+        "examOct26"
+      ],
       "status": "历史活动步道示意",
       "eventWalkMinutes": {
         "northToE5": 3,
@@ -218,20 +416,35 @@
       "limit": "图上时间仅供该次活动参考。所查 2026 年两份通用考试提示未更新校内路线，不能由此推定当前门禁或日常路线。"
     },
     {
-      "refs": ["health", "filmNorth", "arrival26"],
+      "refs": [
+        "health",
+        "filmNorth",
+        "arrival26"
+      ],
       "status": "健康园北侧入口，活动期间可见",
-      "referenceFrames": [5290, 5359],
+      "referenceFrames": [
+        5290,
+        5359
+      ],
       "finding": "校方视频可见 F7、F12、F15 一带的入口与临街边界。2026 年迎新画面可对照 F12 端部和弧形前场。新校区图中 F2 南面另绘环岛。",
       "limit": "迎新布置具有临时性，图中的道路接续、绿带中断不足以证明常态通行或近年新增开口。"
     },
     {
-      "refs": ["arrival25", "arrival26", "shuttleQ"],
+      "refs": [
+        "arrival25",
+        "arrival26",
+        "shuttleQ"
+      ],
       "status": "接站服务有记录，校区间常态交通待核",
       "finding": "2025、2026 年校方迎新报道均提及车站与校园之间的接送。学校 2026 年 4 月教学质量调研反馈将优化校园交通列入后续计划。",
       "limit": "接站专车与常设校区班车须分开核对。现有资料未确认新增校区间通道、站点、常态班线或永久改道。"
     },
     {
-      "refs": ["health", "guide26", "qa26"],
+      "refs": [
+        "health",
+        "guide26",
+        "qa26"
+      ],
       "status": "新校区配套用途，部分落位仍需核对",
       "finding": "2026 年招生简介将青城山康道院、医疗元宇宙研究中心和数字艺术画廊列入东软健康园。新校区图例标注医疗元宇宙研究中心在 F2 三楼。",
       "limit": "未核实康道院和画廊的确切楼号、入口朝向或占地范围，未据此单列新建筑。"
@@ -245,19 +458,28 @@
     "main": {
       "url": "https://www.nsu.edu.cn/img/article/129/01.jpg",
       "kind": "主校区图",
-      "imagePx": [1754, 1240],
+      "imagePx": [
+        1754,
+        1240
+      ],
       "lastModifiedUTC": "2026-12-09"
     },
     "health": {
       "url": "https://www.nsu.edu.cn/img/article/129/02.jpg",
       "kind": "新校区图",
-      "imagePx": [1754, 1240],
+      "imagePx": [
+        1754,
+        1240
+      ],
       "lastModifiedUTC": "2025-11-04"
     },
     "both": {
       "url": "https://www.nsu.edu.cn/img/article/129/03.jpg",
       "kind": "双校区示意图",
-      "imagePx": [1364, 758],
+      "imagePx": [
+        1364,
+        758
+      ],
       "lastModifiedUTC": "2025-11-04"
     },
     "film": {
@@ -383,7 +605,10 @@
       "url": "https://cec.nsu.edu.cn/2025/2AD9A932-04C6-4301-90B4-FBAD21C45937.html",
       "kind": "2025 年 10 月校方考点公告，含校内步行路线和楼层图",
       "published": "2025-10-22",
-      "eventDates": ["2025-10-25", "2025-10-26"],
+      "eventDates": [
+        "2025-10-25",
+        "2025-10-26"
+      ],
       "routeMap": "https://img.nsu.edu.cn/WSG/Images/23/23A3D1660DE96264939C539E2DE457DF.jpg",
       "e5FloorPlans": [
         "https://img.nsu.edu.cn/WSG/Images/E0/E0D9621C076CED045B976D508BB91F3A.jpg",
@@ -494,6 +719,36 @@
       "url": "https://zs.nsu.edu.cn/Html/ZSWD.html",
       "kind": "招生信息网 2026 报考答疑",
       "year": 2026
+    },
+    "a526": {
+      "url": "https://cs.nsu.edu.cn/2026/37A8EED1-56DC-4258-ADAA-BD7103A68161.html",
+      "kind": "计算机与软件学院招聘会，A5-102",
+      "event": "2026-12-10"
+    },
+    "c6show24": {
+      "url": "https://da.nsu.edu.cn/2024/FC95DD1D-2C6F-432A-8B9D-A215E2952136.html",
+      "kind": "视觉传达实训展，C6 三楼",
+      "event": "2024-09-10"
+    },
+    "c8show23": {
+      "url": "https://da.nsu.edu.cn/2023/80B9553F-AB78-40C5-AABB-9CC96EE738B7.html",
+      "kind": "期末作品展，C8 一楼及作品展示区",
+      "event": "2023-06-14"
+    },
+    "c8room24": {
+      "url": "https://da.nsu.edu.cn/2024/C18334EE-7EF8-4065-B77E-0811ADFE8406.html",
+      "kind": "虚拟现实工作室宣讲，C8-306",
+      "event": "2024-11-08"
+    },
+    "residences22": {
+      "url": "https://stuwork.nsu.edu.cn/2022/FA79BB30-AABE-4A9F-A044-99E646AA399C.html",
+      "kind": "学生工作部旧通知，涉及 F15 至 F18 宿舍",
+      "year": 2022
+    },
+    "residences26": {
+      "url": "https://english.nsu.edu.cn/2026/AB3A6B2B-2340-4688-9087-2BBE3B822024.html",
+      "kind": "外国语学院新校区公寓走访记录",
+      "event": "2026-07-06"
     }
   }
 }

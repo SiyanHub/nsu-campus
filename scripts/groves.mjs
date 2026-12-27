@@ -35,6 +35,7 @@ function emit(q,id){
  }
 }
 // Restrict edits to the camera footprint. The rest of the campus retains its field controls.
+import {eastBankBamboo} from './east-bank-bamboo.mjs'
 export function groveLayout(clear){
  const boxes=refs.zones.flatMap(q=>q.clear)
  const library=Array.from({length:9},(_,i)=>model(i))
@@ -101,6 +102,7 @@ export function groveLayout(clear){
    plant(k,x,z,r,h,a+u*.451);meta.plants.push([x,z]);meta.ridgeTrees.push([U,V,r,h,k]);break
   }
  }
+ eastBankBamboo(clear,library)
  return ()=>{
   use('W')
   library.forEach(emit)

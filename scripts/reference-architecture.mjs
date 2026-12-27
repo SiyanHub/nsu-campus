@@ -98,37 +98,6 @@ export function gymWing(j,x,z,r,b,y){
  for(let u=x+2;u<r-3;u+=2.9)box(u,z+3,u+.091,b-3,y+13.04,y+13.15,0x9fa5a6)
  return y+13.84
 }
-// Open vertical slots at the west end of the north-projecting C1 wing.
-export function westReturn(x,z,r,b,y){
- box(x+1,z+13.75,r,b,y-1.2,y+10.46,0xaba999)
- const wall=plane(x,z,0,1,y)
- for(const [l,t] of [[0,4.34],[6.18,10.38],[12.25,15.72]]){
-  wall.slab(l,t,-1,11.0,-1.61,.12,stone)
-  courses(wall,l,t,.01,11.0,.14,'west',0xe2e0d7)
- }
- for(const [l,t]of [[4.3,6.24],[10.34,12.29]]){
-  for(const [h,k]of [[10.06,11.0],[8.56,9.14]]){
-   wall.slab(l,t,h,k,-1.51,.12,stone)
-   courses(wall,l,t,h,k,.145,'west')
-  }
- }
- wall.slab(15.61,b-z,-1,10.96,-2.55,.14,stone)
- wall.slab(.02,b-z,10.94,11.04,-1.74,.16,0x868079)
- wall.slab(16,b-z,.22,9.31,.15,.22,0x385467)
- for(let k=16;k<b-z;k+=4.1)wall.slab(k,k+.14,.23,9.31,.23,.41,0x312e2d)
- for(let h=0;h<9.4;h+=1.84)wall.slab(16,b-z,h,h+.112,.23,.38,0x373b39)
- wall.slab(16,b-z,9.31,10.93,.11,.26,stone)
- for(let l of [15.65,33.8]){
-  wall.slab(l,l+3.74,-1,11.04,-.54,1.07,stone)
-  courses(wall,l,l+3.74,0,11.02,1.081,'west',0xd1d0cf)
- }
- const w=plane(r,z+13.72,-1,0,y)
- w.slab(0,r-x,.01,10.71,-1.43,.1,0x847f75)
- w.slab(2,18,.32,9.78,.12,.19,0x355c75)
- for(let j=2;j<18;j+=3)w.slab(j,j+.11,.32,9.78,.19,.3,0x8a8d8f)
- box(x+1,z+14,r,b,y+10.45,y+10.67,0x747577)
- return y+11.05
-}
 
 
 // Tall dark grey A7 panels, vertical window cuts, projecting glazed stairwell,
@@ -485,74 +454,4 @@ export function healthBridge(base){
   for(let h of [2.84,5.86,8.17,10.58])if(h+.075<high)returnWall.slab(a,t,h,h+.075,.39,.46,0x93a4ad)
  }
  obstacle('FC',608.62,808,609.99,845)
-}
-
-
-
-// Opposite returns on the inner side of the west island. Only the faces visible
-// in park03 and drfj_2020_15 are constrained. The unseen flanks are estimates.
-export function westFacades(id,y){
- const metal=0x928f85,frame=0x4a4944
- function curtain(w,a,b,h,k,f,n,m){
-  w.slab(a,b,h,k,f-.07,f,0x325c70)
-  for(let i=0;i<=n;i++){
-   const c=a+(b-a)*i/n
-   w.slab(c-.065,c+.065,h-.04,k+.04,f+.002,f+.132,metal)
-   w.slab(c+.066,c+.084,h,k,f+.004,f+.088,frame)
-  }
-  for(let i=0;i<=m;i++){
-   const t=h+(k-h)*i/m
-   w.slab(a,b,t-.046,t+.046,f+.003,f+.091,metal)
-  }
- }
- if(id==='B1'){
-  const w=plane(174,966,0,1,y)
-  w.slab(0,30,-.53,8.96,-.28,.49,0x4b4941)
-  curtain(w,0,30,.3,8.55,.56,13,7)
-  w.slab(0,30,-.36,.29,.5,.69,stone)
-  w.slab(0,30,8.56,9.11,.46,.76,stone)
-  for(const k of [1.21,15.4,29.62]){
-   w.slab(k-.39,k+.39,-.4,9.15,.37,.84,stone)
-   courses(w,k-.39,k+.39,.04,9.14,.852,'west',0xdad5c4)
-  }
-  const s=plane(174,996,1,0,y)
-  s.slab(0,26,-.4,8.88,-.3,.38,stone)
-  curtain(s,0,23,.22,8.41,.46,10,7)
-  box(173.27,995.53,204,1004.57,y+8.56,y+9.14,0x978e7e)
-  box(173.2,995.42,204.11,1004.74,y+9.12,y+9.21,cap)
-  // Short masonry blade and side return leave the east-west street open.
-  const q=plane(181,998,0,1,y)
-  q.slab(0,6.36,-.68,9.15,-2.02,.09,stone)
-  courses(q,0,6.36,.01,9.15,.096,'west',0xe3ded2)
-  obstacle('B1',180.9,998,183.02,1004.36)
-  for(const a of [192,201]){
-   box(a,1001.9,a+1.39,1003.31,y-.71,y+8.63,0x9a998f)
-   obstacle('B1',a,1001.9,a+1.39,1003.31)
-  }
- }else if(id==='C1'){
-  const w=plane(176,1061,0,1,y)
-  w.slab(0,55,-1.4,11.84,-.27,.84,white)
-  w.slab(.05,54.79,10.54,11.91,.86,.98,0xe1dfd5)
-  for(const [a,b,n] of [[1,12,4],[16,25,4],[36,42,3]]){
-   w.slab(a-.4,b+.37,-.23,9.88,.85,1.18,0x383738)
-   curtain(w,a,b,.32,9.48,1.2,n,6)
-   w.slab(a-.2,b+.3,4.24,4.88,1.18,1.8,white)
-  }
-  for(const a of [43.5,45.6,47.7,49.8,51.9]){
-   w.slab(a,a+.68,.88,9.91,.93,1.21,0x33474c)
-   for(const h of [3.52,7.33])w.slab(a-.04,a+.73,h,h+.13,1.19,1.32,white)
-  }
-  // The edge in the photograph rises above the white second volume.
-  const b=plane(176,1094.34,1,0,y)
-  b.slab(-4.55,15.5,-.98,13.62,-1.18,.17,0x75736a)
-  b.slab(-4.6,15.5,13.5,13.69,-1.27,.24,cap)
-  const blade=plane(171.45,1094.5,1,0,y)
-  courses(blade,0,20,.03,13.5,.03,'west',0xb0aba7)
-  const t=plane(171.45,1094.5,-1,0,y)
-  courses(t,-20,0,.03,13.52,1.37,'west',0x9a978f)
-  obstacle('C1',171.44,1093.1,176,1094.6)
-  const ledge=plane(172,1040.9,0,1,y)
-  ledge.slab(2.4,24.69,8.12,9.27,.48,1.28,white)
-  for(const l of [2.4,14.54,23.17])ledge.slab(l,l+1.42,-.44,9.24,.475,1.24,white)
- }
 }

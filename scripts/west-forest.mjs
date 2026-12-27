@@ -19,6 +19,9 @@ function local(x,z){
 // These are narrow patches of verge, avoiding the basketball hedge, the
 // entrance lanes and the open view across the roundabout to the stone portals.
 function replacePatch(u,v){
+ // Six generic path shrubs used to overhang the asphalt and the B1 wall.
+ // Border generation still consumes its normal sequence before this trim.
+ if(u>165.9&&u<177.6&&Math.abs(v-1005)<.01)return true
  return u>61&&u<137&&((v>943&&v<998)||(v>1040&&v<1083))||
         u>160&&u<171&&((v>968&&v<1000)||(v>1044&&v<1078))
 }
@@ -59,11 +62,13 @@ const patches=[
  ['WestCypress',118.2,1082.8,2.38,15.97],['Grove',126.9,1081,4.24,10.08],
  // The facade trees are elongated along the street. Their depth is limited
  // to keep the back of each crown in front of the B1 / C1 windows.
- ['Canopy',162.5,973.8,3.96,10.61,.78],['Grove',163,982.4,3.36,8.4,.76],
- ['Crown',164.1,989.9,2.46,6.51,.82],['Grove',165.1,998,3.67,9.46,.73],
- ['Grove',163.6,1049.4,3.8,9.93,.76],['Canopy',164.1,1056.1,3.39,9.51,.74],
- ['Crown',165.1,1063.8,3.29,8.13,.73],['Grove',165.1,1072.5,3.79,9.23,.73],
- ['Shrub',177.2,998.7,.76,1.13],['Shrub',163,968,.77,.86]
+ // 2019 2503/6113 locates the row. The taller middle crowns and the
+ // clipped shrubs below the B1 glazing follow the later winter photograph.
+ ['Canopy',162.5,973.8,3.83,12.26,.78],['Grove',163,979.9,3.68,13.36,.76],
+ ['Crown',164.1,989.1,3.17,11.57,.82],['Grove',165.1,998.05,3.98,14.69,.73],
+ ['Grove',163.6,1048.8,3.81,10.46,.76],['Canopy',164.1,1054.4,3.29,11.55,.74],
+ ['Crown',165.1,1060.2,3.19,9.19,.73],['Grove',165.1,1072.5,3.79,9.23,.73],
+ ['Shrub',173.65,1003.29,.83,1.39],['Shrub',164.7,973.13,.81,1.02]
 ]
 
 function pennants(clear){

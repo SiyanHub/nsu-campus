@@ -1,0 +1,116 @@
+{
+  "id": "D12",
+  "component": "东翼南端与前廊",
+  "asOf": "2026-12-28",
+  "confidence": "位置和朝向是结合照片、屋顶轮廓及校图作出的推断。照片没有完整的方向标记，树枝遮住楼号的部分笔画。缺少近期同角度实测资料。",
+  "references": {
+    "facade": {
+      "url": "https://www.nsu.edu.cn/HTML/news/2022/10/article_3414.html",
+      "published": "2022-10-16",
+      "context": "校方刊载的 2022 级新生报到报道，正文第二张图。",
+      "photo": "https://img.nsu.edu.cn/upload/2022/10/20221016_094501.jpg",
+      "sizePx": [1000, 666],
+      "shows": "山墙白底与两道水平红带、两根石材竖墙之间的凹廊、右侧两处外挑的红色阳台、金属栏杆、顶层雨篷、低平门厅和玻璃转角。右端外墙向后延伸，可见红白窗间墙及成对百叶。"
+    },
+    "use": {
+      "url": "https://stuwork.nsu.edu.cn/2026/1AC3AB87-114B-4782-8E61-09422EED8D2B.html",
+      "published": "2026-10-28",
+      "scope": "学生工作部发布的宿舍活动报道能确认 D12 的学生住宿用途，未展示整个入口。"
+    },
+    "comparison": {
+      "url": "https://sz.nsu.edu.cn/2026/243F3BAD-1499-4FDA-8909-140DF8F591A1.html",
+      "event": "2026-05-14",
+      "scope": "E2 小花园附近的活动照片可比对同类红白窗带和百叶。仅参考材料和做法，不能单独确定 D12 的门位。"
+    },
+    "map": {
+      "url": "https://www.nsu.edu.cn/HTML/service/article_129.html",
+      "image": "https://www.nsu.edu.cn/img/article/129/01.jpg",
+      "scope": "校图将 D12 标在 D11 以南、A8 以北，东侧隔路为 D2。"
+    }
+  },
+  "placement": {
+    "candidate": "项目主校区屋顶图中，东侧长翼沿南北展开，南端有独立山墙，西边与横翼之间留出缺口。向北看时，画面右侧为继续向后伸展的成组窗带，左侧对应低门厅及另一翼。结合楼号可见笔画，选择这个转角。",
+    "grid": "M",
+    "metresPerUnit": 0.5,
+    "wingUV": [1220, 465, 1263, 574],
+    "oppositeEdgeU": 1194,
+    "endWidthM": 21.5,
+    "gapBeforeHallM": 13,
+    "wallAzimuthDeg": 101,
+    "annualLimit": "2022 年所见的门头、阳台、雨篷现状仍待核实。校图和考点图不提供建筑实测尺寸。"
+  },
+  "imageMeasurements": {
+    "origin": "参考图左上角，像素向右和向下递增。位置取目视近似值。",
+    "whiteGable": {
+      "redEave": [
+        [225, 205],
+        [425, 78]
+      ],
+      "upperBand": [
+        [225, 317],
+        [422, 306]
+      ],
+      "lowerBand": [
+        [220, 447],
+        [419, 437]
+      ]
+    },
+    "masonry": {
+      "bladeTips": [
+        [426, 47],
+        [499, 28]
+      ],
+      "rightParapet": [
+        [591, 83],
+        [867, 48]
+      ]
+    },
+    "balconies": {
+      "upperBottom": [
+        [560, 318],
+        [639, 316]
+      ],
+      "lowerBottom": [
+        [560, 450],
+        [641, 447]
+      ]
+    },
+    "entrance": {
+      "roof": [
+        [91, 499],
+        [760, 481]
+      ],
+      "lintel": [
+        [477, 591],
+        [760, 592]
+      ]
+    },
+    "comparisonCamera": {
+      "purpose": "用墙面转折、檐口和两层阳台交叉比对构图。数值仅供模型内复核，以人工识别点和既有楼翼尺度估算，未作测量精度检验。",
+      "imageSizePx": [1000, 666],
+      "principalPx": [500, 333],
+      "focalPx": 2031.301,
+      "gridUV": [1279.688, 673.768],
+      "yawRelativeToGridDeg": -21.424,
+      "pitchAboveHorizonDeg": 9.632,
+      "eyeAboveBuildingBaseM": 0.719,
+      "verticalFovDeg": 18.62,
+      "note": "校对视角略高于常规行人视角。模型中的地面复核另用行人眼高，包含南侧车道、东南角、门前、雨篷下和西侧走廊。"
+    }
+  },
+  "geometry": {
+    "storeys": 4,
+    "storeyHeightM": 3.4,
+    "balconyUpperSurfacesM": [7.076, 10.476],
+    "railHeightM": 0.979,
+    "roofCanopyFrontM": 1.983,
+    "porchDepthM": 4.38,
+    "note": "高度相对建筑基准面，深度相对东翼南侧旧墙线。尺寸由图像比例、四层体量和地形共同估计。入口玻璃分格、遮挡处、低门厅进深和左端开口为近似。"
+  },
+  "limits": [
+    "未复现照片里的人员、生活物品、临时横幅或活动物料。楼号按推断标示，门口的小牌只保留外形。",
+    "保留原 5 段主楼轮廓和 4 层高度。前廊作为附属几何计入步行碰撞，外侧可走近，室内未建。",
+    "门前五株自动生成的树在同一楼前及院内重排，以留出门廊。树高、冠幅、树种和株距没有逐株实测。",
+    "D11、D7 的门厅没有足够同角度证据，未套用本图做法。"
+  ]
+}

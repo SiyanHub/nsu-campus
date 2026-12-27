@@ -42,6 +42,15 @@ for(const side of [0,margin*.5,-margin*.5,margin,-margin])for(const reverse of [
   }
  }
 }
+if(name==='crossLawn'){
+ const {rows,stones,pitch,minLongitudinalGap}=data.crossLawn
+ assert.equal(rows,2)
+ assert.equal(stones,rows*Math.round(length/.49))
+ // The campus JSON stores linear distances rounded to the nearest mm.
+ assert(Math.abs(pitch-length*rows/stones)<.00051)
+ assert(minLongitudinalGap>.04&&minLongitudinalGap<.11)
+ Object.assign(results,{rows,stones,pitch,minLongitudinalGap})
+}
 reports[name]=results
 console.log(name,results.length,'m',results.lanes,'lines',results.steps,'sweeps',results.blocked,'blocked')
 assert.equal(results.blocked,0,JSON.stringify(results))

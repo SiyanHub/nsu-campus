@@ -20,12 +20,16 @@ vec3 skydome(vec3 direction){
  vec3 d=normalize(direction);
  vec2 uv=vec2(.5+.15915494*atan(d.z,d.x)+.117,.5+.318309886*asin(clamp(d.y,0.002,1.)));
  vec3 hdr=texture2D(skymap,uv).rgb;
- vec3 raw=hdr*vec3(1.83,1.88,1.97);
+ vec3 raw=hdr*vec3(1.55,1.89,2.28);
  vec3 mapped=1.-exp(-raw);
  float horizon=smoothstep(.012,.65,d.y);
- vec3 day=mix(vec3(.648,.715,.754),mapped,.34+.56*horizon);
+ vec3 day=mix(vec3(.592,.705,.817),mapped,.48+.45*horizon);
+ // Preserve blue in the gaps between sunlit clouds. The same environment
+ // is used in the view, in shade and by the glass and water shaders.
+ float openBlue=smoothstep(.08,.35,mapped.b-mapped.r);
+ day*=mix(vec3(1.),vec3(.654,.94,1.056),openBlue*(.38+.62*horizon));
  // Atmospheric scattering in the foothills softens colour at the horizon.
- day=mix(day,vec3(dot(day,vec3(.23,.70,.07))),.1+.095*(1.-horizon));
+ day=mix(day,vec3(dot(day,vec3(.23,.70,.07))),.018+.056*(1.-horizon));
  vec3 night=mix(vec3(.144,.302,.527),vec3(.023,.086,.245),smoothstep(.0,.58,d.y));
  night+=vec3(.141,.082,.034)*pow(max(0.,dot(d,normalize(vec3(-1.,.06,.2)))),5.)*(1.-smoothstep(.04,.22,d.y));
  night+=.064*(mapped-.5);
@@ -78,22 +82,26 @@ diffuseColor.rgb*=shade*(1.+detail);
 // Use a single surveyed colour field for the blades and the surface. Neutral
 // cells outside the plate retain fine variation from the scanned grass material.
 const pasture=`
- float variation=noiseAt(f*.15)*.37+noiseAt(f*.49)*.29+noiseAt(f*2.23)*.18;
+ float variation=noiseAt(f*.15)*.34+noiseAt(f*.49)*.27+noiseAt(f*2.23)*.16;
  float patches=noiseAt(f*1.22)+noiseAt(f*4.30)*.72+noiseAt(f*14.4)*.21;
  float band=noiseAt(vec2(dot(f,vec2(.982,.187))*.81,dot(f,vec2(-.187,.982))*.086));
  float wear=smoothstep(.15,.81,ga.a+patches*.203+variation*.14);
  float vigor=clamp(.53+(ga.b-.5)*.97+variation*.54+patches*.113+band*.078,0.,1.);
  float edgeOfPath=(1.-smoothstep(.22,1.,ga.g))*smoothstep(.12,.37,ga.g);
- float seedLight=1.+patches*.245+variation*.26+band*.073;
+ float seedLight=1.+patches*.212+variation*.25+band*.051;
+ // Centre of the lawn is closely cut. Base turf and individual shoots share
+ // the same root colour so changing their screen coverage leaves no halo.
+ float summer=smoothstep(.15,.66,vigor+.08);
+ vec3 leafBase=mix(vec3(.161,.121,.039),vec3(.095,.173,.029),summer);
+ leafBase=mix(leafBase,vec3(.059,.142,.017),smoothstep(.60,.995,vigor));
 `
 const lawn=pasture+`
  vec2 gg=mat2(.73,.68,-.68,.73)*vMapUv;
  vec3 soil=texture2D(map,gg*.62).rgb;
  float s=diffuseColor.g*2.98+soil.g*2.31;
  float dry=clamp(.74*(.51-ga.b)+.6*noiseAt(f*.26)+.25*noiseAt(f*.075),0.,1.);
- vec3 meadow=mix(vec3(.154,.114,.054),vec3(.089,.142,.032),smoothstep(.04,.59,vigor));
- meadow=mix(meadow,vec3(.05,.124,.023),smoothstep(.56,.96,vigor));
- meadow=mix(meadow,vec3(.145,.098,.038),dry*.64);
+ vec3 meadow=leafBase;
+ meadow=mix(meadow,vec3(.155,.118,.046),dry*.49);
  meadow=mix(meadow,vec3(.117,.071,.029)*(.93+patches*.36+detail),max(wear,.51*edgeOfPath));
  float slow=noiseAt(f*.071)*.235+noiseAt(f*.027)*.19;
  diffuseColor.rgb=meadow*(.28+s)*(.82+.19*vColor.g)*(.98+slow+detail+patches*.075)*shade*seedLight;
@@ -156,8 +164,13 @@ const leaf=`
  float bunch=noiseAt(leafy.xz*.52+leafy.y*.36)*.42+noiseAt(leafy.xz*3.1+leafy.y*1.3)*.31;
  float againstSky=smoothstep(.07,.72,normalize(campusPos-cameraPosition).y);
  float light=(1.-.37*againstSky)*(1.+bunch);
- diffuseColor.rgb*=vec3(1.236,1.275,1.052)*light;
- totalEmissiveRadiance+=diffuseColor.rgb*(.031+.047*(1.-againstSky));
+ diffuseColor.rgb*=vec3(1.227,1.235,.972)*light;
+ // Leaves transmit warm light most strongly when seen against the sun.
+ vec3 fromEye=normalize(campusPos-cameraPosition);
+ float throughBlade=pow(max(.0,dot(fromEye,normalize(vec3(1190.,1530.,661.)))),3.1);
+ float transmit=smoothstep(-.13,.27,bunch)*(.027+throughBlade*.257);
+ totalEmissiveRadiance+=diffuseColor.rgb*(vec3(.037+.041*(1.-againstSky))+
+  vec3(1.12,1.04,.61)*transmit*(1.-evening));
 `
 // Sample the same Rust surface that positions the camera and the mesh.
 // Half-float linear interpolation gives the grass roots a continuous 25 cm
@@ -285,9 +298,10 @@ export function style(mat,kind){
  `
  if(blade)body+=pasture+`
  if(ga.y<.83||distance(f,cameraPosition.xz)>15.)discard;
- vec3 grassTone=mix(vec3(.163,.139,.053),vec3(.064,.123,.022),smoothstep(.05,.76,vigor));
+ vec3 grassTone=leafBase*vec3(.93,.965,.885);
  grassTone=mix(grassTone,vec3(.108,.089,.039),wear);
- diffuseColor.rgb=grassTone*(.24+vColor.g*3.95)*shade*seedLight;
+ diffuseColor.rgb=grassTone*(.38+vColor.g*3.12)*shade*seedLight;
+ totalEmissiveRadiance+=diffuseColor.rgb*vec3(.082,.091,.056)*smoothstep(.1,.27,vColor.g)*(1.-evening);
  `
  if(kind==='Backdrop'){
  body=`vec3 outN=abs(normalize(cross(dFdx(campusPos),dFdy(campusPos))));

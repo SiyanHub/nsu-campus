@@ -8,6 +8,7 @@ const {hypot,min,max}=Math
 // details at stair edges. Preserve the clear space under the entire arch.
 const planting=new WeakMap()
 export function omitStairFromScatter(q){planting.set(q,null)}
+export function preservePlantingArea(q,pts){planting.set(q,pts)}
 export function plantingAreas(){
  return meta.obstacles.map(q=>planting.has(q)?planting.get(q):q.pts).filter(Boolean)
 }

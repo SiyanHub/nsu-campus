@@ -57,13 +57,26 @@ export function landscape(model,plants,data){
  const {origin:[u,v],shape:[rows,cols]}=data.canopyIndex
  const G=data.grid.M,t=G.a*Math.PI/180,dx=Math.cos(t),dz=Math.sin(t)
  if(src.length!==cols*rows)throw Error('草地测色网格尺寸不符')
- for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
-  const k=src.charCodeAt(j*cols+i)
-  if(!k)continue
-  const a=i+u-G.u,b=j+v-G.v
-  const X=Math.floor((G.x+640)*S+dx*a-dz*b)
-  const Z=Math.floor((G.z+640)*S+dz*a+dx*b)
-  out[4*(X+Z*w)+2]=k
+ // Pull one value for every cell of the north-up texture. Pushing each
+ // rotated sample left small unpainted gaps on the hills and duplicated
+ // other samples. Zero readings are excluded rather than mixed into grass.
+ const X0=(G.x+640)*S,Z0=(G.z+640)*S
+ const limits=[[0,0],[cols,0],[0,rows],[cols,rows]].map(([i,j])=>{
+  const a=u+i-G.u,b=v+j-G.v
+  return [X0+dx*a-dz*b,Z0+dz*a+dx*b]
+ })
+ const edge=(k,dir)=>Math[dir](...limits.map(p=>p[k]))
+ const left=Math.max(0,Math.floor(edge(0,'min'))-1),right=Math.min(w,Math.ceil(edge(0,'max'))+1)
+ const top=Math.max(0,Math.floor(edge(1,'min'))-1),bottom=Math.min(h,Math.ceil(edge(1,'max'))+1)
+ for(let Z=top;Z<bottom;Z++)for(let X=left;X<right;X++){
+  const east=X+.5-X0,south=Z+.5-Z0
+  const a=dx*east+dz*south+G.u-u,b=dx*south-dz*east+G.v-v
+  const i=Math.floor(a),j=Math.floor(b)
+  if(i<0||j<0||i>=cols-1||j>=rows-1)continue
+  const s=a-i,t=b-j,base=j*cols+i
+  const lo=src.charCodeAt(base)||128,lr=src.charCodeAt(base+1)||128
+  const hi=src.charCodeAt(base+cols)||128,hr=src.charCodeAt(base+cols+1)||128
+  out[4*(X+w*Z)+2]=Math.round((lo+(lr-lo)*s)*(1-t)+(hi+(hr-hi)*s)*t)
  }
  const exposed=(x,z,r,power,exclude)=>{
   const U=(x+640)*S,V=(z+640)*S
@@ -76,6 +89,14 @@ export function landscape(model,plants,data){
     if(l<exclude)out[q+1]=0
    }
   }
+ }
+ // Grass between the paired stones is kept short. At the road junctions
+ // the paving mask still prevents stray blades growing through the tarmac.
+ const trail=data.paths[data.crossLawn?.routeIndex]?.[1]||[]
+ for(let i=1;i<trail.length;i++){
+  const [x,z]=trail[i-1],[u,v]=trail[i]
+  const n=Math.max(1,Math.ceil(Math.hypot(x-u,z-v)*3.25))
+  for(let k=0;k<n;k++)exposed(x+(u-x)*k/n,z+(v-z)*k/n,1.32,.571,0)
  }
  for(const [x,z,r] of data.bambooDiscs||[])exposed(x,z,r+1.45,1.45,r+.02)
  for(const [x,z,r,h] of plants)if(h>=3)exposed(x,z,.64+Math.min(r*.28,1.72),.65,.34)

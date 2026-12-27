@@ -10,6 +10,7 @@ mod path;
 mod paving;
 mod relief;
 mod shore;
+mod trail;
 mod walk;
 
 #[unsafe(no_mangle)]

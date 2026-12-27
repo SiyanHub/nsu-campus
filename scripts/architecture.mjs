@@ -16,10 +16,12 @@ import {redBridge,gallery,courtDoor,towerFinish,lawnWall,westernClassroom,roofLa
 import {readFileSync} from 'node:fs'
 import {screens,screenLetters} from './north.mjs'
 import {details} from './features.mjs'
-import {westFacades,healthBridge,aFour,parkScreens,bankDetails,gymWing,westReturn,aSeven,oldHall} from './reference-architecture.mjs'
+import {westBlocks} from './west-blocks.mjs'
+import {healthBridge,aFour,parkScreens,bankDetails,gymWing,aSeven,oldHall} from './reference-architecture.mjs'
 import {landmarks,parkFace,parkEntry} from './landmarks.mjs'
 import {oldSchool,study,balcony} from './facades.mjs'
 import {hallA8} from './hall-a8.mjs'
+import {hallA9} from './hall-a9.mjs'
 import {activities} from './activities.mjs'
 import {signage} from './release-mode.mjs'
 const texts=JSON.parse(readFileSync(signage,'utf8'))
@@ -126,7 +128,6 @@ function wing(q,rect0,base,j){
  if(q.id==='E2')return eastWing(q,j,base)
  if(q.id==='D11'||q.id==='D12')return dormitory(q,j,base)
  if(q.id==='A10')return gymWing(j,x,z,r,b,base)
- if(q.id==='C1'&&j===1)return westReturn(x,z,r,b,base)
  if(q.kind=='pavilion'){
  const ring=ellipse(X,Z,(r-x)*.58,(b-z)*.58,8,PI/8)
  meta.foot.at(-1).pts=ring.map(pt=>loc(...pt))
@@ -411,7 +412,7 @@ export function buildings(){
  const [l,r,a,b]=bbox(q.rects.flatMap(w=>[[w[0],w[1]],[w[2],w[3]]]))
  const u=(l+a)/2,v=(r+b)/2,{angle,method}=estimate(q,u,v),[x,z]=loc(u,v),base=ground(u,v)
  group(q.id,0,{code:q.id,campus:q.area,title:q.title,estimated:true})
- let top=q.id==='A8'?hallA8(q,base):max(...q.rects.map((w,i)=>wing(q,w,base,i)));accents(q,base);standResidences(q,base)
+ let top=q.id==='B1'||q.id==='C1'?westBlocks(q,base):q.id==='A8'?hallA8(q,base):q.id==='A9'?hallA9(q,base):max(...q.rects.map((w,i)=>wing(q,w,base,i)));accents(q,base);standResidences(q,base)
  if(q.id==='A4'){aFour(base);westernClassroom(base);top=max(top,base+15.57)}
  if(q.id==='A2')top=max(top,base+15.42)
  if(q.id==='A3')top=max(top,base+12.20)
@@ -455,7 +456,6 @@ function lettering(){
 }
 function accents(q,y){
  if(q.id==='C5')title('C5',537.96,998.04,y+11.68,1.73,90,0xfdfdf8,.106,.994)
- if(q.id==='B1'||q.id==='C1')westFacades(q.id,y)
  let stone=0xb09b7d
  function glass(x,z,r,b,top){box(x,z,r,b,y+.18,y+top,0x34505a)}
  if(q.id==='A3')lawnCourt(y,roof)
@@ -504,26 +504,5 @@ function accents(q,y){
  if(q.id==='A1'){
  box(962,265.23,972,266,y+8.65,y+10.97,0xe4decf);title('A1',967,265.16,y+9.16,2.9,180,0x403c35)
  }
- if(q.id==='C1'){
- const [x,z,r,b]=q.rects[0],H=q.levels*3.82
- const vert=b-z>r-x,l=vert?b-z:r-x
- const ax=(u,v,f,h)=>vert?[x+v,z+u,x+h,z+f]:[x+u,z+v,x+f,z+h]
- for(let a of [2,l-10]){
- for(let i=0;i<3;i++){
- const u=a+i*3
- // The 2019 oblique and the 2020 west roundabout photo show a continuous parapet.
- box(...ax(u,-1,u+1.25,5),y-1.35,y+H+.33,0xa49582)
- }
- }
- const d=vert?r-x:b-z
- const wide=(t,g,u)=>vert?p(x-u,z+t,y+g):p(x+t,z-u,y+g)
- let left=vert?l-25:16
- for(const a of [left,left+12]){
- const surface=(t,g,u)=>wide(t,g,u)
- study(19,surface,a,a+11,.08,3.89,1.16,[1015,812],[1206,817],[1206,1027],[1015,1032],5,3)
- }
- box(...ax(15,-.82,l-15,-.38),y+.26,y+H-.13,0x456071)
- for(let i=15;i<l-14;i+=4.6)box(...ax(i,-.96,i+.22,-.62),y+.1,y+H-.13,0xa7b0a9)
- for(let i=1;i<q.levels;i++)box(...ax(14,-1.12,l-14,-.68),y+i*3.82-.11,y+i*3.82+.16,slate)
- }
+
 }
