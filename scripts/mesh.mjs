@@ -26,6 +26,9 @@ meta.knoll={x:cx,z:cz,cos:Math.cos(ang),sin:Math.sin(ang),rx:lawnRelief.ru*.5,rz
 const [wx,wz]=project('M',westRelief.u,westRelief.v),angleWest=ang+westRelief.rotation*PI/180
 meta.westRise={x:wx,z:wz,cos:Math.cos(angleWest),sin:Math.sin(angleWest),rx:westRelief.ru*.5,rz:westRelief.rv*.5,rise:westRelief.rise,shape:westRelief.shape,estimated:true}
 let seed=2379939
+// Start independent layout passes at a repeatable location. A change in the
+// number of window panes must not move the trees, paths or lamps elsewhere.
+export function beginPlanting(){seed=922180869}
 export const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
 export const mix=(a,b,t)=>a+(b-a)*t
 export const tone=(c,k)=>[16,8,0].reduce((v,n)=>v*256+min(255,round((c>>n&255)*k)),0)

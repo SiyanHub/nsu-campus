@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {parcels} from './plan.mjs'
-import {group,meta,plane,use,ground,loc,g,p,face,quad,flat,pad,band,box,post,ellipse,line,rect,bbox,tone,mix,rand,cos,sin,hypot,min,max,abs,round,PI,smooth,inPoly} from './mesh.mjs'
+import {beginPlanting,group,meta,plane,use,ground,loc,g,p,face,quad,flat,pad,band,box,post,ellipse,line,rect,bbox,tone,mix,rand,cos,sin,hypot,min,max,abs,round,PI,smooth,inPoly} from './mesh.mjs'
 import {plantNorthCourts} from './north-courts.mjs'
 import {infill} from './understory.mjs'
 import {plazaCanopy} from './east-lawn.mjs'
@@ -73,6 +73,9 @@ function tree(x,z,r=3,h=9,type=0,ctx=false,observed=false){
  // Keep the open verges and sightlines present in the campus photographs.
  if(z<301){
   const u=800+1.96457*(x+45)+.37476*(z+105),v=640-.37476*(x+45)+1.96457*(z+105)
+  // Reserve the north turnstile approach, and keep the photographed
+  // central apron across A8 open between the two flanking tree rows.
+  if(u>646.2&&u<653.4&&v>73&&v<111||u>1223&&u<1286&&v>631&&v<674)return false
   if(u>375&&u<456&&v>382&&v<573||u>369&&u<421&&v>348&&v<399||u>445&&u<482&&v>459&&v<494)return false
   if(u>354&&u<442&&v>91&&v<225||u>421&&u<492&&v>81&&v<231)return false
   if(u>83&&u<135&&v>295&&v<970)return false
@@ -198,7 +201,8 @@ function lamps(q,lines){
  for(let [u,v,r,b]of lines){
  let l=hypot(u-r,v-b)
  for(let i=8;i<l;i+=46){
- let [x,z]=projectPoint(q,mix(u,r,i/l),mix(v,b,i/l))
+ const t=(q==='M'&&u===1273&&v+i===640?i-15:i)/l
+ let [x,z]=projectPoint(q,mix(u,r,t),mix(v,b,t))
  if(blocked.some(f=>f(x,z,.5)))continue
  let y=ground(x,z)
  meta.plants.push([x,z]);post(x,z,.088,y,y+3.61,0x484d4e,6,.059)
@@ -210,6 +214,7 @@ function lamps(q,lines){
 }
 import {plantingAreas} from './court-steps.mjs'
 export function garden(){
+ beginPlanting()
  use('W')
  for(const pts of [...plantingAreas(),...meta.water,...margin])blocked.push(testPoly(pts))
  for(let [w,points] of meta.paths)for(let i=1;i<points.length;i++)paths.push([points[i-1],points[i],w/2])

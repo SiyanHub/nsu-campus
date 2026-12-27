@@ -43,6 +43,7 @@ npm run verify
 
 - 52 个楼号、157 个分区轮廓。双校区分别设置基准方向，部分建筑按航拍边线单独调整。
 - 情人坡采用连续高度场，包含两侧隆起、浅沟与林缘。沿南湖弧形小径可以看到分散景石、草岸和七盏锥形灯，数量、尺寸和位置按不同年份影像推估。竹丛包含竹节、枝叶与碰撞范围。F12 双段转折楼梯的步行高度跟随台阶变化。
+- A8 入口参照校方一层平面和外景照片建模。走上弧形台阶可以从四根红柱间进入门廊。F2 南侧设有圆形镜池，沿池边可到遮阳伞下的露台。
 - 模型保留校门、门卫室、栅栏和球场围网。移动时会检测建筑、水体、栏杆与树干，尽量沿障碍表面滑动。
 - Rust 与 WebAssembly 负责空间计算，Three.js 负责实时显示。模型图集与路线封面由浏览器渲染器生成。公开版不会下载校方原始照片、历史全景或视频。
 
@@ -50,7 +51,7 @@ npm run verify
 
 本项目以米为单位复原校园。建筑高度、入口朝向、林下道路、树种密度、坡高以及门禁开合状态仍有推估。相机位置来自不同日期的照片和视频，缺少整校同日测绘与每条路双向覆盖。模型不能证明任意位置已达到实景精度。校内道路或设施的实际通行情况以现场为准。
 
-[资料来源和许可](DATA.md) · [场地观察记录](sources/campus-field.json) · [双峰、鞍部与南湖](sources/lawn-relief-evidence.json) · [情人坡北岸](sources/lawn-bank-evidence.json) · [围栏与校门](sources/rim-evidence.json) · [健康园](sources/health-residences.json) · [题字说明](sources/inscriptions.md)
+[资料来源和许可](DATA.md) · [场地观察记录](sources/campus-field.json) · [双峰、鞍部与南湖](sources/lawn-relief-evidence.json) · [情人坡北岸](sources/lawn-bank-evidence.json) · [围栏与校门](sources/rim-evidence.json) · [A8 弧廊](sources/hall-a8.json) · [F2 南门和镜池](sources/health-courtyard.json) · [健康园](sources/health-residences.json) · [题字说明](sources/inscriptions.md)
 
 ## 开发和检查
 

@@ -39,6 +39,18 @@ def floor(scene,points):
     if i==len(steps)-1:keep&=d<=length+.71
     y[ids[keep]]=f['y0']+(f['y1']-f['y0'])*t[keep]/length
     best[keep]=r2[keep]
+ # The two galleries have bowed risers, not straight rectangular flights.
+ arc=scene.get('a8')
+ if arc:
+  ids=np.where((np.abs(x-arc['x'])<40)&(np.abs(z-arc['z'])<25))[0]
+  if ids.size:
+   dx,dz=x[ids]-arc['x'],z[ids]-arc['z']
+   u=dx*arc['ux']+dz*arc['uz'];v=dz*arc['ux']-dx*arc['uz']
+   h=np.where(u>0,arc['east'],arc['west'])-v*arc['fall']
+   depth=arc['crown']-arc['bend']*v*v-np.abs(u)
+   progress=np.clip((depth+.14)/arc['run'],0,1)
+   inside=(np.abs(u)>=arc['wall']-.15)&(np.abs(v)<=arc['half']+.05)
+   y[ids]+=np.maximum(0,h-y[ids])*progress*inside
  for f in scene['stairs']:
   dx,dz=x-f['x'],z-f['z']
   extent=f['w']+f['l']+1

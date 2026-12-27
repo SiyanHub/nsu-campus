@@ -190,3 +190,10 @@
 !/scripts/stops.py
 !/scripts/strolls.mjs
 !/scripts/check.py
+!/viewer/main.js
+!/viewer/wasm-bytes.js
+!/scripts/hall-a8.mjs
+!/scripts/health-courtyard.mjs
+!/scripts/a8-walk.mjs
+!/sources/hall-a8.json
+!/sources/health-courtyard.json

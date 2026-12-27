@@ -19,6 +19,7 @@ import {details} from './features.mjs'
 import {westFacades,healthBridge,aFour,parkScreens,bankDetails,gymWing,westReturn,aSeven,oldHall} from './reference-architecture.mjs'
 import {landmarks,parkFace,parkEntry} from './landmarks.mjs'
 import {oldSchool,study,balcony} from './facades.mjs'
+import {hallA8} from './hall-a8.mjs'
 import {activities} from './activities.mjs'
 import {signage} from './release-mode.mjs'
 const texts=JSON.parse(readFileSync(signage,'utf8'))
@@ -186,7 +187,7 @@ function wing(q,rect0,base,j){
  }
  const col=warm?0x393c3f:res?0x52595b:0x526062
  box(x-.61,z-.61,r+.61,b+.61,Y-.23,Y+.06,warm?red:slate)
- if(!roofType&&(warm||res||gym||hall&&q.id==='A8')){
+ if(!roofType&&(warm||res||gym)){
  const dy=Math.min((min(r-x,b-z)*.086),warm?4.15:gym?4.8:3.3)
  roof(x,z,r,b,Y+.13,dy,tone(col,.94+rand()*.1))
  if(dormFamily(q))vents(x,z,r,b,Y+.13,dy)
@@ -410,7 +411,7 @@ export function buildings(){
  const [l,r,a,b]=bbox(q.rects.flatMap(w=>[[w[0],w[1]],[w[2],w[3]]]))
  const u=(l+a)/2,v=(r+b)/2,{angle,method}=estimate(q,u,v),[x,z]=loc(u,v),base=ground(u,v)
  group(q.id,0,{code:q.id,campus:q.area,title:q.title,estimated:true})
- let top=max(...q.rects.map((w,i)=>wing(q,w,base,i)));accents(q,base);standResidences(q,base)
+ let top=q.id==='A8'?hallA8(q,base):max(...q.rects.map((w,i)=>wing(q,w,base,i)));accents(q,base);standResidences(q,base)
  if(q.id==='A4'){aFour(base);westernClassroom(base);top=max(top,base+15.57)}
  if(q.id==='A2')top=max(top,base+15.42)
  if(q.id==='A3')top=max(top,base+12.20)

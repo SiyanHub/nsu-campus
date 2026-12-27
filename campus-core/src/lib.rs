@@ -1,5 +1,6 @@
 //! Common spatial kernel. All world coordinates are metres, east/up/south.
 //! The Python build packages the same WASM into both the mesh builder and offline viewer.
+mod arcade;
 mod bamboo;
 mod botanical;
 mod collision;

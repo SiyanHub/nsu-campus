@@ -1,5 +1,6 @@
 // Courtyard and garden details, using the campus metre grid. The placements are indicative.
 import {softShore,southLanterns} from './pond-edge.mjs'
+import {southCourt} from './health-courtyard.mjs'
 import {nearLotus} from './lotus-bed.mjs'
 import {sedges} from './margins.mjs'
 import {group,meta,ground,use,loc,p,g,plane,inPoly,quad,face,tone,pad,box,post,ellipse,flat,band,line,PI,cos,sin,mix,min,max} from './mesh.mjs'
@@ -113,8 +114,7 @@ export function details(){
  use('F');group('Park_courtyard',3)
  for(let x of [496,527])pad(x-2,742,x+4,813,0xd7cebc,.071)
  pad(483,750,539,756,0xd7cebc,.074);pad(483,798,539,804,0xd7cebc,.073)
- flat(ellipse(522,912,16.7,16.7,64),0xd2c7af,.096)
- for(let r of [10.5,12.5,14.5])line(ellipse(522,912,r,r,64),.21,0x999484,.099,true)
+ southCourt()
 
 }
 

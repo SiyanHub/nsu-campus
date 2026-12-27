@@ -4,6 +4,7 @@
 import {meta,group,use,flat,line,smooth,loc,rect,tone} from './mesh.mjs'
 import {grid,project} from './plan.mjs'
 import {activityWalkPlanting} from './activity-path.mjs'
+import {healthCourtPlanting} from './health-courtyard.mjs'
 import {plantHealthFrontage} from './health-frontage.mjs'
 import {plant,replaceTrees} from './botany.mjs'
 import {siteFrame,paint} from './barrier-parts.mjs'
@@ -38,6 +39,7 @@ export function activityGarden(){
   shrub(u,151.24,.465,.397+.061*cos(i*3.96),i*6.79,1.41)
  }
  for(let i=0;i<9;i++)shrub(731.85+i*1.15,144.62,.44,.536+.052*sin(i*17),i*3.61,1.14)
+ healthCourtPlanting()
 }
 function board(){
  const f=siteFrame('F',751.996,144.86,12.85),{column}=f

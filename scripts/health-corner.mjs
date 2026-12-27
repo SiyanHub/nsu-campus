@@ -1,4 +1,4 @@
-import {box,p,face,quad,cos,sin,PI} from './mesh.mjs'
+import {box,p,face,quad} from './mesh.mjs'
 import {study} from './facades.mjs'
 const ivory=0xefeeec,shade=0xc2c5c4,slate=0x45515a,alum=0x899a9d
 // On park12 the white edge of F2 folds across the south-east corner.
@@ -83,32 +83,133 @@ export function whiteCorner(y){
   const l=435.5+i*11.006,r=l+11.006
   const a=l+2.274,b=r-2.021
   const h=ramp(l)-.81
-  box(l,852.64,a,854.32,y-1.22,y+ramp(l),ivory)
-  box(b,852.64,r,854.32,y-1.22,y+ramp(r),ivory)
-  for(let k=0;k<3;k++){
-   const u=k*3.3+.224,v=Math.min(h,u+3.15)
-   study(30,west,a-.02,b+.017,u,v,-.42,[220,149],[257,163],[253,273],[213,268],2,3,0xb4c0cf)
-   box(a,854.09,b,854.21,y+v-.05,y+v+.056,slate)
-   box((a+b)*.5-.06,854.086,(a+b)*.5+.06,854.265,y+u,y+v,slate)
+  // On drjz_2025_02_b the returns at the glass are separate narrow
+  // stones. Wrap the joint around each jamb and clip the upper courses
+  // at the raking head to avoid a dark strip above the highest windows.
+  const joint=0x777d83
+  box(l,852.64,a,854.32,y-1.22,y+h,joint)
+  box(b,852.64,r,854.32,y-1.22,y+h,joint)
+  quad(west(l,h,-.17),west(r,h,-.17),west(r,ramp(r),-.17),west(l,ramp(l),-.17),joint)
+  const veneer=(x1,x2,base,k)=>{
+   for(let j=-1;j<20;j++){
+    const col=[0xe5f1ff,0xe6f3ff,0xe7f4ff,0xe4f1fd][(i*7+k*3+j*13+j*j*3+16)%4]
+    const lo=Math.max(base,j<0?-.72:.212+j*.741+.006),hi=.212+(j+1)*.741-.006
+    if(hi<=lo||ramp(x2)<=lo)continue
+    const u=x1+.012,w=x2-.012
+    const at=(x,h)=>west(x,h,-.119)
+    // A course cut by the sloping roof may end in a triangle.
+    const cut=h=>435.5+(h-10.57)*55.03/2.87
+    const left=Math.max(u,cut(lo)),brk=Math.max(left,Math.min(w,cut(hi)))
+    if(left>=w)continue
+    if(brk-left>.0001){
+     const lower=at(left,lo),right=at(brk,lo),high=at(brk,ramp(brk))
+     face(lower,right,high,col)
+     if(ramp(left)-lo>.0001)face(lower,high,at(left,ramp(left)),col)
+    }
+    if(w-brk>.0001)quad(at(brk,lo),at(w,lo),at(w,hi),at(brk,hi),col)
+    if(k===1||k===2){
+     const x=k===1?x2:x1,t=Math.min(hi,h)
+     if(t>lo){
+      const side=x+(k===1?.007:-.007)
+      quad(west(side,lo,-.119),west(side,lo,-.444),west(side,t,-.444),west(side,t,-.119),0xd5e0eb)
+     }
+    }
+   }
   }
-  quad(west(l,h,-.16),west(r,h,-.16),west(r,ramp(r),-.16),west(l,ramp(l),-.16),ivory)
-  for(let j=1;j<10;j++)for(let [x1,x2]of [[l,a],[b,r]])quad(west(x1,j,-.14),west(x2,j,-.14),west(x2,j+.023,-.14),west(x1,j+.023,-.14),shade)
+  veneer(l,a-.267,-.712,0)
+  veneer(a-.267,a,-.712,1)
+  veneer(b,b+.267,-.712,2)
+  veneer(b+.267,r,-.712,3)
+  veneer(a,b,h,4)
+  // A pale sill reaches the dark metal frame at each opening.
+  box(a,853.81,b,854.373,y-.7,y+.207,0xd3dce0)
+  box(a,854.075,b,854.387,y+.202,y+.223,0xe4f1fd)
+  // The uppermost opening follows the rising parapet. Close the full
+  // reveal before putting in the glass, especially over the taller bays.
+  box(a,853.64,b,853.76,y-.71,y+h+.07,0x253139)
+  const mid=(a+b)/2
+  for(let k=0;k<3;k++){
+   const u=k*3.3+.211,v=k===2?h:u+3.3
+   const tint=(i+k)%3===1?0x355c75:0x3c5b6a
+   quad(west(a,u,-.42),west(b,u,-.42),west(b,v,-.42),west(a,v,-.42),tint)
+   for(const post of [a+.053,mid,b-.053])box(post-.054,854.082,post+.054,854.227,y+u,y+v,slate)
+   for(const height of [u+.757,u+1.783,v])box(a,854.09,b,854.211,y+height-.038,y+height+.034,slate)
+   if((i+k)%3===2)continue
+   for(const [l,r] of [[a+.122,mid-.072],[mid+.072,b-.122]]){
+    // A top hinge and slim outer aluminium frame project beyond the
+    // fixed panes. The stay returns to the original mullion.
+    const at=(x,t,offset=0)=>west(x,u+.796+.945*t,.281-.54*t+offset)
+    const pane=(p,q,s,t,d,col)=>quad(at(p,s,d),at(q,s,d),at(q,t,d),at(p,t,d),col)
+    pane(l,r,0,1,0,0x739ca9)
+    pane(l,r,0,.047,.012,slate)
+    pane(l,r,.968,1,.012,slate)
+    for(const x of [l,r-.076]){
+     pane(x,x+.076,0,1,.01,slate)
+     quad(at(x,.116),at(x,.16),west(x,u+1.373,-.299),west(x,u+1.323,-.299),alum)
+    }
+    box(l+.027,854.701,r-.027,854.792,y+u+.785,y+u+.816,slate)
+   }
+  }
  }
  for(let x of [434.89,490.5])box(x,852.3,x+2.58,854.37,y-.38,y+ramp(x),slate)
  box(435.46,836.11,493.02,852,y+11.77,y+12.135,0x9ba4a9)
- // Central split and panel joints on the two rose-coloured gate leaves.
- for(let i=-5;i<=5;i++){
-  const u=514+3.91*i
-  const h=Math.abs(i)<3?5.15:0
-  box(u-.023,858.012,u+.023,858.032,y+h,y+15.31,0x874f57)
+}
+
+// drjz_2025_12_b, seen frontally. X follows the original half-metre grid,
+// heights are metres. Treat the outer lip and inner section separately.
+export function portalFinish(y,top){
+ const X=514,outer=10.08,flat=2.016,shoulder=4.27,crown=6.55
+ const pos=(x,h,z=858.032)=>p(X+x,z,y+h)
+ const front=[[-outer,-.89],[-outer,shoulder],[-flat,crown],[flat,crown],[outer,shoulder],[outer,-.89]]
+ const back=[[-8.1,-.89],[-8.1,3.02],[-1.64,5.12],[1.64,5.12],[8.1,3.02],[8.1,-.89]]
+ // Project each light strip and joint onto the five ruled reveal panels.
+ for(let i=0;i<5;i++){
+  const at=(t,d,inset=0)=>{
+   const pt=(j,k)=>front[j][k]*(1-d)+back[j][k]*d
+   const x=pt(i,0)*(1-t)+pt(i+1,0)*t,h=pt(i,1)*(1-t)+pt(i+1,1)*t
+   return pos(x+(i===0?inset*2:i===4?-2*inset:0),h-(i>0&&i<4?inset:0),858.032-d*3.71)
+  }
+  const strip=(l,r,a,b,d,c)=>quad(at(l,a,d),at(r,a,d),at(r,b,d),at(l,b,d),c)
+  const n=[9,8,4,8,9][i]
+  for(let j=0;j<n;j++)for(let k=0;k<4;k++){
+   strip(j/n,(j+1)/n,k/4,(k+1)/4,0,0x5d393c)
+   const color=[0x834f4e,0x7e494c,0x7b494c,0x79494b][(j+3*k+i)%4]
+   strip(j/n+.0016,(j+1)/n-.0016,k/4+.004,(k+1)/4-.004,.007,color)
+  }
+  if(i>0&&i<4)for(const d of [.114,.716]){
+   for(let j=0;j<n;j++){
+    strip(j/n,(j+1)/n,d-.015,d+.052,.013,0x423737)
+    strip(j/n,(j+1)/n,d,d+.037,.017,0xffe9ac)
+   }
+  }
  }
- for(let h=1;h<15.2;h+=1.28){
-  for(const [a,b] of h<=5.14?[[493.15,505.74],[522.26,534.86]]:[[493.15,534.86]])box(a,858.012,b,858.026,y+h,y+h+.023,0x854e57)
+ // A continuous dark bed behind the cut stones prevents light leaks.
+ const low=x=>x<=flat?crown:crown-(x-flat)*(crown-shoulder)/(outer-flat)
+ const panel=(a,b,l,r,h,depth,col,mat=0)=>{
+  const left=pos(a,l,depth),right=pos(b,r,depth),A=pos(a,h,depth),B=pos(b,h,depth)
+  if(h-l>1e-5&&h-r>1e-5)face(left,right,B,col,A,{mat})
+  else if(h-l>1e-5)face(left,B,A,col,undefined,{mat})
+  else if(h-r>1e-5)face(A,right,B,col,undefined,{mat})
  }
- for(let k=0;k<3;k++)box(513.48,858.025,514.5,858.089,y+5.26+3.45*k,y+8.59+3.45*k,k===1?0x3c5b6a:0x394149)
- // Shallow light strips under the stone archway.
- for(let i=0;i<18;i++){
-  const p1=(a,z,h)=>at(514+(8.09-h)*cos(PI*a/18),z,1.067+(4.031-h*.5)*sin(PI*a/18))
-  quad(p1(i,857.86,.108),p1(i+1,857.86,.108),p1(i+1,857.63,.108),p1(i,857.63,.108),0xffe9ac)
+ panel(-.912,.912,crown,crown,6.965,858.029,0x975e5c)
+ for(const side of [-1,1]){
+  const stone=(a,b,l,r,...v)=>side<0?panel(-b,-a,r,l,...v):panel(a,b,l,r,...v)
+  stone(.91,flat,crown,crown,6.58,858.014,0x764446)
+  stone(flat,outer,crown,shoulder,6.58,858.014,0x764446)
+  // Relative block counts visible on one red leaf. Clip at each mitre
+  // instead of projecting joint lines across the entrance opening.
+  const width=(21-.91)/11,height=(top+.672)/27
+  for(let i=0;i<11;i++)for(let j=0;j<27;j++){
+   const x=.91+i*width+.014,u=x+width-.028,y0=-.672+j*height+.007,y1=y0+height-.014
+   const color=[0xffc7d6,0xfbc3ce,0xf9bac3,0xf3b5c4,0xffc1c9,0xfcbcc8][(i*37+j*19+i*j*31+j*j*3+(side+1)*5)%6]
+   const cuts=[x,flat,outer,u]
+   for(const h of [y0,y1])if(h>shoulder&&h<crown)cuts.push(flat+(crown-h)*(outer-flat)/(crown-shoulder))
+   const bounds=cuts.filter(q=>q>=x&&q<=u).sort((a,b)=>a-b)
+   for(let k=1;k<bounds.length;k++){
+    const a=bounds[k-1],b=bounds[k],bottom=t=>a>=outer?y0:Math.max(y0,low(t))
+    if(b-a<1e-4||Math.min(bottom(a),bottom(b))>=y1)continue
+    stone(a,b,bottom(a),bottom(b),y1,858.037,color,7)
+   }
+  }
  }
 }

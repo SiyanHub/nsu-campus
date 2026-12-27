@@ -1,4 +1,5 @@
 import {metalTree} from './metal-tree.mjs'
+import {portalFinish} from './health-corner.mjs'
 import {archStairs} from './court-steps.mjs'
 import {Vector3 as V} from 'three'
 import {readFileSync} from 'node:fs'
@@ -97,32 +98,31 @@ export function parkFace(q,y,x,z,r,b,Y){
  }
 }
 export function parkEntry(y,H){
- const rose=0xa0666c,shadow=0x754750,trim=0xcd9391
- const X=514
- const unit=(a,t,d)=>p(X+a,d,y+t)
- // Two stone leaves, a recessed entrance and its semicircular intrados.
- const radius=8.1,base=1.07
- box(494,852,534,854.2,y-.94,y+H+.54,0x3e3b40)
- box(504,854,524,854.34,y-.45,y+5.84,0x3c5b6a)
- for(let t=-4;t<=4;t++)box(X+t*2,854.25,X+t*2+.087,854.49,y+.14,y+5.63,0xb8ac86)
- for(let g of [-1,1]){
- const a=g>0?radius:-21,b=g>0?21:-radius
- box(X+a,852.11,X+b,858,y-.89,y+H+.68,rose)
- box(X+a-.1,852,X+b+.1,858.2,y+H+.63,y+H+.75,trim)
+ const X=514,rose=0xa0666c,shadow=0x72444a,trim=0xbf8e87,frame=0x353e41
+ const slab=(a,b,z,d,h,k,c)=>box(X+a,z,X+b,d,y+h,y+k,c)
+ const wallTop=H+.68
+ // The door, outer landing and stair axes stay fixed. Between the glazing
+ // and the projecting face the section widens, with a flat central crown.
+ slab(-20,20,852,854.2,-.94,H+.54,0x3e3b40)
+ slab(-8.25,8.25,854.21,854.34,-.45,5.28,0x3c5b6a)
+ for(let j=-5;j<=5;j++){
+  const u=j*1.625+.05
+  slab(u-.043,u+.043,854.34,854.43,.37,5.18,frame)
  }
- for(let i=0;i<36;i++){
- const pos=t=>[radius*cos(t*PI/36),base+.5*radius*sin(t*PI/36)]
- let [a,b]=pos(i),[c,d]=pos(i+1),mid=(a+c)/2
- const pt=(x,z)=>unit(x,z,858)
- quad(pt(a,b),pt(c,d),pt(c,H+.66),pt(a,H+.66),Math.abs(mid)<.53?0x513943:rose)
- quad(pt(a,b),unit(a,b,854.2),unit(c,d,854.2),pt(c,d),shadow)
+ for(const h of [.43,2.51,4.34])slab(-8.12,8.12,854.34,854.44,h,h+.086,frame)
+ // Paired metal pulls, with the opposite leaves and lintel in archStairs().
+ for(const u of [-3.2,.05,3.3])slab(u-.438,u-.353,854.44,854.67,1.19,2.18,0xc0abaa)
+ for(const side of [-1,1]){
+  const span=(l,r,...rest)=>slab(...(side<0?[-r,-l]:[l,r]),...rest)
+  span(10.08,21,852.11,858,-.89,wallTop,shadow)
+  span(.909,10.08,853.97,858,6.56,wallTop,shadow)
+  span(.896,21.08,852,858.105,wallTop,wallTop+.095,trim)
  }
- // Keep each warm line tight against the inner curve.
- for(let i=1;i<35;i++){
-  const at=(a,d)=>unit((radius-.044)*cos(a*PI/36),base+.5*(radius-.044)*sin(a*PI/36),d)
-  for(const h of [855.2,857.3])quad(at(i,h),at(i,h+.147),at(i+1,h+.147),at(i+1,h),0xffdea7)
- }
+ // Narrow glazed seam above the opening is recessed, unlike the stone.
+ slab(-.91,.91,854.2,857.56,6.55,H+.007,0x3c5b6a)
+ for(const h of [6.58,7.92,8.93,10.36,11.42,12.77,13.83,H])slab(-.91,.91,857.56,857.68,h,h+.074,frame)
+ for(const u of [-.89,.89])slab(u-.041,u+.041,857.57,857.72,6.51,H+.076,frame)
+ portalFinish(y,wallTop)
  archStairs(y)
  pad(491,856,537,866,0xd7cebc,.068)
-
 }
