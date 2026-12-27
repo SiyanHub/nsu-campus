@@ -10,6 +10,7 @@ mod path;
 mod paving;
 mod relief;
 mod shore;
+mod terrace;
 mod trail;
 mod walk;
 

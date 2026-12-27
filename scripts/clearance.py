@@ -19,6 +19,20 @@ def floor(scene,points):
  y=np.where((raw>=profile[0,0])&(raw<=profile[-1,0]),np.interp(raw,*profile.T),raw)
  from groundshape import rises
  y=y+rises(scene,x,z)
+ t=scene.get('lakeTerrace')
+ if t:
+  ids=np.where((np.abs(x-t['x'])<=6)&(np.abs(z-t['z'])<=6))[0]
+  if ids.size:
+   dx=x[ids]-t['x'];dz=z[ids]-t['z']
+   u=515.3+2*(dx*t['cos']+dz*t['sin']);v=925+2*(dz*t['cos']-dx*t['sin'])
+   join=np.interp(u,*np.asarray(t['join']).T)
+   inside=(v>=t['front'])&(v<=join)&(u>=t['left'])&(u<=t['right'])
+   inside&=(v>=t['heel'])|((u>=t['west'])&(u<=t['east']))
+   rise=np.clip((v-t['heel'])/(t['crest']-t['heel']),0.,1.)
+   foot=t['landing']+rise*(t['upper']-t['landing'])
+   q=np.clip((v-t['crest'])/(join-t['crest']),0.,1.)
+   elevation=foot+q*(y[ids]+.045-foot)
+   y[ids[inside]]=elevation[inside]
  steps=scene.get('f12Stairs',[])
  if steps:
   nodes=np.array([s['start']for s in steps]+[steps[-1]['end']])

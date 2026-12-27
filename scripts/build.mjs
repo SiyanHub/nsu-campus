@@ -39,6 +39,8 @@ if(!process.argv.includes('--web')){
   if(existsSync('sources/public-guards.json'))meta.guards=load('sources/public-guards.json')
   else if(!process.argv.includes('--model'))throw new Error('Missing public clearance data')
  }
+ const {terraceWater}=await import('./lake-terrace.mjs')
+ meta.water[1]=terraceWater(meta.water[1])
  const out=finish()
  writeFileSync(exportFile('campus.json'),str(meta))
  writeFileSync(sceneCache,gzipSync(out,{level:6}))
@@ -83,8 +85,9 @@ if(!process.argv.includes('--model')&&existsSync('viewer/main.js')){
  if(process.argv.includes('--inspect')){mkdirSync('work/vr',{recursive:true});writeFileSync('work/vr/map-preview.html',page);process.exit(0)}
  writeFileSync(exportFile('index.html'),page)
  if(!openBuild){
- for(const [file,anchor] of [['地图选点步行','PICK'],['南湖双机位航拍','AIR-PAIR'],['校园实拍','PHOTOS'],['钟楼步行','WALK-T'],['实景漫游','FREE-KNOLL'],['情人坡自由步行','FREE-KNOLL'],['C5竹林步行','FREE-GROVE'],['草坡竹丛','FREE-BAMBOO'],['行政楼竹林','FREE-GARDEN'],['钟楼实拍对照','REAL-T'],['自由步行','FREE'],['钟楼自由步行','FREE-T'],['F6图书馆','FREE-F6'],['俯瞰校园','FLY'],['钟楼斜航拍机位','COVER'],['草坪望A3','REAL-A3'],['草坪宽幅实拍','REAL-WIDE'],['南湖航拍','REAL-HILL'],['南湖看山','REAL-RIDGE'],['健康园暮色','REAL-FN'],['熊猫庭院','REAL-FA'],['熊猫庭院漫步','TRAIL-PANDA'],['情人坡环湖','TRAIL-LAKE'],['走过情人坡双坡','TRAIL-CREST'],['穿行A2竹径','TRAIL-SHADE'],['穿过C5石廊','TRAIL-CLOISTER'],['从红大门到钟楼','TRAIL-NORTH'],['图书馆到北湖','TRAIL-WEST'],['北湖石径到钟楼','TRAIL-BEND'],['穿过健康园连廊','TRAIL-F'],['新校区公寓广场','TRAIL-COMMON'],['E2小广场','TRAIL-EAST'],['图书馆航拍','REAL-LIB'],['图书馆门厅','REAL-A11'],['全景对照','VR'],['模型环视','SPHERE'],['情人坡全景校对','SPHERE-36424'],['北门全景校对','SPHERE-37369'],['A6全景校对','SPHERE-36866'],['A7全景校对','SPHERE-41130'],['草坪地面校对','SPHERE-171637'],['钟楼上空校对','SPHERE-12113536']]){
- writeFileSync('dist/'+file+'.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=index.html#'+anchor+'"><title>'+file+' · 成都东软学院</title><a href="index.html#'+anchor+'">进入'+file+'</a>')
+ mkdirSync('dist/地点与路线',{recursive:true})
+ for(const [file,anchor] of [['地图选点步行','PICK'],['南湖双机位航拍','AIR-PAIR'],['校园实拍','PHOTOS'],['钟楼步行','WALK-T'],['实景漫游','FREE-KNOLL'],['情人坡自由步行','FREE-KNOLL'],['C5竹林步行','FREE-GROVE'],['南湖观景台','FREE-TERRACE'],['草坡竹丛','FREE-BAMBOO'],['行政楼竹林','FREE-GARDEN'],['钟楼实拍对照','REAL-T'],['自由步行','FREE'],['钟楼自由步行','FREE-T'],['F6图书馆','FREE-F6'],['俯瞰校园','FLY'],['钟楼斜航拍机位','COVER'],['草坪望A3','REAL-A3'],['草坪宽幅实拍','REAL-WIDE'],['南湖航拍','REAL-HILL'],['南湖看山','REAL-RIDGE'],['健康园暮色','REAL-FN'],['熊猫庭院','REAL-FA'],['熊猫庭院漫步','TRAIL-PANDA'],['情人坡环湖','TRAIL-LAKE'],['走过情人坡双坡','TRAIL-CREST'],['穿行A2竹径','TRAIL-SHADE'],['穿过C5石廊','TRAIL-CLOISTER'],['从红大门到钟楼','TRAIL-NORTH'],['图书馆到北湖','TRAIL-WEST'],['北湖石径到钟楼','TRAIL-BEND'],['穿过健康园连廊','TRAIL-F'],['新校区公寓广场','TRAIL-COMMON'],['E2小广场','TRAIL-EAST'],['图书馆航拍','REAL-LIB'],['图书馆门厅','REAL-A11'],['全景对照','VR'],['模型环视','SPHERE'],['情人坡全景校对','SPHERE-36424'],['北门全景校对','SPHERE-37369'],['A6全景校对','SPHERE-36866'],['A7全景校对','SPHERE-41130'],['草坪地面校对','SPHERE-171637'],['钟楼上空校对','SPHERE-12113536']]){
+ writeFileSync('dist/地点与路线/'+file+'.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../index.html#'+anchor+'"><title>'+file+' · 成都东软学院</title><a href="../index.html#'+anchor+'">进入'+file+'</a>')
  }
  }
  copyFileSync('sources/surface/EZ-Tree-LICENSE.txt',exportFile('EZ-Tree-LICENSE.txt'))

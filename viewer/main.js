@@ -6,7 +6,7 @@ import {launchMap} from './launchMap.js'
 import {pathFollower} from './travel.js'
 import {mountains} from './foothills.js'
 import {terrain} from './kernel.js'
-import {landHeight,firstLawnHit} from './grade.js'
+import {landHeight,firstLawnHit,terraceRise,terraceHit} from './grade.js'
 import * as T from 'three'
 import {realSurface,views,shotById,vr,isSample} from './reality.js'
 import {walkingTargets} from './walk.js'
@@ -122,6 +122,8 @@ function stairProfile(segments){
 }
 const roofStair=stairProfile(data.f12Stairs)
 function walkingRise(x,z){
+ const landing=terraceRise(x,z,data)
+ if(landing!==0)return landing
  const arc=data.a8
  if(arc&&abs(x-arc.x)<40&&abs(z-arc.z)<25){
   const u=(x-arc.x)*arc.ux+(z-arc.z)*arc.uz,v=(z-arc.z)*arc.ux-(x-arc.x)*arc.uz
@@ -474,7 +476,7 @@ const spot={
  JUMP:[1437,1161,1437,1184,-3.5],EASTNET:[1513,951,1528,884,3.55],
  WESTGATE:[55,1019,153,1019,2],PARKGATE:[522,982,522,884,2],IRON:[112,960,52,980,1.75],
  COURT:[138.25,572,100,623,1.35],COURTLANE:[151,580,128,702,2],PARKN:[751,88,751,182,3],
- KNOLL:[610,750,687,692,2.1],METALTREE:[656,672,696,550,5.74],GROVE:[561.4,1017.3,525.4,993.3,8.84],BAMBOO:[698,713,751,631,3.9],
+ TERRACE:[514.85,931.4,528.5,888.22,-9.2],KNOLL:[610,750,687,692,2.1],METALTREE:[656,672,696,550,5.74],GROVE:[561.4,1017.3,525.4,993.3,8.84],BAMBOO:[698,713,751,631,3.9],
  HILLCREST:[543,652,719,613,-2.1],WATERWAY:[461,750,445,645,2.4],GARDEN:[830.11,540.45,904.2,564.2,2.15],
  E2P:[834.7,746.5,843.1,714.8,5.85],
  FC:[599,835,601,750,5.5],FA:[372.6,785.48,277,784.4,1], N2:[597,37,596,199,6],TREE:[631,660,741,522,4.4],
@@ -701,7 +703,7 @@ function hitGround(x,y){
   const h=result.x*data.plane[1]+result.z*data.plane[2]
   if(h>=a-.001&&h<=c+.001)nearest=t
  }
- nearest=firstLawnHit(r,nearest,data)
+ nearest=terraceHit(r,firstLawnHit(r,nearest,data),data)
  return isFinite(nearest)?r.at(nearest,result):null
 }
 function zoom(d){

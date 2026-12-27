@@ -32,6 +32,32 @@ function mound(x,z,h){
  const u=(a*c+b*s)/rx,v=(b*c-a*s)/rz
  return terrain.relief(u,v,rise,h.shape||0)
 }
+// Return a signed offset. The lake landing is below the old bank in places.
+export function terraceRise(x,z,data){
+ const h=data.lakeTerrace
+ if(!h||Math.abs(x-h.x)>6||Math.abs(z-h.z)>6)return 0
+ const dx=x-h.x,dz=z-h.z,u=515.3+2*(dx*h.cos+dz*h.sin),v=925+2*(dz*h.cos-dx*h.sin)
+ const y=landHeight(x,z,data)
+ return terrain.terrace_height(u,v,y,h.level)-y
+}
+export function terraceHit(ray,t,data){
+ const h=data.lakeTerrace,d=ray.direction,o=ray.origin
+ if(!h||!Number.isFinite(t)||d.y>=-.06)return t
+ const x=o.x+d.x*t,z=o.z+d.z*t
+ if(Math.abs(x-h.x)>6||Math.abs(z-h.z)>6)return t
+ // Correct the hit distance against the uneven sloped apron, with a
+ // fallback for glancing rays that would cross the outline mid-step.
+ let q=t
+ for(let i=0;i<8;i++){
+  const a=o.x+d.x*q,b=o.z+d.z*q
+  const y=landHeight(a,b,data)+terraceRise(a,b,data)
+  const next=(y-o.y)/d.y
+  if(next<0)return t
+  if(Math.abs(next-q)<.002)return next
+  q=next
+ }
+ return t
+}
 export function firstLawnHit(ray,flat,data){
  const t=firstMound(ray,flat,data,data.knoll)
  return firstMound(ray,t,data,data.westRise)

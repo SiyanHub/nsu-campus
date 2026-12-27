@@ -311,7 +311,7 @@ body.sphereClean #spherical{visibility:hidden}
 @media(max-width:1150px){#view.walk~#bottom #hint{font-size:11px;letter-spacing:0}}
 @media(max-width:950px){#view.walk~#bottom #hint span{display:none}}
 
-#localMenu:not([hidden]){width:425px;max-width:calc(100vw - 40px);max-height:calc(100vh - 205px);overflow:auto;display:grid;grid-template-rows:repeat(14,auto);grid-auto-flow:column;gap:1px 8px}
+#localMenu:not([hidden]){width:425px;max-width:calc(100vw - 40px);max-height:calc(100vh - 205px);overflow:auto;display:grid;grid-template-rows:repeat(15,auto);grid-auto-flow:column;gap:1px 8px}
 #localMenu [data-land]{width:auto;font-size:13px;border-radius:9px}
 #localMenu small{font-variant-numeric:tabular-nums}
 @media(max-width:508px){#localMenu:not([hidden]){width:222px;display:block;max-height:54vh}}

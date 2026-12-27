@@ -248,3 +248,6 @@
 !/scripts/visibility.py
 !/scripts/west-blocks.mjs
 !/sources/west-gate.json
+!/scripts/lake-terrace.mjs
+!/sources/lake-terrace.json
+!/scripts/terrace-test.mjs

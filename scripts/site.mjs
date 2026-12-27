@@ -1,3 +1,4 @@
+import {terraceWater} from './lake-terrace.mjs'
 import {heightOnGrade} from '../viewer/grade.js'
 import {steppingStones} from './stepping.mjs'
 import {southTrail} from './pond-edge.mjs'
@@ -76,6 +77,7 @@ function base(){
  use('M')
  let ponds=water.map(pts=>smooth(pts,2).map(q=>loc(...q)))
  meta.water.push(...ponds)
+ ponds[1]=terraceWater(ponds[1],'terrain')
  use('W')
  group('Land',3)
  let corners=rect(-632,-627,552,992)
@@ -158,7 +160,11 @@ function base(){
  const edge=j===1&&i>=7&&i<54?.009:.024
  quad(g(...a,edge),p(...a,level-.08),p(...b,level-.08),g(...b,edge),0x665c42)
  }
- if(j===1)line(pts.slice(54).concat(pts.slice(0,8)),.22,0x877c60,.021)
+ if(j===1){
+  // The low C5 terrace interrupts the raised edging along the south bank.
+  line(pts.slice(54,101),.22,0x877c60,.021)
+  line(pts.slice(104).concat(pts.slice(0,8)),.22,0x877c60,.021)
+ }
  else line(pts,.22,0x877c60,.026,true)
  group('Lake_'+j,1)
  flat(pts,0x408985,0,level)

@@ -91,7 +91,7 @@ try{
  await click('#landscapeStops')
  await p.screenshot({path:dir+'menu.jpg',quality:91})
  const names=await p.locator('#localMenu button').evaluateAll(bs=>bs.map(b=>b.dataset.land))
- for(const name of ['KNOLL','METALTREE','LAKERD','ARCADE','C7','DINING','FMIRROR','GROVE','FSTAIRS'])assert(names.includes(name),name)
+ for(const name of ['KNOLL','METALTREE','TERRACE','T','LAKERD','ARCADE','C7','DINING','FMIRROR','GROVE','FSTAIRS'])assert(names.includes(name),name)
  let prev=point(await d.tick(2))
  for(const [i,id]of names.entries()){
   if(i)await d.click('#landscapeStops')
@@ -102,7 +102,7 @@ try{
   assert(metres(prev,point(s))>1,id)
   prev=point(s)
   out.stops.push({id,position:prev,eye:s.camera.split(',').map(Number),yaw:+s.heading,pitch:+s.pitch})
-  if(['LAKERD','ARCADE','C7','DINING','FMIRROR','FSTAIRS','KNOLL'].includes(id))await d.store(dir+id+'.jpg')
+  if(['TERRACE','T','LAKERD','ARCADE','C7','DINING','FMIRROR','FSTAIRS','KNOLL'].includes(id))await d.store(dir+id+'.jpg')
  }
  assert.equal(d.requests.length+d.errors.length,0)
  console.log(out.stops.length+' starting points, click errors (m)',out.picks.map(p=>p.miss))

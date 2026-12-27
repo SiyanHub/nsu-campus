@@ -1,3 +1,4 @@
+import {nearTerrace} from './lake-terrace.mjs'
 import {group,meta,ground,plane,use,loc,p,g,quad,face,tone,PI,cos,sin,mix,min,max} from './mesh.mjs'
 // Low vegetation follows the meanders of the two observed shorelines. Occurrence
 // and density are inferred from campus years/seasons, not per-plant measurements.
@@ -30,6 +31,7 @@ export function sedges(){
      const baseX=x-v*f+c*r*random(),baseZ=z+u*f+s*r*random()
      const height=h*(.6+.6*random()),lean=(.26+random()*.6)*height,w=.011+random()*.014
      const pt=(t,b)=>[baseX+c*lean*t*t-s*w*b,y+height*t*(1-.19*t),baseZ+s*lean*t*t+c*w*b]
+     if(nearTerrace(baseX,baseZ,.46))continue
      const low=tone(color,.45),tip=tone(color,1.15)
      face(pt(0,-1),pt(0,1),pt(.59,.65),color,pt(.59,-.65),{mat:0,tints:[low,low,color,color]})
      face(pt(.59,-.65),pt(.59,.65),pt(1,0),color,null,{mat:0,tints:[color,color,tip]})
